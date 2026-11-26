@@ -4,7 +4,7 @@
   "interface": 16001,
   "client_tested": false,
   "complete_dungeons": 0,
-  "full_scope": "All Classic dungeon units/wings plus nine new Forever dungeons; 34/35 total pending UBRS classification",
+  "full_scope": "Returning Classic dungeon units/wings, including Lower and Upper Blackrock Spire, plus nine new Forever dungeons; 35 tracked units on 28 maps",
   "included_dungeons": [
     {
       "instanceID": 3065,
@@ -364,13 +364,15 @@
         2802,
         2803,
         2804,
+        2805,
         2806,
         2807,
         2808,
         2809,
         2811,
         2812,
-        2813
+        2813,
+        3055
       ],
       "difficultyIDs": [
         1
@@ -380,19 +382,9 @@
       "evidence": "docs/FOREVER_SCHOLOMANCE_IDS_70790.json",
       "excluded_encounters": [
         {
-          "encounterID": 2805,
-          "name": "Kirtonos",
-          "reason": "Aggregate/alias or insufficient strategy mapping; excluded rather than guessed"
-        },
-        {
           "encounterID": 2810,
           "name": "Ras Frostwhisperer",
-          "reason": "Aggregate/alias or insufficient strategy mapping; excluded rather than guessed"
-        },
-        {
-          "encounterID": 3055,
-          "name": "Kormok",
-          "reason": "Aggregate/alias or insufficient strategy mapping; excluded rather than guessed"
+          "reason": "Guide calls the lich Ras Frostwhisper; the ID-specific loot record does not identify the creature for this event"
         }
       ]
     },
@@ -702,10 +694,10 @@
       "excluded_encounters": [{"name": "Moontouched Wanderer / Gortek the Apprentice / Tunnelweb Matriarch", "reason": "Rare encounters have no reconciled mapping"}]
     },
     {
-      "instanceID": 3001, "name": "The Shaper's Terrace", "encounterIDs": [3503, 3498, 3597, 3507, 3500, 3501, 3505, 3502], "difficultyIDs": [1],
+      "instanceID": 3001, "name": "The Shaper's Terrace", "encounterIDs": [3503, 3498, 3597, 3507, 3500, 3501, 3505, 3600, 3502, 3499], "difficultyIDs": [1],
       "data_build": "1.60.1.70959", "evidence": "docs/FOREVER_FOUR_MAPS_IDS_70959.json",
       "status": "partial, guide-sourced, not client tested",
-      "excluded_encounters": [{"encounterID": 3499, "name": "Ravasaur Hunters", "reason": "Guide names Tor'Rel and Izha'Rel; association unconfirmed"}, {"encounterID": 3504, "name": "King Op", "reason": "No reconciled guide strategy"}, {"encounterID": 3600, "name": "Vitrix", "reason": "Guide's early-launch one-shot warning and strategy require current validation"}]
+      "excluded_encounters": [{"encounterID": 3504, "name": "King Op", "reason": "No reconciled guide strategy"}]
     },
     {
       "instanceID": 3039,

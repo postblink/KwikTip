@@ -253,16 +253,18 @@ check(addon.DUNGEON_BY_INSTANCEID[2980] == nil, "non-dungeon Dalaran map exclude
 for _, id in ipairs({2694,2697,2699,2704,2710,2761,2762,2763,2764,2765,2766,2767,2825,2891,2899,2925,2927,2928,2935,2940}) do
     check(addon.BOSS_BY_ENCOUNTERID[id] == nil, "alternate-mode identity never used for Normal")
 end
-for _, id in ipairs({240,2805,2810,3055,2795,2796,2797}) do
+for _, id in ipairs({240,2810,2795,2796,2797}) do
     check(addon.BOSS_BY_ENCOUNTERID[id] == nil, "unresolved aggregate/alias/strategy remains excluded")
 end
 for _, id in ipairs({449,450}) do
     check(contains(addon.BOSS_BY_ENCOUNTERID[id].boss.tip, id == 449 and "Curse of Blood" or "Mograine"), "Cathedral tips contain encounter-specific counterplay")
 end
-local encounterCount = 0
+
+local encounterCount, declaredBossCount = 0, 0
 for _ in pairs(addon.BOSS_BY_ENCOUNTERID) do encounterCount = encounterCount + 1 end
+for _, dungeon in ipairs(addon.DUNGEONS) do declaredBossCount = declaredBossCount + #dungeon.bosses end
 check(contains(addon.BOSS_BY_ENCOUNTERID[2780].boss.tip, "Web Spray"), "RFD gives specific counterplay for Tuten'kash")
-check(encounterCount == 229, "candidate indexes 229 encounter records")
+check(encounterCount == declaredBossCount, "runtime index contains every declared boss record")
 for id, marker in pairs({[2914] = "Net", [3301] = "Manamorph", [3355] = "Knockout", [3478] = "Shield Slam", [230] = "arena", [243] = "mana", [2791] = "vault", [3409] = "dragon", [3323] = "Clawbert"}) do
     local entry = addon.BOSS_BY_ENCOUNTERID[id]
     check(entry and contains(entry.boss.tip, marker), "current-build encounter has situation-specific advice: " .. id)
@@ -882,12 +884,57 @@ end
 state.inInstance, state.instanceType, state.instanceID = false, "none", 0
 emit("PLAYER_ENTERING_WORLD")
 
+-- New tips take the normal event path; preparation does not invent triggers.
+do
+    for _, row in ipairs({{3001, 3499, "Ravasaur Hunters", "crowd control"},
+        {289, 3055, "Kormok", "Bone Shield"}, {289, 2805, "Kirtonos", "knockback"}}) do
+        state.inInstance, state.instanceType = true, "party"
+        state.instanceID, state.difficultyID = row[1], 1
+        KwikTipDB.showInDungeon = false
+        emit("PLAYER_ENTERING_WORLD")
+        emit("ENCOUNTER_START", row[2], row[3], 1, 5)
+        check(addon.bossActive and contains(addon._lastContent, row[4]), row[3] .. " has encounter-specific advice")
+        emit("ENCOUNTER_END", row[2], row[3], 1, 5, 1)
+        check(not addon.bossActive and not addon.HUD:IsShown(), row[3] .. " returns to quiet HUD")
+    end
+    KwikTipDB.showInDungeon = true
+    for _, row in ipairs({{289, "Brazier of Beckoning"}, {289, "Blood of Innocents"},
+        {2970, "At Marrow"}, {3039, "bridge Centurions"}}) do
+        state.instanceID = row[1]
+        emit("PLAYER_ENTERING_WORLD")
+        check(contains(addon._lastContent, row[2]), "pre-pull preparation shows " .. row[2])
+    end
+    KwikTipDB.showInDungeon = false
+    state.inInstance, state.instanceType, state.instanceID = false, "none", 0
+    emit("PLAYER_ENTERING_WORLD")
+end
+
+-- Vitrix has a real Normal-compatible row; don't borrow the tip in another mode/map.
+do
+    KwikTipDB.showInDungeon = false
+    for _, fixture in ipairs({{3001, 1, 1, true}, {3001, 201, 201, false}, {3001, 1, 201, false}, {230, 1, 1, false}}) do
+        state.inInstance, state.instanceType = true, "party"
+        state.instanceID, state.difficultyID = fixture[1], fixture[2]
+        local eventDifficulty, expectTip = fixture[3], fixture[4]
+        emit("PLAYER_ENTERING_WORLD")
+        emit("ENCOUNTER_START", 3600, "Vitrix", eventDifficulty, 5)
+        if expectTip then
+            check(addon.bossActive and contains(addon._lastContent, "Poison Shock")
+                and contains(addon._lastContent, "stuns"), "Vitrix event shows actionable Poison Shock advice")
+        else
+            check(not addon.bossActive and not addon.HUD:IsShown(), "Vitrix tip rejects unsupported map or mode")
+        end
+        emit("ENCOUNTER_END", 3600, "Vitrix", eventDifficulty, 5, 1)
+        check(not addon.bossActive and not addon.HUD:IsShown(), "Vitrix end leaves no stale tip")
+    end
+end
+
 -- Synthetic packaged-path events do not establish target-client event semantics.
 for _, slice in ipairs({
     {229, {3062,3063,3068,3069,3070}, {{994210,"Solakar Flamewreath"},{994211,"Goraluk Anvilcrack"},{994212,"Jed Runewatcher"}}},
     {2994, {3410,3403,3418,3409,3415}, {}},
     {2974, {3315,3322,3316,3323,3336,3327,3334}, {{994213,"Moontouched Wanderer"}}},
-    {3001, {3503,3498,3597,3507,3500,3501,3505,3502}, {{3499,"Tor'Rel and Izha'Rel"},{3504,"King Op"},{3600,"Vitrix"}}},
+    {3001, {3503,3498,3597,3507,3500,3501,3505,3600,3502,3499}, {{3504,"King Op"}}},
 }) do
     local map, ids, excluded = slice[1], slice[2], slice[3]
     local dungeon = addon.DUNGEON_BY_INSTANCEID[map]

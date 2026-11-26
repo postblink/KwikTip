@@ -405,7 +405,8 @@ KwikTip.DUNGEONS = {
         instanceID = 289, name = "Scholomance",
         season = "forever", type = "dungeon", difficultyIDs = { 1 },
         previewNextBoss = false,
-        overview = "Pick up Reanimated Corpses again when they rise. Use physical or Holy damage on Risen Aberrations; move away from poison clouds left by Plagued Ghouls.",
+        overview = "Pick up Reanimated Corpses again when they rise. Use physical or Holy damage on Risen Aberrations; move away from poison clouds left by Plagued Ghouls.\n"
+            .. "Optional summons: Blood of Innocents at the patio brazier for Kirtonos; Brazier of Beckoning in Ras Frostwhisper's room for Kormok.",
         bosses = {
             { encounterID = 2801, name = "Darkmaster Gandling",
               tip = "Interrupt Arcane Missiles and remove the curse. Teleported players kill the room enemies; ease damage if the tank is missing and use self-defensives if the healer is gone." },
@@ -415,6 +416,8 @@ KwikTip.DUNGEONS = {
               tip = "Interrupt heals and remove Call of the Grave when possible." },
             { encounterID = 2804, name = "Jandice Barov",
               tip = "Identify the real Jandice among illusions; remove Curse of Blood." },
+            { encounterID = 2805, name = "Kirtonos",
+              tip = "Tank with your back to a wall for the knockback. Stay out of his front in gargoyle form, and make sure the tank has threat again after each form change." },
             { encounterID = 2806, name = "Lady Illucia Barov",
               tip = "Clear nearby rooms before fear. Control mind-controlled allies without killing them. Keep the healer at range for silence." },
             { encounterID = 2807, name = "Lord Alexei Barov",
@@ -429,6 +432,8 @@ KwikTip.DUNGEONS = {
               tip = "Tank against a wall facing away from the party." },
             { encounterID = 2813, name = "Vectus",
               tip = "Move out of fire and keep clear of nearby blasts." },
+            { encounterID = 3055, name = "Kormok",
+              tip = "Pick up and clear the summoned skeletons. Watch your health while attacking into Bone Shield: it absorbs damage and damages attackers." },
         },
     },
     {
@@ -641,7 +646,8 @@ KwikTip.DUNGEONS = {
         season = "forever", type = "dungeon",
         difficultyIDs = { 1 }, previewNextBoss = false,
         -- Guardians guidance is add-only; do not treat it as Deathless Marrow.
-        overview = "Stop Profane Necromancer Conjure Spirit and Saltseer Coroner Healing Wave or Chain Lightning. Stay close against Risen Sentry charges. Watch your breath underwater.",
+        overview = "Stop Profane Necromancer Conjure Spirit and Saltseer Coroner Healing Wave or Chain Lightning. Stay close against Risen Sentry charges. Watch your breath underwater.\n"
+            .. "At Marrow, pick up the waves of adds and prioritize Deathless Guardians.",
         bosses = {
             { encounterID = 3474, name = "Zul'Alai",
               tip = "Move away during Monstrous Slam. Prioritize removing Rotted Strike from the tank and prepare extra healing for the late enrage." },
@@ -766,7 +772,9 @@ KwikTip.DUNGEONS = {
             { encounterID = 3500, name = "Thunderhoof", tip = "Interrupt lightning casts when possible; nature resistance can help if interrupts are unavailable." },
             { encounterID = 3501, name = "Venomridge", tip = "Remove poison from the party when possible; prepare group healing for poison damage." },
             { encounterID = 3505, name = "Bolt", tip = "Ranged players and healers should spread out to limit Chain Lightning jumps; heal through its instant casts." },
+            { encounterID = 3600, name = "Vitrix", tip = "Ranged players stay back from Poison Shock. Use stuns to give melee a break from the damage." },
             { encounterID = 3502, name = "Nanaya", tip = "Watch which crystals empower Nanaya; move out of Blizzard and spread for Chain Lightning. Prepare for a nearby area stun." },
+            { encounterID = 3499, name = "Ravasaur Hunters", tip = "Use crowd control on one of Izha'Rel and Tor'Rel while the group focuses the other. Keep area damage away from the controlled raptor." },
         },
     },
     {
@@ -774,7 +782,8 @@ KwikTip.DUNGEONS = {
         instanceID = 3039, name = "Krol'dok Stronghold",
         season = "forever", type = "dungeon",
         difficultyIDs = { 1 }, previewNextBoss = false,
-        overview = "Slow or stun Twilight Peon runners and watch mounted Outriders. Stop Grunt Bladestorm and control Shamans before they Bloodlust Centurions. At Toof's bridge, clear Brute waves and prioritize the two Shamans.",
+        overview = "Slow or stun Twilight Peon runners and watch mounted Outriders. Stop Grunt Bladestorm and control Shamans before they Bloodlust Centurions.\n"
+            .. "At Toof, be ready before pulling the bridge Centurions. Cross together through the incoming Brutes and prioritize the two Shamans.",
         bosses = {
             { encounterID = 3450, name = "Slavecrusher Grox",
               tip = "Clear nearby prisoners before pulling. Quickly deal with prisoners called into the fight and prepare healing when the tank is stunned." },

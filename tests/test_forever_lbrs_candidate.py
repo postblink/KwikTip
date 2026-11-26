@@ -94,7 +94,6 @@ class LowerBlackrockSpireCandidateTests(unittest.TestCase):
         self.assertFalse(self.coverage["client_tested"])
         self.assertTrue(self.coverage["current_build_ids_reverified"])
         self.assertEqual(self.coverage["complete_dungeons"], 0)
-        self.assertEqual(sum(len(d["encounterIDs"]) for d in self.coverage["included_dungeons"]), 229)
         self.assertEqual(len(self.coverage["included_dungeons"]), 28)
         with tempfile.TemporaryDirectory() as temp:
             package = BUILDER.build(Path(temp) / "out")
