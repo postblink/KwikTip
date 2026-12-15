@@ -1,7 +1,7 @@
 -- Forever-only dungeon data. No Retail or Timewalking data is loaded.
 local ADDON_NAME, KwikTip = ...
 
--- Current readable Map, MapDifficulty, and DungeonEncounter IDs checked at 1.60.1.71037.
+-- Current readable Map, MapDifficulty, and DungeonEncounter IDs checked at 1.60.1.71427.
 -- See Coverage.json for source and runtime limits.
 -- Strategy: Forever guides or explicitly provisional Classic baselines. See the per-dungeon
 -- readiness/provenance documents listed in Forever/Coverage.json.
@@ -357,7 +357,8 @@ KwikTip.DUNGEONS = {
         instanceID = 230, name = "Blackrock Depths",
         season = "forever", type = "dungeon", difficultyIDs = { 1 },
         previewNextBoss = false,
-        overview = "Prison: Loot Gerstahn's key if freeing prisoners. Grim Guzzler: Pick an exit plan and keep cleave off neutral patrons. Lyceum: Loot two Shadowforge Flame Keeper torches and light both braziers. Decide before the Emperor pull whether to spare Moira.",
+        overview = "Prison: Loot Gerstahn's key if freeing prisoners. Grim Guzzler: Pick an exit plan and keep cleave off neutral patrons. Lyceum: Loot two Shadowforge Flame Keeper torches and light both braziers. Decide before the Emperor pull whether to spare Moira.\n"
+            .. "Dungeon Set 2: plant the Banner of Provocation in the Ring of Law to summon Theldren's team.",
         bosses = {
             { encounterID = 227, name = "High Interrogator Gerstahn",
               tip = "Clear nearby packs before fear; interrupt Mana Burn." },
@@ -383,6 +384,9 @@ KwikTip.DUNGEONS = {
               tip = "Kill both constructs first and spread for Chain Lightning." },
             { encounterID = 238, name = "Hurley Blackbreath",
               tip = "Break the three kegs only when ready. Control the escorts and keep AoE inside the storeroom." },
+            -- Observed live on Normal; Classic abilities, activation per the Forever dungeon guide.
+            { encounterID = 240, name = "Ribbly Screwspigot",
+              tip = "Provisional Classic advice: He turns hostile with his cronies once threatened in dialogue. Gouge incapacitates and Hamstring slows his target. He runs at about 30% health; slow or root him." },
             { encounterID = 239, name = "Phalanx",
               tip = "Prepare tank healing for Mighty Blow; avoid aggroing neutral patrons." },
             { encounterID = 241, name = "Plugger Spazzring",
@@ -393,6 +397,9 @@ KwikTip.DUNGEONS = {
               tip = "Start with mana ready. Interrupt casters and finish each spirit quickly before the next joins; keep adds off the healer." },
             { encounterID = 244, name = "Magmus",
               tip = "Position away from the chamber fire jets." },
+            -- Dungeon Set 2 summon; row added in 1.60.1.71346, not yet observed live.
+            { encounterID = 3758, name = "Theldren",
+              tip = "Provisional Classic advice: Theldren brings four random gladiators who fight like a player team and ignore taunts. Kill the healer Va'jashni and the casters first and control the rest. Mortal Strike cuts healing on his target; Frightening Shout fears nearby players." },
             { encounterID = 2791, name = "The Vault",
               tip = "Recover before opening the final vault compartment. Pick up the activated guards and Watchman Doomgrip." },
             { encounterID = 2789, name = "Princess Moira Bronzebeard",
@@ -512,7 +519,7 @@ KwikTip.DUNGEONS = {
         instanceID = 429, name = "Dire Maul",
         season = "forever", type = "dungeon",
         difficultyIDs = { 1 }, previewNextBoss = false,
-        overview = "East: Watch for stealthed satyrs, interrupt heals, and talk to Ironbark after Zevrim.\nWest: Clear elementals at all five pylons to free Immol'thar.\nNorth: Decide Tribute before attacking guards. Bring Frost Oil and a Thorium Widget for the trap, arrange an Ogre Suit, and spare Cho'Rush.",
+        overview = "East: Watch for stealthed satyrs, interrupt heals, and talk to Ironbark after Zevrim. Dungeon Set 2: the Brazier summons Isalien in Alzzin's room after he dies.\nWest: Clear elementals at all five pylons to free Immol'thar.\nNorth: Decide Tribute before attacking guards. Bring Frost Oil and a Thorium Widget for the trap, arrange an Ogre Suit, and spare Cho'Rush.",
         bosses = {
             { encounterID = 343, name = "Zevrim Thornhoof",
               tip = "Heal the Sacrifice target urgently; ranged keep distance and remove Intense Pain when possible." },
@@ -522,6 +529,9 @@ KwikTip.DUNGEONS = {
               tip = "Defeat Pimgib first; interrupt Void Bolt and remove curses." },
             { encounterID = 346, name = "Alzzin the Wildshaper",
               tip = "Clear the plants around the ramp. Watch for self-healing, heal through tank bleeds, and switch to AoE when the imps arrive." },
+            -- Dungeon Set 2 summon; row added in 1.60.1.71346, not yet observed live.
+            { encounterID = 3759, name = "Isalien",
+              tip = "Provisional Classic advice: About 10 seconds in she calls the hippogryph Empyrean; everyone but the tank kills it first. Interrupt every Regrowth. She cannot be stunned or feared." },
             { encounterID = 2792, name = "Pusillin",
               tip = "Control the summoned imps, interrupt fire casts and watch for spell reflection." },
             { encounterID = 350, name = "Tendris Warpwood",
@@ -559,7 +569,7 @@ KwikTip.DUNGEONS = {
         instanceID = 329, name = "Stratholme",
         season = "forever", type = "dungeon",
         difficultyIDs = { 1 }, previewNextBoss = false,
-        overview = "Living: Bring the Scarlet Key. Control undead outside and humanoids in the Bastion; the third mailbox starts Malown.\nUndead: Bring the Key to the City for the service gate. Kill the acolytes inside all three ziggurats. Recover before the last abomination dies: Ramstein and more undead follow.",
+        overview = "Living: Bring the Scarlet Key. Control undead outside and humanoids in the Bastion; the third mailbox starts Malown. Dungeon Set 2: the Brazier summons Jarien and Sothos in Dathrohan's chamber.\nUndead: Bring the Key to the City for the service gate. Kill the acolytes inside all three ziggurats. Recover before the last abomination dies: Ramstein and more undead follow.",
         bosses = {
             { encounterID = 472, name = "The Unforgiven",
               tip = "Prepare health and mana for accompanying adds; avoid starting with another pack already engaged." },
@@ -574,7 +584,10 @@ KwikTip.DUNGEONS = {
             { encounterID = 477, name = "Archivist Galford",
               tip = "Spread and heal whoever gets Burning Winds; it can target someone other than the tank." },
             { encounterID = 478, name = "Balnazzar",
-              tip = "Dathrohan transforms into Balnazzar. Stay back from Psychic Scream and control dominated allies without killing them." },
+              tip = "Dathrohan transforms into Balnazzar at 40% health. Stay back from Psychic Scream and control dominated allies without killing them." },
+            -- Dungeon Set 2 summon; observed live on Normal after Balnazzar.
+            { encounterID = 3760, name = "Jarien and Sothos",
+              tip = "Provisional Classic advice: Kill Sothos first while a second player holds Jarien away. Sothos fears, charges random players and casts Shadow Bolt Volley; Shadow Protection and Stratholme Holy Water help. Jarien's Mortal Strike cuts healing on her target." },
             { encounterID = 479, name = "Baroness Anastari",
               tip = "Reduce a possessed ally to half health to break possession, without killing them. Prepare for silence. Kill the acolytes inside the ziggurat before moving on." },
             { encounterID = 480, name = "Nerub'enkan",
@@ -673,11 +686,11 @@ KwikTip.DUNGEONS = {
         -- Shared Lower/Upper map: manual picker grouping only, no wing detection.
         previewWings = {
             lower = { [267] = true, [268] = true, [269] = true, [270] = true, [271] = true,
-                [272] = true, [274] = true, [273] = true, [275] = true },
+                [272] = true, [274] = true, [273] = true, [275] = true, [3761] = true },
             upper = { [3062] = true, [3063] = true, [3068] = true, [3069] = true, [3070] = true },
         },
         -- Some tips still use explicitly provisional Classic strategy.
-        overview = "Lower: control ogre casters and stop runners; check the Mother's Milk quest before cleansing. Upper: clear dragonkin before the egg event, stop egg openers, and pick up the whelps.",
+        overview = "Lower: control ogre casters and stop runners; check the Mother's Milk quest before cleansing. Dungeon Set 2: the Brazier summons Mor Grayhoof in Voone's room after he dies. Upper: clear dragonkin before the egg event, stop egg openers, and pick up the whelps.",
         bosses = {
             {
                 encounterID = 267,
@@ -734,6 +747,10 @@ KwikTip.DUNGEONS = {
               tip = "Agree on guard control and a kill order. Face Drakkisath's breaths away; use a cleared kite path if separating him from the guards." },
             { encounterID = 3070, name = "Lord Valthalak",
               tip = "Provisional Classic advice: Kill summoned adds quickly. Prepare group healing for Shadow Bolt Volley and save defenses for his final phase." },
+            -- Lower-wing Dungeon Set 2 summon in Voone's room; observed live on Normal.
+            -- Listed last so existing /kwik boss numbers do not move.
+            { encounterID = 3761, name = "Mor Grayhoof",
+              tip = "Provisional Classic advice: Interrupt Healing Touch and dispel Rejuvenation at once; he cannot be stunned. Dispel his area Moonfire and step out of Hurricane. He shifts to bear, cat, then sprite darter as his health drops; in sprite form, stop casting while Reflection sparkles around him." },
         },
     },
     {

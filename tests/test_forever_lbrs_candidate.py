@@ -86,7 +86,8 @@ class LowerBlackrockSpireCandidateTests(unittest.TestCase):
     def test_coverage_and_packaged_data_agree(self) -> None:
         entry = next(d for d in self.coverage["included_dungeons"] if d["instanceID"] == 229)
         self.assertEqual(entry["encounterIDs"][:9], EXPECTED)
-        self.assertEqual(set(entry["encounterIDs"][9:]), UPPER)
+        self.assertEqual(set(entry["encounterIDs"][9:14]), UPPER)
+        self.assertEqual(entry["encounterIDs"][14:], [3761])  # Lower summon, appended to keep numbering stable
         self.assertEqual(entry["difficultyIDs"], [1])
         self.assertEqual(entry["evidence"], self.candidate["raw_identity_evidence"])
         self.assertEqual(entry["data_build"], "1.60.1.70959")
@@ -103,7 +104,7 @@ class LowerBlackrockSpireCandidateTests(unittest.TestCase):
                 self.assertIn(f"encounterID = {encounter_id},", data)
             self.assertIn("Lower: control ogre casters", data)
             self.assertIn("Upper: clear dragonkin", data)
-            self.assertIn("0.1.0-alpha.7", (package / "README.txt").read_text())
+            self.assertIn("0.1.0-alpha.8", (package / "README.txt").read_text())
 
 
 if __name__ == "__main__":

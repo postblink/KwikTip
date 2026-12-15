@@ -253,7 +253,7 @@ check(addon.DUNGEON_BY_INSTANCEID[2980] == nil, "non-dungeon Dalaran map exclude
 for _, id in ipairs({2694,2697,2699,2704,2710,2761,2762,2763,2764,2765,2766,2767,2825,2891,2899,2925,2927,2928,2935,2940}) do
     check(addon.BOSS_BY_ENCOUNTERID[id] == nil, "alternate-mode identity never used for Normal")
 end
-for _, id in ipairs({240,2810,2795,2796,2797}) do
+for _, id in ipairs({2810,2795,2796,2797}) do
     check(addon.BOSS_BY_ENCOUNTERID[id] == nil, "unresolved aggregate/alias/strategy remains excluded")
 end
 for _, id in ipairs({449,450}) do
@@ -838,7 +838,9 @@ emit("PLAYER_ENTERING_WORLD")
 
 -- Lower Blackrock Spire shares map 229 with Upper; never infer a current wing.
 local lower = addon.DUNGEON_BY_INSTANCEID[229]
-check(lower ~= nil and #lower.bosses == 14, "Blackrock Spire includes fourteen positive event identities")
+check(lower ~= nil and #lower.bosses == 15, "Blackrock Spire includes fifteen positive event identities")
+check(lower.bosses[15].encounterID == 3761 and lower.previewWings.lower[3761] and not lower.previewWings.upper[3761],
+    "Mor Grayhoof is appended so existing numbering holds, and grouped with Lower")
 for i, id in ipairs({267,268,269,270,271,272,274,273,275}) do
     check(lower.bosses[i].encounterID == id, "Lower encounter matches positive 70888 row")
     check(#lower.bosses[i].tip > 20, "Lower Spire provides an actionable tip")
@@ -927,6 +929,50 @@ do
         emit("ENCOUNTER_END", 3600, "Vitrix", eventDifficulty, 5, 1)
         check(not addon.bossActive and not addon.HUD:IsShown(), "Vitrix end leaves no stale tip")
     end
+end
+
+-- Dungeon Set 2 summons and Ribbly: rows read at 1.60.1.71427. Each tip belongs to
+-- its own map on Normal only; pre-summon steps live in the overview, not the event tip.
+do
+    KwikTipDB.showInDungeon = false
+    local added = {
+        { 230, 240, "Ribbly Screwspigot", "Gouge" },
+        { 230, 3758, "Theldren", "Va'jashni" },
+        { 429, 3759, "Isalien", "Empyrean" },
+        { 329, 3760, "Jarien and Sothos", "Sothos first" },
+        { 229, 3761, "Mor Grayhoof", "Healing Touch" },
+    }
+    for _, row in ipairs(added) do
+        local map, id, name, marker = row[1], row[2], row[3], row[4]
+        local entry = addon.BOSS_BY_ENCOUNTERID[id]
+        check(entry and entry.dungeon.instanceID == map and entry.boss.name == name,
+            "added event is registered on its own map under the client name: " .. id)
+        check(contains(entry.boss.tip, "Provisional Classic advice") and contains(entry.boss.tip, marker),
+            "added event carries labelled, specific counterplay: " .. id)
+        for _, fixture in ipairs({ { map, 1, 1, true }, { map, 201, 201, false }, { map, 1, 201, false }, { 389, 1, 1, false } }) do
+            state.inInstance, state.instanceType = true, "party"
+            state.instanceID, state.difficultyID = fixture[1], fixture[2]
+            emit("PLAYER_ENTERING_WORLD")
+            emit("ENCOUNTER_START", id, name, fixture[3], 5)
+            if fixture[4] then
+                check(addon.bossActive and addon.HUD:IsShown() and contains(addon._lastContent, marker),
+                    "added event shows its tip on Normal in its own dungeon: " .. id)
+            else
+                check(not addon.bossActive and not addon.HUD:IsShown(),
+                    "added event stays quiet in another map or mode: " .. id)
+            end
+            emit("ENCOUNTER_END", id, name, fixture[3], 5, 1)
+            check(not addon.bossActive and not addon.HUD:IsShown(), "added event end leaves no stale tip: " .. id)
+        end
+    end
+    for map, marker in pairs({ [230] = "Banner of Provocation", [429] = "Isalien", [329] = "Jarien and Sothos", [229] = "Mor Grayhoof" }) do
+        check(contains(addon.DUNGEON_BY_INSTANCEID[map].overview, "Dungeon Set 2")
+            and contains(addon.DUNGEON_BY_INSTANCEID[map].overview, marker),
+            "summon preparation is available before the pull: " .. map)
+    end
+    check(contains(addon.BOSS_BY_ENCOUNTERID[478].boss.tip, "40% health"), "Balnazzar tip states the transform threshold")
+    state.inInstance, state.instanceType, state.instanceID, state.difficultyID = false, "none", 0, 1
+    emit("PLAYER_ENTERING_WORLD")
 end
 
 -- Synthetic packaged-path events do not establish target-client event semantics.
@@ -1324,7 +1370,7 @@ do
     click(ui.dropBtn)
     check(ui.dropList:IsShown() and ui.wingButtons and ui.wingButtons.lower:IsShown(),
         "Blackrock Spire offers manual wing filters in the picker")
-    checkWing("267,268,269,270,271,272,274,273,275,3062,3063,3068,3069,3070", "Spire starts with all bosses")
+    checkWing("267,268,269,270,271,272,274,273,275,3062,3063,3068,3069,3070,3761", "Spire starts with all bosses")
     click(ui.wingButtons.upper)
     checkWing("3062,3063,3068,3069,3070", "Upper filter shows only Upper Spire in data order")
     click(ui.rows[1])
@@ -1332,7 +1378,7 @@ do
         "choosing an Upper row previews its actual encounter")
     click(ui.dropBtn)
     click(ui.wingButtons.lower)
-    checkWing("267,268,269,270,271,272,274,273,275", "Lower filter has no stale Upper rows")
+    checkWing("267,268,269,270,271,272,274,273,275,3761", "Lower filter has no stale Upper rows and lists the Lower summon")
     check(contains(addon._lastContent, "Pyroguard Emberseer"), "filtering the list does not replace a selected preview")
     captureSlash("boss clear")
     check(contains(captureSlash("boss 10"), "Pyroguard Emberseer") and contains(addon._lastContent, "Pyroguard Emberseer"),
@@ -1347,14 +1393,14 @@ do
     click(ui.dropBtn)
     check(ui.dropList:IsShown(), "filtered picker reopens after combat")
     click(ui.wingButtons.all)
-    checkWing("267,268,269,270,271,272,274,273,275,3062,3063,3068,3069,3070", "All restores both wings")
+    checkWing("267,268,269,270,271,272,274,273,275,3062,3063,3068,3069,3070,3761", "All restores both wings")
     click(ui.wingButtons.upper)
     state.instanceID = 389
     emit("PLAYER_ENTERING_WORLD")
     check(not ui.wingButtons.lower:IsShown(), "no wing filter in Ragefire Chasm")
     state.instanceID = 229
     emit("PLAYER_ENTERING_WORLD")
-    checkWing("267,268,269,270,271,272,274,273,275,3062,3063,3068,3069,3070", "re-entry resets the manual filter")
+    checkWing("267,268,269,270,271,272,274,273,275,3062,3063,3068,3069,3070,3761", "re-entry resets the manual filter")
     addon:ToggleConfig()
 end
 

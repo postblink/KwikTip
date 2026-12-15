@@ -1,8 +1,8 @@
 # KwikTip Forever — full dungeon coverage matrix
 
-## Current source follow-up
+## Current release: alpha.8
 
-See the [runtime coverage ledger](../Forever/Coverage.json) for included encounters and exclusions, and the [71139 evidence](FOREVER_CURRENT_IDS_71139.json) for the 35 tracked units, their 28 shared or standalone maps, and readable Normal-compatible rows. Demon Fall Canyon and Karazhan Crypts have separate client rows; current playability is not established. The unpublished follow-up adds manual All / Lower / Upper filtering to the Blackrock Spire pre-pull picker. It does not infer your wing or room. In-client acceptance is pending.
+See the [runtime coverage ledger](../Forever/Coverage.json) for included encounters and exclusions, and the [71427 evidence](FOREVER_CURRENT_IDS_71427.json) for the 35 tracked units, their 28 shared or standalone maps, and readable Normal-compatible rows. Demon Fall Canyon and Karazhan Crypts have separate client rows; current playability is not established. Alpha.8 adds the four Dungeon Set 2 summon encounters and manual All / Lower / Upper filtering to the Blackrock Spire pre-pull picker. It does not infer your wing or room. In-client acceptance is pending.
 
 ## Research candidate update — 2026-11-18
 

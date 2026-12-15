@@ -2,7 +2,7 @@
 
 ## What changed
 
-This is an unpublished source follow-up to `forever-v0.1.0-alpha.7`. The release tracks 35 dungeon units on 28 maps and registers 229 encounter events; this follow-up registers 233 on the same maps. The [71139 evidence](FOREVER_CURRENT_IDS_71139.json) covers readable Normal-compatible rows, not a complete live roster. Blizzard names nine new dungeons, and the returning-dungeon guide lists both Lower and Upper Blackrock Spire. Shared-map wings are tracked separately in the roster, not inferred by the runtime.[2][10][13]
+This follow-up to `forever-v0.1.0-alpha.7` shipped as part of alpha.8; see [the alpha.8 notes](FOREVER_ALPHA8_20261214.md) for later changes, including Ribbly Screwspigot and the 71427 recheck. The release tracks 35 dungeon units on 28 maps and registers 229 encounter events; this follow-up registers 233 on the same maps. The [71139 evidence](FOREVER_CURRENT_IDS_71139.json) covers readable Normal-compatible rows, not a complete live roster. Blizzard names nine new dungeons, and the returning-dungeon guide lists both Lower and Upper Blackrock Spire. Shared-map wings are tracked separately in the roster, not inferred by the runtime.[2][10][13]
 
 | Change | Evidence and boundary |
 |---|---|

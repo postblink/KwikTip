@@ -1,4 +1,4 @@
-KwikTip Forever 0.1.0-alpha.7 -- Dungeon refresh alpha
+KwikTip Forever 0.1.0-alpha.8 -- Dungeon refresh alpha
 
 THE RIGHT TIP, RIGHT WHEN IT MATTERS.
 
@@ -29,15 +29,19 @@ COVERAGE
 This alpha provides partial Normal-mode dungeon coverage across 28 runtime
 maps. Shared-map wings are labeled in the preparation advice; the addon does
 not automatically detect the current wing, room or trash pack. Alternate
-modes and some optional encounters are not covered. Bossman Toof has bridge
-preparation but no automatic boss tip; Demon Fall Canyon and Karazhan Crypts
-have client data rows but their live availability is unconfirmed.
+modes and some optional encounters are not covered. The Dungeon Set 2 summons
+(Theldren, Isalien, Jarien and Sothos, Mor Grayhoof) have boss tips, and each
+dungeon's preparation advice says where they are summoned. Bossman Toof has
+bridge preparation but no automatic boss tip; Demon Fall Canyon and Karazhan
+Crypts have client data rows but their live availability is unconfirmed.
 
 Registered map, Normal-mode and encounter IDs were checked against readable
-Forever 1.60.1.71139 client data and a local hotfix snapshot. Some table sections
-remain unreadable. The alpha has passed offline load and
-routing tests, but in-client display, persistence and encounter behavior have
-not been fully verified. The picker and newer tips use English where a
+Forever 1.60.1.71427 client data. No hotfix cache from that build was
+available, and some table sections remain unreadable. In play on earlier
+builds the addon received the encounter event for 177 of the 238 registered
+tips; that record does not show how the HUD displayed them. The alpha has
+passed offline load and routing tests, but in-client display, persistence and
+encounter behavior have not been fully verified. The picker and newer tips use English where a
 translation is unavailable.
 
 INSTALLATION

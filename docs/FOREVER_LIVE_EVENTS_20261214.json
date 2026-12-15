@@ -1,0 +1,2188 @@
+{
+  "source": "Owner's saved always-on KwikTip encounter log: one record per ENCOUNTER_START received by the installed addon.",
+  "window": {
+    "first": "2026-11-05",
+    "last": "2026-12-13"
+  },
+  "starts": 352,
+  "distinct_events": 182,
+  "registered_events_in_candidate": 238,
+  "registered_events_observed": 177,
+  "limits": "Event receipt only. The log does not record the client build per event, does not show that a tip rendered, and repeated pulls inflate start counts. Events absent from the log were not run, not shown to be missing.",
+  "observed_unregistered": [
+    {
+      "instanceID": 3052,
+      "instanceName": "The Barrow Deeps",
+      "difficultyID": 243,
+      "encounterID": 3483,
+      "encounterName": "Well of Sorrow",
+      "groupSize": 10,
+      "starts": 12
+    },
+    {
+      "instanceID": 3052,
+      "instanceName": "The Barrow Deeps",
+      "difficultyID": 243,
+      "encounterID": 3484,
+      "encounterName": "Amethrax",
+      "groupSize": 10,
+      "starts": 7
+    },
+    {
+      "instanceID": 3052,
+      "instanceName": "The Barrow Deeps",
+      "difficultyID": 243,
+      "encounterID": 3486,
+      "encounterName": "Elder Tangleclaw",
+      "groupSize": 10,
+      "starts": 1
+    },
+    {
+      "instanceID": 3052,
+      "instanceName": "The Barrow Deeps",
+      "difficultyID": 243,
+      "encounterID": 3489,
+      "encounterName": "Khalith the Dreadspinner",
+      "groupSize": 10,
+      "starts": 1
+    },
+    {
+      "instanceID": 3052,
+      "instanceName": "The Barrow Deeps",
+      "difficultyID": 243,
+      "encounterID": 3491,
+      "encounterName": "Chillhowl",
+      "groupSize": 10,
+      "starts": 4
+    }
+  ],
+  "registered_not_observed": [
+    {
+      "instanceID": 3065,
+      "encounterID": 3493,
+      "name": "Faldrim Anvilmar"
+    },
+    {
+      "instanceID": 3065,
+      "encounterID": 3495,
+      "name": "Infurnus"
+    },
+    {
+      "instanceID": 3065,
+      "encounterID": 3494,
+      "name": "Plunder"
+    },
+    {
+      "instanceID": 3065,
+      "encounterID": 3496,
+      "name": "Durgen Dirgehammer"
+    },
+    {
+      "instanceID": 34,
+      "encounterID": 2756,
+      "name": "Targorr the Dread"
+    },
+    {
+      "instanceID": 34,
+      "encounterID": 2757,
+      "name": "Kam Deepfury"
+    },
+    {
+      "instanceID": 34,
+      "encounterID": 2758,
+      "name": "Hamhock"
+    },
+    {
+      "instanceID": 34,
+      "encounterID": 2759,
+      "name": "Dextren Ward"
+    },
+    {
+      "instanceID": 34,
+      "encounterID": 2760,
+      "name": "Bazil Thredd"
+    },
+    {
+      "instanceID": 2998,
+      "encounterID": 3644,
+      "name": "Highland Horror"
+    },
+    {
+      "instanceID": 2959,
+      "encounterID": 3310,
+      "name": "Lyn the Ignored"
+    },
+    {
+      "instanceID": 36,
+      "encounterID": 3676,
+      "name": "Miner Johnson"
+    },
+    {
+      "instanceID": 36,
+      "encounterID": 2746,
+      "name": "Cookie"
+    },
+    {
+      "instanceID": 48,
+      "encounterID": 2913,
+      "name": "Lorgus Jett"
+    },
+    {
+      "instanceID": 90,
+      "encounterID": 2771,
+      "name": "Crowd Pummeler 9-60"
+    },
+    {
+      "instanceID": 230,
+      "encounterID": 3758,
+      "name": "Theldren"
+    },
+    {
+      "instanceID": 230,
+      "encounterID": 2789,
+      "name": "Princess Moira Bronzebeard"
+    },
+    {
+      "instanceID": 289,
+      "encounterID": 2801,
+      "name": "Darkmaster Gandling"
+    },
+    {
+      "instanceID": 289,
+      "encounterID": 2802,
+      "name": "Doctor Theolen Krastinov"
+    },
+    {
+      "instanceID": 289,
+      "encounterID": 2803,
+      "name": "Instructor Malicia"
+    },
+    {
+      "instanceID": 289,
+      "encounterID": 2804,
+      "name": "Jandice Barov"
+    },
+    {
+      "instanceID": 289,
+      "encounterID": 2805,
+      "name": "Kirtonos"
+    },
+    {
+      "instanceID": 289,
+      "encounterID": 2806,
+      "name": "Lady Illucia Barov"
+    },
+    {
+      "instanceID": 289,
+      "encounterID": 2807,
+      "name": "Lord Alexei Barov"
+    },
+    {
+      "instanceID": 289,
+      "encounterID": 2808,
+      "name": "Lorekeeper Polkelt"
+    },
+    {
+      "instanceID": 289,
+      "encounterID": 2809,
+      "name": "Marduk Blackpool"
+    },
+    {
+      "instanceID": 289,
+      "encounterID": 2811,
+      "name": "Rattlegore"
+    },
+    {
+      "instanceID": 289,
+      "encounterID": 2812,
+      "name": "The Ravenian"
+    },
+    {
+      "instanceID": 289,
+      "encounterID": 2813,
+      "name": "Vectus"
+    },
+    {
+      "instanceID": 289,
+      "encounterID": 3055,
+      "name": "Kormok"
+    },
+    {
+      "instanceID": 429,
+      "encounterID": 343,
+      "name": "Zevrim Thornhoof"
+    },
+    {
+      "instanceID": 429,
+      "encounterID": 344,
+      "name": "Hydrospawn"
+    },
+    {
+      "instanceID": 429,
+      "encounterID": 345,
+      "name": "Lethtendris"
+    },
+    {
+      "instanceID": 429,
+      "encounterID": 346,
+      "name": "Alzzin the Wildshaper"
+    },
+    {
+      "instanceID": 429,
+      "encounterID": 3759,
+      "name": "Isalien"
+    },
+    {
+      "instanceID": 429,
+      "encounterID": 2792,
+      "name": "Pusillin"
+    },
+    {
+      "instanceID": 429,
+      "encounterID": 350,
+      "name": "Tendris Warpwood"
+    },
+    {
+      "instanceID": 429,
+      "encounterID": 348,
+      "name": "Magister Kalendris"
+    },
+    {
+      "instanceID": 429,
+      "encounterID": 2794,
+      "name": "Tsu'zee"
+    },
+    {
+      "instanceID": 429,
+      "encounterID": 347,
+      "name": "Illyanna Ravenoak"
+    },
+    {
+      "instanceID": 429,
+      "encounterID": 349,
+      "name": "Immol'thar"
+    },
+    {
+      "instanceID": 429,
+      "encounterID": 361,
+      "name": "Prince Tortheldrin"
+    },
+    {
+      "instanceID": 429,
+      "encounterID": 2793,
+      "name": "Lord Hel'nurath"
+    },
+    {
+      "instanceID": 429,
+      "encounterID": 362,
+      "name": "Guard Mol'dar"
+    },
+    {
+      "instanceID": 429,
+      "encounterID": 363,
+      "name": "Stomper Kreeg"
+    },
+    {
+      "instanceID": 429,
+      "encounterID": 364,
+      "name": "Guard Fengus"
+    },
+    {
+      "instanceID": 429,
+      "encounterID": 365,
+      "name": "Guard Slip'kik"
+    },
+    {
+      "instanceID": 429,
+      "encounterID": 366,
+      "name": "Captain Kromcrush"
+    },
+    {
+      "instanceID": 429,
+      "encounterID": 367,
+      "name": "Cho'Rush the Observer"
+    },
+    {
+      "instanceID": 429,
+      "encounterID": 368,
+      "name": "King Gordok"
+    },
+    {
+      "instanceID": 329,
+      "encounterID": 2798,
+      "name": "Postmaster Malown"
+    },
+    {
+      "instanceID": 329,
+      "encounterID": 2799,
+      "name": "Skul"
+    },
+    {
+      "instanceID": 109,
+      "encounterID": 3585,
+      "name": "Hazzas"
+    },
+    {
+      "instanceID": 129,
+      "encounterID": 2781,
+      "name": "Plaguemaw the Rotting"
+    },
+    {
+      "instanceID": 129,
+      "encounterID": 2782,
+      "name": "Mordresh Fire Eye"
+    },
+    {
+      "instanceID": 129,
+      "encounterID": 2783,
+      "name": "Ragglesnout"
+    },
+    {
+      "instanceID": 129,
+      "encounterID": 2784,
+      "name": "Glutton"
+    },
+    {
+      "instanceID": 129,
+      "encounterID": 2785,
+      "name": "Amnennar the Coldbringer"
+    },
+    {
+      "instanceID": 2970,
+      "encounterID": 3511,
+      "name": "Primeval Elemental"
+    },
+    {
+      "instanceID": 229,
+      "encounterID": 271,
+      "name": "Urok Doomhowl"
+    },
+    {
+      "instanceID": 229,
+      "encounterID": 3070,
+      "name": "Lord Valthalak"
+    }
+  ],
+  "events": [
+    {
+      "instanceID": 33,
+      "instanceName": "Shadowfang Keep",
+      "difficultyID": 1,
+      "encounterID": 2748,
+      "encounterName": "Rethilgore",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 33,
+      "instanceName": "Shadowfang Keep",
+      "difficultyID": 1,
+      "encounterID": 2749,
+      "encounterName": "Razorclaw the Butcher",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 33,
+      "instanceName": "Shadowfang Keep",
+      "difficultyID": 1,
+      "encounterID": 2750,
+      "encounterName": "Baron Silverlaine",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 33,
+      "instanceName": "Shadowfang Keep",
+      "difficultyID": 1,
+      "encounterID": 2751,
+      "encounterName": "Commander Springvale",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 33,
+      "instanceName": "Shadowfang Keep",
+      "difficultyID": 1,
+      "encounterID": 2752,
+      "encounterName": "Odo the Blindwatcher",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 33,
+      "instanceName": "Shadowfang Keep",
+      "difficultyID": 1,
+      "encounterID": 2753,
+      "encounterName": "Fenrus the Devourer",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 33,
+      "instanceName": "Shadowfang Keep",
+      "difficultyID": 1,
+      "encounterID": 2754,
+      "encounterName": "Wolf Master Nandos",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 33,
+      "instanceName": "Shadowfang Keep",
+      "difficultyID": 1,
+      "encounterID": 2755,
+      "encounterName": "Archmage Arugal",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 36,
+      "instanceName": "Deadmines",
+      "difficultyID": 1,
+      "encounterID": 2741,
+      "encounterName": "Rhahk'Zor",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 36,
+      "instanceName": "Deadmines",
+      "difficultyID": 1,
+      "encounterID": 2742,
+      "encounterName": "Sneed",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 36,
+      "instanceName": "Deadmines",
+      "difficultyID": 1,
+      "encounterID": 2743,
+      "encounterName": "Gilnid",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 36,
+      "instanceName": "Deadmines",
+      "difficultyID": 1,
+      "encounterID": 2744,
+      "encounterName": "Captain Greenskin",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 36,
+      "instanceName": "Deadmines",
+      "difficultyID": 1,
+      "encounterID": 2745,
+      "encounterName": "Mr. Smite",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 36,
+      "instanceName": "Deadmines",
+      "difficultyID": 1,
+      "encounterID": 2747,
+      "encounterName": "Edwin VanCleef",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 43,
+      "instanceName": "Wailing Caverns",
+      "difficultyID": 1,
+      "encounterID": 585,
+      "encounterName": "Lady Anacondra",
+      "groupSize": 5,
+      "starts": 3,
+      "registered": true
+    },
+    {
+      "instanceID": 43,
+      "instanceName": "Wailing Caverns",
+      "difficultyID": 1,
+      "encounterID": 586,
+      "encounterName": "Lord Cobrahn",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 43,
+      "instanceName": "Wailing Caverns",
+      "difficultyID": 1,
+      "encounterID": 587,
+      "encounterName": "Kresh",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 43,
+      "instanceName": "Wailing Caverns",
+      "difficultyID": 1,
+      "encounterID": 588,
+      "encounterName": "Lord Pythas",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 43,
+      "instanceName": "Wailing Caverns",
+      "difficultyID": 1,
+      "encounterID": 589,
+      "encounterName": "Skum",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 43,
+      "instanceName": "Wailing Caverns",
+      "difficultyID": 1,
+      "encounterID": 590,
+      "encounterName": "Lord Serpentis",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 43,
+      "instanceName": "Wailing Caverns",
+      "difficultyID": 1,
+      "encounterID": 591,
+      "encounterName": "Verdan the Everliving",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 43,
+      "instanceName": "Wailing Caverns",
+      "difficultyID": 1,
+      "encounterID": 592,
+      "encounterName": "Mutanus the Devourer",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 47,
+      "instanceName": "Razorfen Kraul",
+      "difficultyID": 1,
+      "encounterID": 2773,
+      "encounterName": "Roogug",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 47,
+      "instanceName": "Razorfen Kraul",
+      "difficultyID": 1,
+      "encounterID": 2774,
+      "encounterName": "Aggem Thorncurse",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 47,
+      "instanceName": "Razorfen Kraul",
+      "difficultyID": 1,
+      "encounterID": 2775,
+      "encounterName": "Death Speaker Jargba",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 47,
+      "instanceName": "Razorfen Kraul",
+      "difficultyID": 1,
+      "encounterID": 2776,
+      "encounterName": "Overlord Ramtusk",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 47,
+      "instanceName": "Razorfen Kraul",
+      "difficultyID": 1,
+      "encounterID": 2777,
+      "encounterName": "Agathelos the Raging",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 47,
+      "instanceName": "Razorfen Kraul",
+      "difficultyID": 1,
+      "encounterID": 2778,
+      "encounterName": "Charlga Razorflank",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 48,
+      "instanceName": "Blackfathom Deeps",
+      "difficultyID": 1,
+      "encounterID": 2910,
+      "encounterName": "Aku'mai",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 48,
+      "instanceName": "Blackfathom Deeps",
+      "difficultyID": 1,
+      "encounterID": 2911,
+      "encounterName": "Twilight Lord Kelris",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 48,
+      "instanceName": "Blackfathom Deeps",
+      "difficultyID": 1,
+      "encounterID": 2912,
+      "encounterName": "Old Serra'kis",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 48,
+      "instanceName": "Blackfathom Deeps",
+      "difficultyID": 1,
+      "encounterID": 2914,
+      "encounterName": "Geilhast",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 48,
+      "instanceName": "Blackfathom Deeps",
+      "difficultyID": 1,
+      "encounterID": 2915,
+      "encounterName": "Lady Sarevess",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 48,
+      "instanceName": "Blackfathom Deeps",
+      "difficultyID": 1,
+      "encounterID": 2916,
+      "encounterName": "Ghamoo-ra",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 70,
+      "instanceName": "Uldaman",
+      "difficultyID": 1,
+      "encounterID": 547,
+      "encounterName": "Revelosh",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 70,
+      "instanceName": "Uldaman",
+      "difficultyID": 1,
+      "encounterID": 548,
+      "encounterName": "The Lost Dwarves",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 70,
+      "instanceName": "Uldaman",
+      "difficultyID": 1,
+      "encounterID": 549,
+      "encounterName": "Ironaya",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 70,
+      "instanceName": "Uldaman",
+      "difficultyID": 1,
+      "encounterID": 551,
+      "encounterName": "Ancient Stone Keeper",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 70,
+      "instanceName": "Uldaman",
+      "difficultyID": 1,
+      "encounterID": 552,
+      "encounterName": "Galgann Firehammer",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 70,
+      "instanceName": "Uldaman",
+      "difficultyID": 1,
+      "encounterID": 553,
+      "encounterName": "Grimlok",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 70,
+      "instanceName": "Uldaman",
+      "difficultyID": 1,
+      "encounterID": 554,
+      "encounterName": "Archaedas",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 70,
+      "instanceName": "Uldaman",
+      "difficultyID": 1,
+      "encounterID": 1887,
+      "encounterName": "Obsidian Sentinel",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 90,
+      "instanceName": "Gnomeregan",
+      "difficultyID": 1,
+      "encounterID": 2768,
+      "encounterName": "Grubbis",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 90,
+      "instanceName": "Gnomeregan",
+      "difficultyID": 1,
+      "encounterID": 2769,
+      "encounterName": "Viscous Fallout",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 90,
+      "instanceName": "Gnomeregan",
+      "difficultyID": 1,
+      "encounterID": 2770,
+      "encounterName": "Electrocutioner 6000",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 90,
+      "instanceName": "Gnomeregan",
+      "difficultyID": 1,
+      "encounterID": 2772,
+      "encounterName": "Mekgineer Thermaplugg",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 109,
+      "instanceName": "Sunken Temple",
+      "difficultyID": 1,
+      "encounterID": 3582,
+      "encounterName": "Atal'alarion",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 109,
+      "instanceName": "Sunken Temple",
+      "difficultyID": 1,
+      "encounterID": 3583,
+      "encounterName": "Avatar of Hakkar",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 109,
+      "instanceName": "Sunken Temple",
+      "difficultyID": 1,
+      "encounterID": 3584,
+      "encounterName": "Shade of Eranikus",
+      "groupSize": 5,
+      "starts": 4,
+      "registered": true
+    },
+    {
+      "instanceID": 109,
+      "instanceName": "Sunken Temple",
+      "difficultyID": 1,
+      "encounterID": 3586,
+      "encounterName": "Morphaz",
+      "groupSize": 5,
+      "starts": 3,
+      "registered": true
+    },
+    {
+      "instanceID": 109,
+      "instanceName": "Sunken Temple",
+      "difficultyID": 1,
+      "encounterID": 3587,
+      "encounterName": "Weaver",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 109,
+      "instanceName": "Sunken Temple",
+      "difficultyID": 1,
+      "encounterID": 3588,
+      "encounterName": "Dreamscythe",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 109,
+      "instanceName": "Sunken Temple",
+      "difficultyID": 1,
+      "encounterID": 3589,
+      "encounterName": "Jammal'an the Prophet",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 129,
+      "instanceName": "Razorfen Downs",
+      "difficultyID": 1,
+      "encounterID": 2780,
+      "encounterName": "Tuten'kash",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 189,
+      "instanceName": "Scarlet Monastery",
+      "difficultyID": 1,
+      "encounterID": 444,
+      "encounterName": "Interrogator Vishas",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 189,
+      "instanceName": "Scarlet Monastery",
+      "difficultyID": 1,
+      "encounterID": 446,
+      "encounterName": "Houndmaster Loksey",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 189,
+      "instanceName": "Scarlet Monastery",
+      "difficultyID": 1,
+      "encounterID": 447,
+      "encounterName": "Arcanist Doan",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 189,
+      "instanceName": "Scarlet Monastery",
+      "difficultyID": 1,
+      "encounterID": 448,
+      "encounterName": "Herod",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 189,
+      "instanceName": "Scarlet Monastery",
+      "difficultyID": 1,
+      "encounterID": 449,
+      "encounterName": "High Inquisitor Fairbanks",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 189,
+      "instanceName": "Scarlet Monastery",
+      "difficultyID": 1,
+      "encounterID": 450,
+      "encounterName": "High Inquisitor Whitemane",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 189,
+      "instanceName": "Scarlet Monastery",
+      "difficultyID": 1,
+      "encounterID": 2779,
+      "encounterName": "Bloodmage Thalnos",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 209,
+      "instanceName": "Zul'Farrak",
+      "difficultyID": 1,
+      "encounterID": 593,
+      "encounterName": "Hydromancer Velratha",
+      "groupSize": 5,
+      "starts": 4,
+      "registered": true
+    },
+    {
+      "instanceID": 209,
+      "instanceName": "Zul'Farrak",
+      "difficultyID": 1,
+      "encounterID": 594,
+      "encounterName": "Gahz'rilla",
+      "groupSize": 5,
+      "starts": 4,
+      "registered": true
+    },
+    {
+      "instanceID": 209,
+      "instanceName": "Zul'Farrak",
+      "difficultyID": 1,
+      "encounterID": 595,
+      "encounterName": "Antu'sul",
+      "groupSize": 5,
+      "starts": 4,
+      "registered": true
+    },
+    {
+      "instanceID": 209,
+      "instanceName": "Zul'Farrak",
+      "difficultyID": 1,
+      "encounterID": 596,
+      "encounterName": "Theka the Martyr",
+      "groupSize": 5,
+      "starts": 4,
+      "registered": true
+    },
+    {
+      "instanceID": 209,
+      "instanceName": "Zul'Farrak",
+      "difficultyID": 1,
+      "encounterID": 597,
+      "encounterName": "Witch Doctor Zum'rah",
+      "groupSize": 5,
+      "starts": 4,
+      "registered": true
+    },
+    {
+      "instanceID": 209,
+      "instanceName": "Zul'Farrak",
+      "difficultyID": 1,
+      "encounterID": 598,
+      "encounterName": "Nekrum Gutchewer",
+      "groupSize": 5,
+      "starts": 4,
+      "registered": true
+    },
+    {
+      "instanceID": 209,
+      "instanceName": "Zul'Farrak",
+      "difficultyID": 1,
+      "encounterID": 599,
+      "encounterName": "Shadowpriest Sezz'ziz",
+      "groupSize": 5,
+      "starts": 4,
+      "registered": true
+    },
+    {
+      "instanceID": 209,
+      "instanceName": "Zul'Farrak",
+      "difficultyID": 1,
+      "encounterID": 600,
+      "encounterName": "Chief Ukorz Sandscalp",
+      "groupSize": 5,
+      "starts": 4,
+      "registered": true
+    },
+    {
+      "instanceID": 229,
+      "instanceName": "Blackrock Spire",
+      "difficultyID": 1,
+      "encounterID": 267,
+      "encounterName": "Highlord Omokk",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 229,
+      "instanceName": "Blackrock Spire",
+      "difficultyID": 1,
+      "encounterID": 268,
+      "encounterName": "Shadow Hunter Vosh'gajin",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 229,
+      "instanceName": "Blackrock Spire",
+      "difficultyID": 1,
+      "encounterID": 269,
+      "encounterName": "War Master Voone",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 229,
+      "instanceName": "Blackrock Spire",
+      "difficultyID": 1,
+      "encounterID": 270,
+      "encounterName": "Mother Smolderweb",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 229,
+      "instanceName": "Blackrock Spire",
+      "difficultyID": 1,
+      "encounterID": 272,
+      "encounterName": "Quartermaster Zigris",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 229,
+      "instanceName": "Blackrock Spire",
+      "difficultyID": 1,
+      "encounterID": 273,
+      "encounterName": "Gizrul the Slavener",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 229,
+      "instanceName": "Blackrock Spire",
+      "difficultyID": 1,
+      "encounterID": 274,
+      "encounterName": "Halycon",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 229,
+      "instanceName": "Blackrock Spire",
+      "difficultyID": 1,
+      "encounterID": 275,
+      "encounterName": "Overlord Wyrmthalak",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 229,
+      "instanceName": "Blackrock Spire",
+      "difficultyID": 1,
+      "encounterID": 3062,
+      "encounterName": "Pyroguard Emberseer",
+      "groupSize": 5,
+      "starts": 3,
+      "registered": true
+    },
+    {
+      "instanceID": 229,
+      "instanceName": "Blackrock Spire",
+      "difficultyID": 1,
+      "encounterID": 3063,
+      "encounterName": "Warchief Rend Blackhand",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 229,
+      "instanceName": "Blackrock Spire",
+      "difficultyID": 1,
+      "encounterID": 3068,
+      "encounterName": "The Beast",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 229,
+      "instanceName": "Blackrock Spire",
+      "difficultyID": 1,
+      "encounterID": 3069,
+      "encounterName": "General Drakkisath",
+      "groupSize": 5,
+      "starts": 3,
+      "registered": true
+    },
+    {
+      "instanceID": 229,
+      "instanceName": "Blackrock Spire",
+      "difficultyID": 1,
+      "encounterID": 3761,
+      "encounterName": "Mor Grayhoof",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 230,
+      "instanceName": "Blackrock Depths",
+      "difficultyID": 1,
+      "encounterID": 227,
+      "encounterName": "High Interrogator Gerstahn",
+      "groupSize": 5,
+      "starts": 3,
+      "registered": true
+    },
+    {
+      "instanceID": 230,
+      "instanceName": "Blackrock Depths",
+      "difficultyID": 1,
+      "encounterID": 228,
+      "encounterName": "Lord Roccor",
+      "groupSize": 5,
+      "starts": 4,
+      "registered": true
+    },
+    {
+      "instanceID": 230,
+      "instanceName": "Blackrock Depths",
+      "difficultyID": 1,
+      "encounterID": 229,
+      "encounterName": "Houndmaster Grebmar",
+      "groupSize": 5,
+      "starts": 3,
+      "registered": true
+    },
+    {
+      "instanceID": 230,
+      "instanceName": "Blackrock Depths",
+      "difficultyID": 1,
+      "encounterID": 230,
+      "encounterName": "Ring of Law",
+      "groupSize": 5,
+      "starts": 6,
+      "registered": true
+    },
+    {
+      "instanceID": 230,
+      "instanceName": "Blackrock Depths",
+      "difficultyID": 1,
+      "encounterID": 231,
+      "encounterName": "Pyromancer Loregrain",
+      "groupSize": 5,
+      "starts": 3,
+      "registered": true
+    },
+    {
+      "instanceID": 230,
+      "instanceName": "Blackrock Depths",
+      "difficultyID": 1,
+      "encounterID": 232,
+      "encounterName": "Lord Incendius",
+      "groupSize": 5,
+      "starts": 3,
+      "registered": true
+    },
+    {
+      "instanceID": 230,
+      "instanceName": "Blackrock Depths",
+      "difficultyID": 1,
+      "encounterID": 233,
+      "encounterName": "Warder Stilgiss",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 230,
+      "instanceName": "Blackrock Depths",
+      "difficultyID": 1,
+      "encounterID": 234,
+      "encounterName": "Fineous Darkvire",
+      "groupSize": 5,
+      "starts": 3,
+      "registered": true
+    },
+    {
+      "instanceID": 230,
+      "instanceName": "Blackrock Depths",
+      "difficultyID": 1,
+      "encounterID": 235,
+      "encounterName": "Bael'Gar",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 230,
+      "instanceName": "Blackrock Depths",
+      "difficultyID": 1,
+      "encounterID": 236,
+      "encounterName": "General Angerforge",
+      "groupSize": 5,
+      "starts": 6,
+      "registered": true
+    },
+    {
+      "instanceID": 230,
+      "instanceName": "Blackrock Depths",
+      "difficultyID": 1,
+      "encounterID": 237,
+      "encounterName": "Golem Lord Argelmach",
+      "groupSize": 5,
+      "starts": 6,
+      "registered": true
+    },
+    {
+      "instanceID": 230,
+      "instanceName": "Blackrock Depths",
+      "difficultyID": 1,
+      "encounterID": 238,
+      "encounterName": "Hurley Blackbreath",
+      "groupSize": 5,
+      "starts": 6,
+      "registered": true
+    },
+    {
+      "instanceID": 230,
+      "instanceName": "Blackrock Depths",
+      "difficultyID": 1,
+      "encounterID": 239,
+      "encounterName": "Phalanx",
+      "groupSize": 5,
+      "starts": 8,
+      "registered": true
+    },
+    {
+      "instanceID": 230,
+      "instanceName": "Blackrock Depths",
+      "difficultyID": 1,
+      "encounterID": 240,
+      "encounterName": "Ribbly Screwspigot",
+      "groupSize": 5,
+      "starts": 6,
+      "registered": true
+    },
+    {
+      "instanceID": 230,
+      "instanceName": "Blackrock Depths",
+      "difficultyID": 1,
+      "encounterID": 241,
+      "encounterName": "Plugger Spazzring",
+      "groupSize": 5,
+      "starts": 3,
+      "registered": true
+    },
+    {
+      "instanceID": 230,
+      "instanceName": "Blackrock Depths",
+      "difficultyID": 1,
+      "encounterID": 242,
+      "encounterName": "Ambassador Flamelash",
+      "groupSize": 5,
+      "starts": 5,
+      "registered": true
+    },
+    {
+      "instanceID": 230,
+      "instanceName": "Blackrock Depths",
+      "difficultyID": 1,
+      "encounterID": 243,
+      "encounterName": "The Seven",
+      "groupSize": 5,
+      "starts": 5,
+      "registered": true
+    },
+    {
+      "instanceID": 230,
+      "instanceName": "Blackrock Depths",
+      "difficultyID": 1,
+      "encounterID": 244,
+      "encounterName": "Magmus",
+      "groupSize": 5,
+      "starts": 6,
+      "registered": true
+    },
+    {
+      "instanceID": 230,
+      "instanceName": "Blackrock Depths",
+      "difficultyID": 1,
+      "encounterID": 2790,
+      "encounterName": "Emperor Dagran Thaurissan",
+      "groupSize": 5,
+      "starts": 6,
+      "registered": true
+    },
+    {
+      "instanceID": 230,
+      "instanceName": "Blackrock Depths",
+      "difficultyID": 1,
+      "encounterID": 2791,
+      "encounterName": "The Vault",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 329,
+      "instanceName": "Stratholme",
+      "difficultyID": 1,
+      "encounterID": 472,
+      "encounterName": "The Unforgiven",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 329,
+      "instanceName": "Stratholme",
+      "difficultyID": 1,
+      "encounterID": 473,
+      "encounterName": "Hearthsinger Forresten",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 329,
+      "instanceName": "Stratholme",
+      "difficultyID": 1,
+      "encounterID": 474,
+      "encounterName": "Timmy the Cruel",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 329,
+      "instanceName": "Stratholme",
+      "difficultyID": 1,
+      "encounterID": 475,
+      "encounterName": "Cannon Master Willey",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 329,
+      "instanceName": "Stratholme",
+      "difficultyID": 1,
+      "encounterID": 476,
+      "encounterName": "Malor the Zealous",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 329,
+      "instanceName": "Stratholme",
+      "difficultyID": 1,
+      "encounterID": 477,
+      "encounterName": "Archivist Galford",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 329,
+      "instanceName": "Stratholme",
+      "difficultyID": 1,
+      "encounterID": 478,
+      "encounterName": "Balnazzar",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 329,
+      "instanceName": "Stratholme",
+      "difficultyID": 1,
+      "encounterID": 479,
+      "encounterName": "Baroness Anastari",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 329,
+      "instanceName": "Stratholme",
+      "difficultyID": 1,
+      "encounterID": 480,
+      "encounterName": "Nerub'enkan",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 329,
+      "instanceName": "Stratholme",
+      "difficultyID": 1,
+      "encounterID": 481,
+      "encounterName": "Maleki the Pallid",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 329,
+      "instanceName": "Stratholme",
+      "difficultyID": 1,
+      "encounterID": 482,
+      "encounterName": "Magistrate Barthilas",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 329,
+      "instanceName": "Stratholme",
+      "difficultyID": 1,
+      "encounterID": 483,
+      "encounterName": "Ramstein the Gorger",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 329,
+      "instanceName": "Stratholme",
+      "difficultyID": 1,
+      "encounterID": 484,
+      "encounterName": "Baron Rivendare",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 329,
+      "instanceName": "Stratholme",
+      "difficultyID": 1,
+      "encounterID": 2800,
+      "encounterName": "Stonespine",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 329,
+      "instanceName": "Stratholme",
+      "difficultyID": 1,
+      "encounterID": 3760,
+      "encounterName": "Jarien and Sothos",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 349,
+      "instanceName": "Maraudon",
+      "difficultyID": 1,
+      "encounterID": 422,
+      "encounterName": "Noxxion",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 349,
+      "instanceName": "Maraudon",
+      "difficultyID": 1,
+      "encounterID": 423,
+      "encounterName": "Razorlash",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 349,
+      "instanceName": "Maraudon",
+      "difficultyID": 1,
+      "encounterID": 424,
+      "encounterName": "Lord Vyletongue",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 349,
+      "instanceName": "Maraudon",
+      "difficultyID": 1,
+      "encounterID": 425,
+      "encounterName": "Celebras the Cursed",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 349,
+      "instanceName": "Maraudon",
+      "difficultyID": 1,
+      "encounterID": 426,
+      "encounterName": "Landslide",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 349,
+      "instanceName": "Maraudon",
+      "difficultyID": 1,
+      "encounterID": 427,
+      "encounterName": "Tinkerer Gizlock",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 349,
+      "instanceName": "Maraudon",
+      "difficultyID": 1,
+      "encounterID": 428,
+      "encounterName": "Rotgrip",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 349,
+      "instanceName": "Maraudon",
+      "difficultyID": 1,
+      "encounterID": 429,
+      "encounterName": "Princess Theradras",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 389,
+      "instanceName": "Ragefire Chasm",
+      "difficultyID": 1,
+      "encounterID": 2732,
+      "encounterName": "Oggleflint",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 389,
+      "instanceName": "Ragefire Chasm",
+      "difficultyID": 1,
+      "encounterID": 2733,
+      "encounterName": "Taragaman the Hungerer",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 389,
+      "instanceName": "Ragefire Chasm",
+      "difficultyID": 1,
+      "encounterID": 2734,
+      "encounterName": "Jergosh the Invoker",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 389,
+      "instanceName": "Ragefire Chasm",
+      "difficultyID": 1,
+      "encounterID": 2735,
+      "encounterName": "Bazzalan",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 2959,
+      "instanceName": "City of Dalaran",
+      "difficultyID": 1,
+      "encounterID": 3298,
+      "encounterName": "Arcane Anomaly",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 2959,
+      "instanceName": "City of Dalaran",
+      "difficultyID": 1,
+      "encounterID": 3299,
+      "encounterName": "Fel Ancient",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 2959,
+      "instanceName": "City of Dalaran",
+      "difficultyID": 1,
+      "encounterID": 3300,
+      "encounterName": "Mana Devourer",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 2959,
+      "instanceName": "City of Dalaran",
+      "difficultyID": 1,
+      "encounterID": 3301,
+      "encounterName": "Mana Elemental",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 2959,
+      "instanceName": "City of Dalaran",
+      "difficultyID": 1,
+      "encounterID": 3302,
+      "encounterName": "Unstable Sentinel",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 2959,
+      "instanceName": "City of Dalaran",
+      "difficultyID": 1,
+      "encounterID": 3303,
+      "encounterName": "Shade of the Archmage",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 2959,
+      "instanceName": "City of Dalaran",
+      "difficultyID": 1,
+      "encounterID": 3311,
+      "encounterName": "Atrexis the Grave Knight",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 2970,
+      "instanceName": "The Drowned City",
+      "difficultyID": 1,
+      "encounterID": 3474,
+      "encounterName": "Zul'Alai",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 2970,
+      "instanceName": "The Drowned City",
+      "difficultyID": 1,
+      "encounterID": 3475,
+      "encounterName": "Var'Taka",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 2970,
+      "instanceName": "The Drowned City",
+      "difficultyID": 1,
+      "encounterID": 3476,
+      "encounterName": "Captain Dreadrise",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 2970,
+      "instanceName": "The Drowned City",
+      "difficultyID": 1,
+      "encounterID": 3478,
+      "encounterName": "Deathless Guardians",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 2970,
+      "instanceName": "The Drowned City",
+      "difficultyID": 1,
+      "encounterID": 3479,
+      "encounterName": "Min'loth the Serpent",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 2974,
+      "instanceName": "Blackmaw Hold",
+      "difficultyID": 1,
+      "encounterID": 3315,
+      "encounterName": "Withermaw",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 2974,
+      "instanceName": "Blackmaw Hold",
+      "difficultyID": 1,
+      "encounterID": 3316,
+      "encounterName": "Impaan the Imprisoner",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 2974,
+      "instanceName": "Blackmaw Hold",
+      "difficultyID": 1,
+      "encounterID": 3322,
+      "encounterName": "Bonesnout the Unbroken",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 2974,
+      "instanceName": "Blackmaw Hold",
+      "difficultyID": 1,
+      "encounterID": 3323,
+      "encounterName": "Blackmaw Behemoth",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 2974,
+      "instanceName": "Blackmaw Hold",
+      "difficultyID": 1,
+      "encounterID": 3327,
+      "encounterName": "Elder Shaman Bloodmane",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 2974,
+      "instanceName": "Blackmaw Hold",
+      "difficultyID": 1,
+      "encounterID": 3334,
+      "encounterName": "Varrox Bleakhoof",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 2974,
+      "instanceName": "Blackmaw Hold",
+      "difficultyID": 1,
+      "encounterID": 3336,
+      "encounterName": "Unbound Spirit",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 2994,
+      "instanceName": "Alcaz Prison",
+      "difficultyID": 1,
+      "encounterID": 3403,
+      "encounterName": "Overseer Wrex",
+      "groupSize": 5,
+      "starts": 4,
+      "registered": true
+    },
+    {
+      "instanceID": 2994,
+      "instanceName": "Alcaz Prison",
+      "difficultyID": 1,
+      "encounterID": 3409,
+      "encounterName": "Blazeroar",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 2994,
+      "instanceName": "Alcaz Prison",
+      "difficultyID": 1,
+      "encounterID": 3410,
+      "encounterName": "Tidemistress Ca'zass",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 2994,
+      "instanceName": "Alcaz Prison",
+      "difficultyID": 1,
+      "encounterID": 3415,
+      "encounterName": "The Questioner",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 2994,
+      "instanceName": "Alcaz Prison",
+      "difficultyID": 1,
+      "encounterID": 3418,
+      "encounterName": "Katerina the Cleaner",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 2998,
+      "instanceName": "Excavation Site: Wetlands",
+      "difficultyID": 1,
+      "encounterID": 3480,
+      "encounterName": "Saltspine",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 2998,
+      "instanceName": "Excavation Site: Wetlands",
+      "difficultyID": 1,
+      "encounterID": 3481,
+      "encounterName": "Shadetooth",
+      "groupSize": 5,
+      "starts": 3,
+      "registered": true
+    },
+    {
+      "instanceID": 2998,
+      "instanceName": "Excavation Site: Wetlands",
+      "difficultyID": 1,
+      "encounterID": 3482,
+      "encounterName": "Relic Guardian",
+      "groupSize": 5,
+      "starts": 2,
+      "registered": true
+    },
+    {
+      "instanceID": 2999,
+      "instanceName": "Ruins of Lordaeron",
+      "difficultyID": 1,
+      "encounterID": 3353,
+      "encounterName": "Witherfang",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 2999,
+      "instanceName": "Ruins of Lordaeron",
+      "difficultyID": 1,
+      "encounterID": 3354,
+      "encounterName": "Rath'mael",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 2999,
+      "instanceName": "Ruins of Lordaeron",
+      "difficultyID": 1,
+      "encounterID": 3355,
+      "encounterName": "The Butcher",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 2999,
+      "instanceName": "Ruins of Lordaeron",
+      "difficultyID": 1,
+      "encounterID": 3357,
+      "encounterName": "The Abandoned",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 2999,
+      "instanceName": "Ruins of Lordaeron",
+      "difficultyID": 1,
+      "encounterID": 3411,
+      "encounterName": "Viktor the Vile",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 2999,
+      "instanceName": "Ruins of Lordaeron",
+      "difficultyID": 1,
+      "encounterID": 3412,
+      "encounterName": "Bjork",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 3001,
+      "instanceName": "The Shaper's Terrace",
+      "difficultyID": 1,
+      "encounterID": 3498,
+      "encounterName": "Titanosaur",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 3001,
+      "instanceName": "The Shaper's Terrace",
+      "difficultyID": 1,
+      "encounterID": 3499,
+      "encounterName": "Ravasaur Hunters",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 3001,
+      "instanceName": "The Shaper's Terrace",
+      "difficultyID": 1,
+      "encounterID": 3500,
+      "encounterName": "Thunderhoof",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 3001,
+      "instanceName": "The Shaper's Terrace",
+      "difficultyID": 1,
+      "encounterID": 3501,
+      "encounterName": "Venomridge",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 3001,
+      "instanceName": "The Shaper's Terrace",
+      "difficultyID": 1,
+      "encounterID": 3502,
+      "encounterName": "Nanaya",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 3001,
+      "instanceName": "The Shaper's Terrace",
+      "difficultyID": 1,
+      "encounterID": 3503,
+      "encounterName": "Cinder",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 3001,
+      "instanceName": "The Shaper's Terrace",
+      "difficultyID": 1,
+      "encounterID": 3505,
+      "encounterName": "Bolt",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 3001,
+      "instanceName": "The Shaper's Terrace",
+      "difficultyID": 1,
+      "encounterID": 3507,
+      "encounterName": "Direhorn Matriarch",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 3001,
+      "instanceName": "The Shaper's Terrace",
+      "difficultyID": 1,
+      "encounterID": 3597,
+      "encounterName": "Snowtalon",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 3001,
+      "instanceName": "The Shaper's Terrace",
+      "difficultyID": 1,
+      "encounterID": 3600,
+      "encounterName": "Vitrix",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 3039,
+      "instanceName": "Krol'dok Stronghold",
+      "difficultyID": 1,
+      "encounterID": 3449,
+      "encounterName": "Nar'gurk",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 3039,
+      "instanceName": "Krol'dok Stronghold",
+      "difficultyID": 1,
+      "encounterID": 3450,
+      "encounterName": "Slavecrusher Grox",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 3039,
+      "instanceName": "Krol'dok Stronghold",
+      "difficultyID": 1,
+      "encounterID": 3451,
+      "encounterName": "Overseer Mugg",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 3039,
+      "instanceName": "Krol'dok Stronghold",
+      "difficultyID": 1,
+      "encounterID": 3452,
+      "encounterName": "Twilight Commander Zarmok",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 3039,
+      "instanceName": "Krol'dok Stronghold",
+      "difficultyID": 1,
+      "encounterID": 3453,
+      "encounterName": "Handler Ashka",
+      "groupSize": 5,
+      "starts": 1,
+      "registered": true
+    },
+    {
+      "instanceID": 3052,
+      "instanceName": "The Barrow Deeps",
+      "difficultyID": 243,
+      "encounterID": 3483,
+      "encounterName": "Well of Sorrow",
+      "groupSize": 10,
+      "starts": 12,
+      "registered": false
+    },
+    {
+      "instanceID": 3052,
+      "instanceName": "The Barrow Deeps",
+      "difficultyID": 243,
+      "encounterID": 3484,
+      "encounterName": "Amethrax",
+      "groupSize": 10,
+      "starts": 7,
+      "registered": false
+    },
+    {
+      "instanceID": 3052,
+      "instanceName": "The Barrow Deeps",
+      "difficultyID": 243,
+      "encounterID": 3486,
+      "encounterName": "Elder Tangleclaw",
+      "groupSize": 10,
+      "starts": 1,
+      "registered": false
+    },
+    {
+      "instanceID": 3052,
+      "instanceName": "The Barrow Deeps",
+      "difficultyID": 243,
+      "encounterID": 3489,
+      "encounterName": "Khalith the Dreadspinner",
+      "groupSize": 10,
+      "starts": 1,
+      "registered": false
+    },
+    {
+      "instanceID": 3052,
+      "instanceName": "The Barrow Deeps",
+      "difficultyID": 243,
+      "encounterID": 3491,
+      "encounterName": "Chillhowl",
+      "groupSize": 10,
+      "starts": 4,
+      "registered": false
+    }
+  ]
+}

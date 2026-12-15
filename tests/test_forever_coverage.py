@@ -17,7 +17,15 @@ class ForeverCoverageTests(unittest.TestCase):
         self.assertTrue(report['current_build_ids_reverified'])
         self.assertEqual(evidence['build'], report['current_client_build_observed'])
         self.assertFalse(evidence['complete_tables'])
-        self.assertEqual(evidence['local_hotfixes']['row_changes'], 0)
+        hotfixes = evidence['local_hotfixes']
+        if hotfixes.get('build_matched_cache', True):
+            self.assertEqual(hotfixes['row_changes'], 0)
+        else:
+            # No cache written by this build: the overlay is unqualified, not clean.
+            self.assertIsNone(hotfixes['row_changes'])
+            self.assertNotEqual(hotfixes['cross_build_cache']['cache_build'], evidence['build'])
+            self.assertEqual(hotfixes['cross_build_cache']['dungeon_encounter_records_differing_from_71427_rows'], [])
+            self.assertIn('without a build-matched hotfix cache', report['candidate_status'])
         verified = {row['instanceID']: row for row in evidence['maps']}
         units = evidence['units']
         self.assertEqual(len(units), len({row['name'] for row in units}))
