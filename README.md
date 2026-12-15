@@ -15,8 +15,8 @@ Inspired by QE Dungeon Tips by QEdev.
 | | Retail | WoW Forever |
 |---|---|---|
 | **Package** | `KwikTip` | `KwikTip_Forever` |
-| **Release** | v3.7.0 | 0.1.0-alpha.8 |
-| **Download** | [CurseForge](https://www.curseforge.com/wow/addons/kwiktip) · [Wago](https://addons.wago.io/addons/kwiktip) · [WoWInterface](https://www.wowinterface.com/downloads/info27074-KwikTip.html) | [GitHub](https://github.com/postblink/KwikTip/releases/tag/forever-v0.1.0-alpha.8) · [Wago alpha](https://addons.wago.io/addons/kwiktip/versions?stability=alpha) · [CurseForge files](https://www.curseforge.com/wow/addons/kwiktip/files) |
+| **Release** | v3.7.0 | 0.1.0-alpha.9 |
+| **Download** | [CurseForge](https://www.curseforge.com/wow/addons/kwiktip) · [Wago](https://addons.wago.io/addons/kwiktip) · [WoWInterface](https://www.wowinterface.com/downloads/info27074-KwikTip.html) | [GitHub](https://github.com/postblink/KwikTip/releases/tag/forever-v0.1.0-alpha.9) · [Wago alpha](https://addons.wago.io/addons/kwiktip/versions?stability=alpha) · [CurseForge files](https://www.curseforge.com/wow/addons/kwiktip/files) |
 | **Good to know** | Tips for selected dungeons, raids, delves and Timewalking content. | Partial Normal-mode dungeon coverage; the alpha is still being verified in game. |
 
 CurseForge and Wago list the editions on the same project page. For Forever, select a file marked **Forever** and **Alpha**; CurseForge may require **Show alpha files**. WoWInterface distributes the Retail edition.
@@ -58,15 +58,15 @@ Retail v3.7.0 targets patch 12.1.7. Content and area detection vary by instance;
 
 ## WoW Forever
 
-The Forever alpha brings the same compact HUD to Normal-mode dungeons with its own encounter data. It is a separate package, not the Retail addon renamed.
+The Forever alpha brings the same compact HUD to Normal-mode dungeons and five Barrow Deeps raid bosses, with its own encounter data. It is a separate package, not the Retail addon renamed.
 
 - **Prepare between fights:** enable **Persistent Tip Window** to see dungeon-wide preparation and trash advice.
-- **Preview before the pull:** choose a boss in settings or use `/kwik boss` in a supported dungeon.
+- **Preview before the pull:** choose a boss in settings or use `/kwik boss` in a supported dungeon or raid.
 - **During the fight:** a matching encounter event takes over the HUD. A manual preview clears when combat starts.
 
-**Alpha limits:** coverage is partial and some optional encounters are not mapped. The addon does not automatically identify your wing, room or current trash pack, and it does not support alternate difficulty modes. Alpha.8 was checked against readable data from build 1.60.1.71427, without a hotfix cache from that build. In play on earlier builds the addon received the encounter event for 177 of its 238 registered tips, which does not show how the HUD displayed them. In-game display, persistence and encounter behavior have not yet been fully verified for this alpha.
+**Alpha limits:** coverage is partial and some optional encounters are not mapped. The addon does not automatically identify your wing, room or current trash pack, and it does not support alternate difficulty modes. Dungeon IDs were checked against readable data from build 1.60.1.71427, without a hotfix cache from that build. In play on earlier builds the addon received the encounter event for 177 of its 238 registered dungeon tips, which does not show how the HUD displayed them. The raid's encounter IDs cannot be read from client data; they come from the same saved record, and raid tips appear only in the 10-player raid they were recorded in. In-game display, persistence and encounter behavior have not yet been fully verified for this alpha.
 
-Alpha.8 adds nine boss tips, including the four Dungeon Set 2 summons, a manual Blackrock Spire wing filter, and [Maraudon quest guidance](docs/FOREVER_MARAUDON_QUESTS.md) via `/kwik quests` and `/kwik quests pickup`. See [what changed and why](docs/FOREVER_ALPHA8_20261214.md), the [coverage ledger](Forever/Coverage.json), and the [ID evidence](docs/FOREVER_CURRENT_IDS_71427.json) for readable rows on build 1.60.1.71427.
+Alpha.9 adds [Barrow Deeps raid tips](docs/FOREVER_BARROW_DEEPS_20261214.md) for Chillhowl, Elder Tangleclaw, Amethrax, Khalith the Dreadspinner and Well of Sorrow. Alpha.8 added nine dungeon boss tips, including the four Dungeon Set 2 summons, a manual Blackrock Spire wing filter, and [Maraudon quest guidance](docs/FOREVER_MARAUDON_QUESTS.md) via `/kwik quests` and `/kwik quests pickup`. See [what changed in alpha.8](docs/FOREVER_ALPHA8_20261214.md), the [coverage ledger](Forever/Coverage.json), and the [ID evidence](docs/FOREVER_CURRENT_IDS_71427.json) for readable rows on build 1.60.1.71427.
 
 ## Make it yours
 

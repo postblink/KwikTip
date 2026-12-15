@@ -35,18 +35,23 @@ local ns = {}
 assert(loadfile('Forever/DungeonData.lua'))('KwikTip_Forever', ns)
 for _, d in ipairs(ns.DUNGEONS) do
     assert(d.overview and #d.overview > 20, 'Missing preparation: '..d.name)
-    assert(#d.difficultyIDs == 1 and d.difficultyIDs[1] == 1, 'Normal only: '..d.name)
+    assert(d.type == 'dungeon' or d.type == 'raid', 'Unknown type: '..d.name)
+    assert(#d.difficultyIDs == 1, 'One difficulty only: '..d.name)
+    assert((d.type == 'dungeon') == (d.difficultyIDs[1] == 1), 'Dungeons are Normal only, raids never Normal: '..d.name)
     for _, boss in ipairs(d.bosses) do
         assert(boss.tip and #boss.tip > 15, 'Missing tip: '..boss.name)
-        print(d.instanceID .. '\\t' .. boss.encounterID .. '\\t' .. boss.name)
+        print(d.type .. '\\t' .. d.instanceID .. '\\t' .. d.difficultyIDs[1] .. '\\t' .. boss.encounterID .. '\\t' .. boss.name)
     end
 end
 '''
-        actual = {}
+        actual, raids = {}, {}
         for line in subprocess.check_output([lua, '-e', source], cwd=ROOT, text=True).splitlines():
-            map_id, encounter_id, name = line.split('\t', 2)
-            actual.setdefault(int(map_id), []).append((int(encounter_id), name))
+            kind, map_id, difficulty, encounter_id, name = line.split('\t', 4)
+            target = actual if kind == 'dungeon' else raids
+            target.setdefault(int(map_id), []).append((int(encounter_id), name, int(difficulty)))
         self.assertEqual(set(actual), set(verified))
+        self.check_raids(report, evidence, raids, verified)
+        actual = {map_id: [(e, n) for e, n, _ in rows] for map_id, rows in actual.items()}
         declared = {row['instanceID']: row for row in report['included_dungeons']}
         self.assertEqual(set(declared), set(verified))
         self.assertEqual(len(declared), len(report['included_dungeons']))
@@ -68,6 +73,42 @@ end
                 for encounter_id, name in encounters:
                     self.assertEqual(name, static[encounter_id]['name'])
                     self.assertIn(static[encounter_id]['tableDifficultyID'], (0, 1))
+
+    def check_raids(self, report, evidence, raids, verified_dungeons):
+        """Raid rows sit in an unreadable table section, so a raid encounter is admitted
+        only when the saved log shows the client sending that exact start event."""
+        declared = {row['instanceID']: row for row in report.get('included_raids', [])}
+        self.assertEqual(set(raids), set(declared))
+        self.assertFalse(set(raids) & set(verified_dungeons))
+        self.assertFalse(set(raids) & {row['instanceID'] for row in report['included_dungeons']})
+        readable_raid_maps = {row['instanceID'] for row in evidence['comparison']['added_maps'] if row['type'] == 2}
+        dungeon_ids = {i for row in report['included_dungeons'] for i in row['encounterIDs']}
+        for map_id, encounters in raids.items():
+            with self.subTest(raid=map_id):
+                row = declared[map_id]
+                self.assertIn(map_id, readable_raid_maps, 'The readable Map row must say this instance is a raid')
+                self.assertEqual(row['evidence_class'], 'observed encounter starts')
+                difficulty = {d for _, _, d in encounters}
+                self.assertEqual([next(iter(difficulty))], row['difficultyIDs'])
+                self.assertEqual(len(difficulty), 1)
+                ids = [e for e, _, _ in encounters]
+                self.assertEqual(ids, row['encounterIDs'])
+                self.assertEqual(len(ids), len(set(ids)))
+                self.assertFalse(set(ids) & dungeon_ids)
+                log = json.loads((ROOT / row['evidence']).read_text())
+                observed = {(e['instanceID'], e['difficultyID'], e['encounterID']): e
+                            for e in log['events'] + log['observed_unregistered']}
+                for encounter_id, name, encounter_difficulty in encounters:
+                    seen = observed.get((map_id, encounter_difficulty, encounter_id))
+                    self.assertIsNotNone(seen, f'{name} was never observed on this raid and difficulty')
+                    self.assertEqual(seen['encounterName'], name)
+                    self.assertGreaterEqual(seen['starts'], 1)
+                excluded = {x['encounterID'] for x in row.get('excluded_encounters', [])}
+                self.assertFalse(set(ids) & excluded)
+                cache_only = {x['encounterID'] for x in evidence['local_hotfixes']['cross_build_cache']
+                              ['dungeon_encounter_records_absent_from_readable_rows'] if x['instanceID'] == map_id}
+                self.assertLessEqual(cache_only - set(ids), excluded,
+                                     'Every cache-only raid encounter left out needs an explicit disposition')
 
 
 if __name__ == '__main__':

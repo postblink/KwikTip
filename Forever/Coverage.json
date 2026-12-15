@@ -1,10 +1,10 @@
 {
-  "version": "0.1.0-alpha.8",
+  "version": "0.1.0-alpha.9",
   "data_build": "1.60.1.71427 readable IDs; no build-matched hotfix cache yet; earlier snapshots preserved for provenance",
   "interface": 16001,
   "client_tested": false,
   "complete_dungeons": 0,
-  "full_scope": "Returning Classic dungeon units/wings, including Lower and Upper Blackrock Spire, plus nine new Forever dungeons; 35 tracked units on 28 maps",
+  "full_scope": "Returning Classic dungeon units/wings, including Lower and Upper Blackrock Spire, plus nine new Forever dungeons; 35 tracked units on 28 maps; raids are covered only where encounter starts have been observed",
   "included_dungeons": [
     {
       "instanceID": 3065,
@@ -784,14 +784,46 @@
   ],
   "not_included": [
     "All other dungeons",
-    "Raids",
+    "Hyjal Summit, Onyxia's Lair and other raid sizes or difficulties",
     "Per-room or per-pull routing",
     "NPC target detection"
   ],
-  "live_acceptance": "ENCOUNTER_START was received for 177 of 238 registered events in the owner's saved log through 2026-12-13, on earlier builds; that log does not show HUD display. The alpha.8 package's HUD, picker and quest guidance are not yet tested in the client",
+  "live_acceptance": "ENCOUNTER_START was received for 177 of 238 registered dungeon events and all 5 registered raid events in the owner's saved log through 2026-12-13, on earlier builds; that log does not show HUD display. The alpha.9 package's HUD, picker, quest guidance and raid tips are not yet tested in the client",
   "current_client_build_observed": "1.60.1.71427",
   "current_build_ids_reverified": true,
   "current_build_evidence": "docs/FOREVER_CURRENT_IDS_71427.json",
-  "candidate_status": "Alpha; partial Normal-mode coverage; 71427 readable IDs rechecked without a build-matched hotfix cache; in-client acceptance pending",
-  "live_events_evidence": "docs/FOREVER_LIVE_EVENTS_20261214.json"
+  "candidate_status": "Alpha; partial Normal-mode dungeon coverage and five Barrow Deeps raid bosses; 71427 readable IDs rechecked without a build-matched hotfix cache; in-client acceptance pending",
+  "live_events_evidence": "docs/FOREVER_LIVE_EVENTS_20261214.json",
+  "included_raids": [
+    {
+      "instanceID": 3052,
+      "name": "The Barrow Deeps",
+      "encounterIDs": [
+        3491,
+        3486,
+        3484,
+        3489,
+        3483
+      ],
+      "status": "source-backed boss tips for the five encounters seen in the owner's saved log; difficulty 243 (10 players) only; no trash advice",
+      "evidence": "docs/FOREVER_LIVE_EVENTS_20261214.json",
+      "evidence_class": "observed encounter starts",
+      "evidence_limits": "DungeonEncounter rows for this map are in a table section the offline reader cannot decode. The saved log shows the client sent these start events; it does not record the client build or show HUD display.",
+      "difficultyIDs": [
+        243
+      ],
+      "excluded_encounters": [
+        {
+          "encounterID": 3488,
+          "name": "Umbrinoth",
+          "reason": "seen only in a hotfix cache written by build 71346; no encounter start observed and no boss guide found"
+        },
+        {
+          "encounterID": 3490,
+          "name": "Sonya Darkhallow",
+          "reason": "seen only in a hotfix cache written by build 71346; no encounter start observed and no boss guide found"
+        }
+      ]
+    }
+  ]
 }
