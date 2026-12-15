@@ -645,7 +645,6 @@ KwikTip.DUNGEONS = {
         instanceID = 2970, name = "The Drowned City",
         season = "forever", type = "dungeon",
         difficultyIDs = { 1 }, previewNextBoss = false,
-        -- Guardians guidance is add-only; do not treat it as Deathless Marrow.
         overview = "Stop Profane Necromancer Conjure Spirit and Saltseer Coroner Healing Wave or Chain Lightning. Stay close against Risen Sentry charges. Watch your breath underwater.\n"
             .. "At Marrow, pick up the waves of adds and prioritize Deathless Guardians.",
         bosses = {
@@ -657,8 +656,9 @@ KwikTip.DUNGEONS = {
               tip = "Break Abyssal Bubbles to free trapped players, including the tank. Interrupt Waterbolt Volley and clear patrols before the pull." },
             { encounterID = 3511, name = "Primeval Elemental",
               tip = "Defeat the Undying Offerings to activate this optional boss. Watch your breath and surface when needed; prepare healing for Freeze Water." },
+            -- Client event name retained; the 3478 loot record links Deathless Marrow.
             { encounterID = 3478, name = "Deathless Guardians",
-              tip = "When Deathless Guardians spawn, focus them first; Shield Slam stuns." },
+              tip = "Pick up each wave of adds. Focus Deathless Guardians first; Shield Slam stuns. If later waves pile up, crowd-control the adds while finishing Marrow." },
             { encounterID = 3479, name = "Min'loth the Serpent",
               tip = "Save resources for the serpent phase after the troll form falls. Cleanse poison promptly and prepare for Fear." },
         },
@@ -670,7 +670,12 @@ KwikTip.DUNGEONS = {
         type = "dungeon",
         difficultyIDs = { 1 },
         previewNextBoss = false,
-        -- Shared Lower/Upper map: no wing detection.
+        -- Shared Lower/Upper map: manual picker grouping only, no wing detection.
+        previewWings = {
+            lower = { [267] = true, [268] = true, [269] = true, [270] = true, [271] = true,
+                [272] = true, [274] = true, [273] = true, [275] = true },
+            upper = { [3062] = true, [3063] = true, [3068] = true, [3069] = true, [3070] = true },
+        },
         -- Some tips still use explicitly provisional Classic strategy.
         overview = "Lower: control ogre casters and stop runners; check the Mother's Milk quest before cleansing. Upper: clear dragonkin before the egg event, stop egg openers, and pick up the whelps.",
         bosses = {

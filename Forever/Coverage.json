@@ -1,6 +1,6 @@
 {
   "version": "0.1.0-alpha.7",
-  "data_build": "1.60.1.71037 readable IDs and local-hotfix reconciliation; earlier per-entry files preserved for provenance",
+  "data_build": "1.60.1.71139 readable IDs and local-hotfix reconciliation; earlier snapshots preserved for provenance",
   "interface": 16001,
   "client_tested": false,
   "complete_dungeons": 0,
@@ -640,7 +640,7 @@
         1
       ],
       "data_build": "1.60.1.70888",
-      "status": "five boss tips and one Guardian add-event tip; partial Normal-only coverage; not client tested",
+      "status": "six event tips, including Marrow fight advice on the observed Deathless Guardians event; partial Normal-only coverage; updated HUD not client tested",
       "evidence": "docs/FOREVER_DROWNED_CITY_IDS_70888.json",
       "excluded_encounters": [
         {
@@ -720,8 +720,8 @@
     "NPC target detection"
   ],
   "live_acceptance": "Current readable IDs checked; new package HUD, encounters and room routing not yet tested in the client",
-  "current_client_build_observed": "1.60.1.71037",
+  "current_client_build_observed": "1.60.1.71139",
   "current_build_ids_reverified": true,
-  "current_build_evidence": "docs/FOREVER_CURRENT_IDS_71037.json",
-  "candidate_status": "Alpha; partial coverage; 71037 data not qualified against newer 71139; in-client acceptance pending"
+  "current_build_evidence": "docs/FOREVER_CURRENT_IDS_71139.json",
+  "candidate_status": "Unpublished alpha follow-up; partial Normal-mode coverage; 71139 readable IDs rechecked; in-client acceptance pending"
 }

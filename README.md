@@ -63,9 +63,9 @@ The Forever alpha brings the same compact HUD to Normal-mode dungeons with its o
 - **Preview before the pull:** choose a boss in settings or use `/kwik boss` in a supported dungeon.
 - **During the fight:** a matching encounter event takes over the HUD. A manual preview clears when combat starts.
 
-**Alpha limits:** coverage is partial and some optional encounters are not mapped. The addon does not automatically identify your wing, room or current trash pack, and it does not support alternate difficulty modes. Registered IDs were checked against readable client data from build 1.60.1.71037; those checks do not qualify newer build 1.60.1.71139. In-game display, persistence and encounter behavior have not yet been fully verified for this alpha.
+**Alpha limits:** coverage is partial and some optional encounters are not mapped. The addon does not automatically identify your wing, room or current trash pack, and it does not support alternate difficulty modes. The published alpha.7 was checked against readable data from build 1.60.1.71037. In-game display, persistence and encounter behavior have not yet been fully verified for this alpha.
 
-The [Forever coverage ledger](Forever/Coverage.json) lists included encounters and exclusions, with [ID evidence](docs/FOREVER_CURRENT_IDS_71037.json) for the checked build.
+The [unpublished coverage follow-up](docs/FOREVER_COVERAGE_FOLLOWUP.md) adds four encounter tips, a manual Blackrock Spire wing filter, and [Maraudon quest guidance](docs/FOREVER_MARAUDON_QUESTS.md) via `/kwik quests` and `/kwik quests pickup`. The [coverage ledger](Forever/Coverage.json) describes this source branch, with [ID evidence](docs/FOREVER_CURRENT_IDS_71139.json) for readable rows on build 1.60.1.71139.
 
 ## Make it yours
 

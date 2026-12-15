@@ -1036,15 +1036,22 @@ end
 
 -- Drowned City is admitted from exact-build readable DB2 sections only.
 local drowned = addon.DUNGEON_BY_INSTANCEID[2970]
-check(drowned ~= nil and #drowned.bosses == 6, "Drowned City includes Guardian-only counterplay")
+check(drowned ~= nil and #drowned.bosses == 6, "Drowned City retains six registered encounter events")
 for i, id in ipairs({3474,3475,3476,3511,3478,3479}) do
     check(drowned.bosses[i].encounterID == id, "Drowned City encounter matches verified 70888 row")
 end
 check(drowned.uiMapID == nil and drowned.areas == nil, "Drowned City has no guessed map or area routing")
-check(not contains(addon.BOSS_BY_ENCOUNTERID[3478].boss.tip, "Marrow") and not contains(addon.BOSS_BY_ENCOUNTERID[3478].boss.tip, "Bloodbolt"), "Deathless Guardians does not borrow Marrow advice")
 checkUnorderedClassicDungeon(drowned, "Drowned City", "DROWNED_CITY_NOTE")
 state.inInstance, state.instanceType, state.instanceID = true, "party", 2970
 state.difficultyID, state.mapID, state.subzone = 1, nil, ""
+emit("PLAYER_ENTERING_WORLD")
+emit("ENCOUNTER_START", 3478, "Deathless Guardians", 1, 5)
+check(addon.bossActive and addon.HUD:IsShown() and contains(addon._lastContent, "Deathless Guardians")
+    and contains(addon._lastContent, "Marrow") and contains(addon._lastContent, "Shield Slam"),
+    "the recorded Guardian event shows Marrow and Guardian counterplay under the client name")
+emit("ENCOUNTER_END", 3478, "Deathless Guardians", 1, 5, 1)
+emit("ENCOUNTER_START", 994104, "Deathless Marrow", 1, 5)
+check(not addon.bossActive, "Marrow's name cannot trigger a guessed separate event")
 for _, showOverview in ipairs({ false, true }) do
     KwikTipDB.showInDungeon = showOverview
     emit("PLAYER_ENTERING_WORLD")
@@ -1212,13 +1219,144 @@ check(contains(clearOut, "cleared") and addon._manualBossPreview == nil
     "/kwik boss clear dismisses preview and hides HUD")
 check(contains(captureSlash("help"), "/kwik boss"), "/kwik help documents /kwik boss")
 
--- Ambiguous match in Lower Blackrock Spire ("lord" matches Highlord Omokk and Overlord Wyrmthalak).
+do
+    local oldLog, oldFaction, oldSecret = C_QuestLog, UnitFactionGroup, issecretvalue
+    local active, ready, done = { [7070] = true, [7041] = true, [7028] = true }, {}, {}
+    local factionName, reads = "Alliance", 0
+    local secret = {}
+    issecretvalue = function(value) return value == secret end
+    UnitFactionGroup = function(unit) assert(unit == "player"); return factionName end
+    C_QuestLog = {
+        IsOnQuest = function(id) reads = reads + 1; return active[id] or false end,
+        ReadyForTurnIn = function(id) return ready[id] or false end,
+        IsQuestFlaggedCompleted = function(id) return done[id] or false end,
+        GetQuestObjectives = function(id)
+            if id == 7041 then return {{ text = "Vines healed: 3/8", finished = false }} end
+            if id == 7028 then return {{ text = secret, finished = false }} end
+        end,
+    }
+    check(contains(captureSlash("help"), "/kwik quests"), "/kwik help documents Maraudon quests")
+    local before = reads
+    emit("QUEST_LOG_UPDATE") -- Still in Ragefire Chasm.
+    check(reads == before and not contains(addon._lastContent, "Maraudon quests"), "other dungeons do not read Maraudon quests")
+    state.instanceID = 349
+    KwikTipDB.showInDungeon = true
+    emit("PLAYER_ENTERING_WORLD")
+    check(addon.HUD:IsShown() and contains(addon._lastContent, "Maraudon quests: 3 in your log"), "Maraudon overview shows active quest count")
+    check(contains(addon._lastContent, "\nUse /kwik quests"), "Maraudon overview puts the slash command on its own line")
+    local guide = captureSlash("quests")
+    check(contains(guide, "Shadowshard Rumblers") and contains(guide, "before the purple portal")
+        and contains(guide, "Archmage Tervosh") and not contains(guide, "Uthel'nay"), "active Alliance quest uses its giver and outer purple route")
+    check(contains(guide, "orange-crystal pool") and contains(guide, "Vylestem Vines") and contains(guide, "Noxxious Scion")
+        and contains(guide, "Vines healed: 3/8") and contains(guide, "Talendria"), "active vial quest gives pre-portal and instanced steps and readable progress")
+    check(contains(guide, "25 Theradric Crystal Carvings") and not contains(guide, "Legends of Maraudon"), "active guide excludes unaccepted quests and uses Forever carving count")
+    active[7070], ready[7041] = false, true
+    emit("QUEST_LOG_UPDATE")
+    check(contains(addon._lastContent, "Maraudon quests: 2 in your log"), "quest-log event updates the HUD after a quest leaves the log")
+    guide = captureSlash("quests")
+    check(contains(guide, "Ready to turn in") and contains(guide, "Nijel's Point")
+        and not contains(guide, "Noxxious Scion"), "completed objective routes to turn-in instead of back to the vines")
+    emit("ENCOUNTER_START", 422, "Noxxion", 1, 5)
+    emit("QUEST_LOG_UPDATE")
+    check(addon.bossActive and contains(addon._lastContent, "Noxxion") and not contains(addon._lastContent, "Maraudon quests:"), "quest updates do not replace active boss mechanics")
+    emit("ENCOUNTER_END", 422, "Noxxion", 1, 5, 1)
+    check(contains(addon._lastContent, "Maraudon quests: 2 in your log"), "quest hint returns with overview after the fight")
+    KwikTipDB.showInDungeon = false
+    emit("ZONE_CHANGED_NEW_AREA")
+    check(not addon.HUD:IsShown() and contains(captureSlash("quests"), "Twisted Evils"), "manual quest help works with HUD overview off")
+    state.inInstance, state.instanceType, state.instanceID = false, "none", 0
+    emit("PLAYER_ENTERING_WORLD")
+    factionName, done[7028] = "Horde", true
+    guide = captureSlash("Quests PICKUP")
+    check(contains(guide, "Uthel'nay") and contains(guide, "Vark Battlescar") and contains(guide, "Selendra")
+        and contains(guide, "Olana Brighthoof") and not contains(guide, "Archmage Tervosh") and not contains(guide, "Willow"), "outside pickup guide filters by faction and completed history")
+    check(contains(guide, "Cavindra") and contains(guide, "Zaetar's Spirit") and contains(guide, "Celebras the Redeemed"), "pickup guide includes easily missed cave and dungeon starters")
+    active = { [7067] = true, [7044] = true, [93404] = true, [96776] = true }
+    guide = captureSlash("quests")
+    check(contains(guide, "Gelk") and contains(guide, "Magra") and contains(guide, "Kolk") and contains(guide, "Maraudos") and contains(guide, "Veng"), "Pariah guide distinguishes all five khan locations")
+    check(contains(guide, "Noxxion") and contains(guide, "Lord Vyletongue") and contains(guide, "Celebras the Cursed"), "Legends guide covers both wings and the merge")
+    check(contains(guide, "Rotgrip") and contains(guide, "Landslide"), "Forever-only quests give lower-dungeon landmarks")
+    active = { [7046] = true, [7064] = true, [7066] = true }
+    ready[7046], ready[7066] = true, true
+    guide = captureSlash("quests")
+    check(contains(guide, "Celebras the Redeemed after the ritual") and contains(guide, "Keeper Remulos in Moonglade")
+        and contains(guide, "Princess Theradras at Zaetar's Grave") and contains(guide, "Selendra"), "scepter, princess and seed lead to the correct next NPC")
+    active = {}
+    check(contains(captureSlash("quests"), "No covered Maraudon quests in your log"), "a readable empty log is distinguished from unavailable data")
+    check(contains(captureSlash("quests nonsense"), "Usage: /kwik quests [pickup]"), "unknown quest subcommands report usage")
+    C_QuestLog.IsOnQuest = function() return secret end
+    check(contains(captureSlash("quests"), "Quest log unavailable"), "restricted quest reads do not claim an empty log")
+    C_QuestLog.IsOnQuest = function() error("unavailable") end
+    check(contains(captureSlash("quests"), "Quest log unavailable"), "failed quest reads do not break the slash handler")
+    C_QuestLog = nil
+    check(contains(captureSlash("quests"), "Quest log unavailable") and contains(captureSlash("quests pickup"), "Cavindra"), "offline pickup guide remains usable without the quest API")
+    factionName = nil
+    guide = captureSlash("quests pickup")
+    check(contains(guide, "Cavindra") and not contains(guide, "Uthel'nay") and not contains(guide, "Archmage Tervosh"), "unknown faction does not suggest opposing-faction quests")
+    C_QuestLog, UnitFactionGroup, issecretvalue = oldLog, oldFaction, oldSecret
+    state.inInstance, state.instanceType, state.instanceID = true, "party", 389
+    emit("PLAYER_ENTERING_WORLD")
+end
+
+-- Ambiguous match in Lower Blackrock Spire ("lord" matches Highlord Wyrmthalak and Overlord Wyrmthalak).
 state.instanceID = 229
 emit("PLAYER_ENTERING_WORLD")
 local ambigOut = captureSlash("boss lord")
 check(contains(ambigOut, "Multiple bosses match") and addon._manualBossPreview == nil
     and not addon.HUD:IsShown(),
     "/kwik boss refuses to guess on ambiguous boss names")
+
+do
+    local function click(button)
+        button:GetScript("OnClick")(button)
+    end
+    local function checkWing(expected, label)
+        local actual = {}
+        for _, row in ipairs(ui.rows) do
+            if row:IsShown() and row._boss then
+                actual[#actual + 1] = row._boss.encounterID
+            end
+        end
+        check(table.concat(actual, ",") == expected, label)
+    end
+
+    addon:ToggleConfig()
+    click(ui.dropBtn)
+    check(ui.dropList:IsShown() and ui.wingButtons and ui.wingButtons.lower:IsShown(),
+        "Blackrock Spire offers manual wing filters in the picker")
+    checkWing("267,268,269,270,271,272,274,273,275,3062,3063,3068,3069,3070", "Spire starts with all bosses")
+    click(ui.wingButtons.upper)
+    checkWing("3062,3063,3068,3069,3070", "Upper filter shows only Upper Spire in data order")
+    click(ui.rows[1])
+    check(addon.HUD:IsShown() and contains(addon._lastContent, "Pyroguard Emberseer"),
+        "choosing an Upper row previews its actual encounter")
+    click(ui.dropBtn)
+    click(ui.wingButtons.lower)
+    checkWing("267,268,269,270,271,272,274,273,275", "Lower filter has no stale Upper rows")
+    check(contains(addon._lastContent, "Pyroguard Emberseer"), "filtering the list does not replace a selected preview")
+    captureSlash("boss clear")
+    check(contains(captureSlash("boss 10"), "Pyroguard Emberseer") and contains(addon._lastContent, "Pyroguard Emberseer"),
+        "slash numbering is independent of manual wing filter")
+    emit("ENCOUNTER_START", 3062, "Real Upper event", 1, 10)
+    check(addon.bossActive and addon._manualBossPreview == nil and contains(addon._lastContent, "Real Upper event"),
+        "Upper events take over even with Lower selected")
+    emit("PLAYER_REGEN_DISABLED")
+    check(not ui.dropList:IsShown(), "combat closes the filtered picker")
+    emit("ENCOUNTER_END", 3062, "Real Upper event", 1, 10, 1)
+    emit("PLAYER_REGEN_ENABLED")
+    click(ui.dropBtn)
+    check(ui.dropList:IsShown(), "filtered picker reopens after combat")
+    click(ui.wingButtons.all)
+    checkWing("267,268,269,270,271,272,274,273,275,3062,3063,3068,3069,3070", "All restores both wings")
+    click(ui.wingButtons.upper)
+    state.instanceID = 389
+    emit("PLAYER_ENTERING_WORLD")
+    check(not ui.wingButtons.lower:IsShown(), "no wing filter in Ragefire Chasm")
+    state.instanceID = 229
+    emit("PLAYER_ENTERING_WORLD")
+    checkWing("267,268,269,270,271,272,274,273,275,3062,3063,3068,3069,3070", "re-entry resets the manual filter")
+    addon:ToggleConfig()
+end
 
 -- 4. Persistent Tip Window ON restores overview + personal note when cleared.
 state.instanceID, state.subzone = 389, ""

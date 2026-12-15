@@ -21,4 +21,5 @@ Locale\tips.lua
 Core.lua
 Frames.lua
 UI_Config.lua
+MaraudonQuests.lua
 Flavor.lua

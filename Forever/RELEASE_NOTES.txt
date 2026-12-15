@@ -4,9 +4,14 @@ KwikTip Forever @VERSION@ — dungeon refresh alpha
 - Manual pre-pull boss picker and /kwik boss; actual encounter tips take over.
 - Krol'dok Stronghold, additional dungeon encounters, and sharper Zul'Farrak
   and Classic-wing preparation.
+- Manual All / Lower / Upper filter in Blackrock Spire's pre-pull picker.
+- Maraudon quest guidance: pickup locations, wing and lower-cavern routes,
+  and turn-ins for quests in your log. See /kwik quests [pickup].
+- Deathless Marrow fight advice on the existing Deathless Guardians event;
+  the client event name and ID are unchanged.
 - Readable map, Normal-mode and encounter IDs rechecked at Forever
-  1.60.1.71037. Local hotfixes did not change the checked rows. Newer build
-  1.60.1.71139 has not been qualified by these checks.
+  1.60.1.71139. The checked rows match 71037 and the local hotfix snapshot did
+  not change them. Unreadable table sections are not qualified.
 
 Coverage is partial. There is no automatic wing or room/pack routing, no
 alternate-mode support, and in-client acceptance has not been established.

@@ -12,6 +12,11 @@ GET STARTED
 - Turn on Persistent Tip Window for dungeon-wide preparation and trash advice.
 - Choose a boss in settings or type /kwik boss in a supported dungeon to list
   available boss tips. Use /kwik boss <number or name> to preview one.
+- In Blackrock Spire, use All, Lower or Upper in the picker to filter the list.
+  This is manual; it does not detect your wing or change encounter triggers.
+- In Maraudon, the persistent overview points to /kwik quests for routes for
+  quests in your log. Use /kwik quests pickup to see where to get the quests,
+  including from outside the dungeon. Details are printed in your local chat.
 - A matching boss encounter takes over the HUD. Combat clears a manual preview;
   after the fight, the overview returns if you enabled it, otherwise the HUD
   stays quiet. /kwik boss clear dismisses a manual preview.
@@ -29,8 +34,8 @@ preparation but no automatic boss tip; Demon Fall Canyon and Karazhan Crypts
 have client data rows but their live availability is unconfirmed.
 
 Registered map, Normal-mode and encounter IDs were checked against readable
-Forever 1.60.1.71037 client data and a local hotfix snapshot. Those checks do
-not qualify newer build 1.60.1.71139. The alpha has passed offline load and
+Forever 1.60.1.71139 client data and a local hotfix snapshot. Some table sections
+remain unreadable. The alpha has passed offline load and
 routing tests, but in-client display, persistence and encounter behavior have
 not been fully verified. The picker and newer tips use English where a
 translation is unavailable.

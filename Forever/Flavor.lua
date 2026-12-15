@@ -249,6 +249,23 @@ function KwikTip:InitForeverBossPreviewUI(cfg, parent, anchor, makeSectionHeader
     listHeader:SetText("Known bosses (list, not pull order):")
     listHeader:SetTextColor(0.9, 0.75, 0.3)
 
+    local wingButtons = {}
+    for i, option in ipairs({ {"all", "All"}, {"lower", "Lower"}, {"upper", "Upper"} }) do
+        local key, label = option[1], option[2]
+        local button = CreateFrame("Button", nil, bossDropList, "UIPanelButtonTemplate")
+        button:SetPoint("TOPLEFT", bossDropList, "TOPLEFT", 6 + (i - 1) * 76, -HEADER_H)
+        button:SetSize(70, 21)
+        button:SetText(label)
+        button:Hide()
+        button:SetScript("OnClick", function()
+            local dungeon = getSupportedDungeon(KwikTip)
+            if not bossDropList:IsShown() or not dungeon or not dungeon.previewWings or isInCombat(KwikTip) then return end
+            KwikTip._bossPreviewUI.wing = key
+            KwikTip:RefreshForeverBossPreviewUI()
+        end)
+        wingButtons[key] = button
+    end
+
     local bossScroll = CreateFrame("ScrollFrame", nil, bossDropList)
     bossScroll:SetPoint("TOPLEFT", bossDropList, "TOPLEFT", 1, -HEADER_H)
     bossScroll:SetPoint("BOTTOMRIGHT", bossDropList, "BOTTOMRIGHT", -1, 1)
@@ -326,6 +343,8 @@ function KwikTip:InitForeverBossPreviewUI(cfg, parent, anchor, makeSectionHeader
         hintText   = hintText,
         statusText = statusText,
         rows       = bossRows,
+        wingButtons = wingButtons,
+        wing       = "all",
         ensureRow  = ensureRow,
         scroll     = bossScroll,
         scrollChild = bossScrollChild,
@@ -342,6 +361,16 @@ function KwikTip:RefreshForeverBossPreviewUI()
 
     local combat = isInCombat(self)
     local dungeon, unavailableReason = getSupportedDungeon(self)
+    local wings = dungeon and dungeon.previewWings
+    if not wings then ui.wing = "all" end
+    for key, button in pairs(ui.wingButtons) do
+        if wings and not combat then
+            button:Show()
+            setButtonEnabled(button, key ~= ui.wing)
+        else
+            button:Hide()
+        end
+    end
 
     if combat then
         ui.dropList:Hide()
@@ -390,20 +419,27 @@ function KwikTip:RefreshForeverBossPreviewUI()
         end
     end
 
-    for i, boss in ipairs(dungeon.bosses) do
-        local row = ui.ensureRow(i)
-        row._boss = boss
-        row._lbl:SetText(boss.name)
-        row:Show()
+    local count = 0
+    local filter = wings and wings[ui.wing]
+    ui.listHeader:SetText(wings and "Filter by wing (not pull order):" or "Known bosses (list, not pull order):")
+    for _, boss in ipairs(dungeon.bosses) do
+        if not filter or filter[boss.encounterID] then
+            count = count + 1
+            local row = ui.ensureRow(count)
+            row._boss = boss
+            row._lbl:SetText(boss.name)
+            row:Show()
+        end
     end
-    for j = #dungeon.bosses + 1, #ui.rows do
+    for j = count + 1, #ui.rows do
         ui.rows[j]._boss = nil
         ui.rows[j]:Hide()
     end
 
-    local count = #dungeon.bosses
+    local headerH = ui.headerH + (wings and 25 or 0)
+    ui.scroll:SetPoint("TOPLEFT", ui.dropList, "TOPLEFT", 1, -headerH)
     ui.scrollChild:SetSize(ui.dropW - 2, math.max(1, count) * ui.rowH)
-    ui.dropList:SetSize(ui.dropW, ui.headerH + math.min(count, ui.maxRows) * ui.rowH + 2)
+    ui.dropList:SetSize(ui.dropW, headerH + math.min(count, ui.maxRows) * ui.rowH + 2)
     ui.scroll:SetVerticalScroll(0)
 end
 
@@ -488,6 +524,7 @@ function KwikTip:OnEncounterEnd(success, encounterID)
     end
 end
 
+local MARAUDON_ID = 349
 local UpdateContent = KwikTip.UpdateContent
 function KwikTip:UpdateContent()
     -- A zone change can arrive without ENCOUNTER_END (teleport/disconnect).
@@ -528,6 +565,9 @@ function KwikTip:UpdateContent()
     if not displayName or displayName == "" then displayName = dungeon.name end
     local content = "|cffffcc00" .. displayName .. "|r\n"
         .. "|cffffffffDungeon overview|r\n|cffbbbbbb" .. dungeon.overview .. "|r"
+    if instanceID == MARAUDON_ID then
+        content = content .. "\n|cff99ddbb" .. self:MaraudonQuestHint() .. "|r"
+    end
     local key = self:GetNoteKey()
     local note = key and KwikTipDB.notes and KwikTipDB.notes[key]
     if note and note ~= "" then content = content .. "\n|cffffdd88" .. note .. "|r" end
@@ -576,9 +616,14 @@ SlashCmdList["KWIKTIP"] = function(msg)
         KwikTip:HandleBossCommand(arg)
         return
     end
+    if lower == "quests" or lower:match("^quests%s+") then
+        KwikTip:HandleMaraudonQuestCommand(lower:match("^quests%s*(.*)$"))
+        return
+    end
     prevSlash(msg)
     if lower == "help" then
         print("  /kwik boss      — list or preview a boss tip in the current dungeon (out of combat)")
+        print("  /kwik quests [pickup] — Maraudon quest routes or where to pick up quests")
     end
 end
 
@@ -587,8 +632,16 @@ flavorFrame:RegisterEvent("PLAYER_REGEN_DISABLED")
 flavorFrame:RegisterEvent("PLAYER_REGEN_ENABLED")
 flavorFrame:RegisterEvent("PLAYER_ENTERING_WORLD")
 flavorFrame:RegisterEvent("ZONE_CHANGED_NEW_AREA")
+pcall(flavorFrame.RegisterEvent, flavorFrame, "QUEST_LOG_UPDATE")
 flavorFrame:SetScript("OnEvent", function(_, event)
-    if event == "PLAYER_REGEN_DISABLED" then
+    if event == "QUEST_LOG_UPDATE" then
+        if not KwikTip.bossActive and not KwikTip._manualBossPreview
+            and KwikTipDB and KwikTipDB.showInDungeon then
+            local _, _, _, _, _, _, _, instanceID = GetInstanceInfo()
+            local dungeon = instanceID == MARAUDON_ID and KwikTip.DUNGEON_BY_INSTANCEID[MARAUDON_ID]
+            if dungeon and inDungeon(dungeon) then KwikTip:UpdateContent() end
+        end
+    elseif event == "PLAYER_REGEN_DISABLED" then
         KwikTip._inCombat = true
         KwikTip:ClearBossPreview()
         if KwikTip.RefreshForeverBossPreviewUI then
