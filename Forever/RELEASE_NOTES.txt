@@ -1,20 +1,18 @@
-KwikTip Forever @VERSION@ — dungeon refresh alpha
+KwikTip Forever @VERSION@ — dungeon and Barrow Deeps alpha
 
-- New boss tips: the Dungeon Set 2 summons (Theldren, Isalien, Jarien and
-  Sothos, Mor Grayhoof), Ribbly Screwspigot, Vitrix, Ravasaur Hunters,
-  Kirtonos and Kormok. Summon steps are in each dungeon's preparation advice.
-- Manual All / Lower / Upper filter in Blackrock Spire's pre-pull picker.
-- Maraudon quest guidance: pickup locations, wing and lower-cavern routes,
-  and turn-ins for quests in your log. See /kwik quests [pickup].
-- Deathless Marrow fight advice on the existing Deathless Guardians event;
-  the client event name and ID are unchanged.
-- Dungeon preparation and trash priorities stay in Persistent Tip Window, with
-  the manual pre-pull boss picker and /kwik boss.
-- Readable map, Normal-mode and encounter IDs rechecked at Forever
-  1.60.1.71427. Previously checked rows are unchanged and the four summon
-  encounters are new. No hotfix cache from this build was available, and
-  unreadable table sections are not qualified.
+- New: boss tips for five Barrow Deeps raid bosses (Chillhowl, Elder
+  Tangleclaw, Amethrax, Khalith the Dreadspinner, Well of Sorrow), with the
+  manual pre-pull picker and /kwik boss working in the raid.
+- Raid tips appear only in the 10-player raid they were recorded in. The
+  encounter IDs come from a saved in-game encounter log, because the client
+  rows for this raid cannot be read offline.
+- No raid trash advice. Other Barrow Deeps bosses, Hyjal Summit and Onyxia's
+  Lair have no tips.
+- Dungeon coverage is unchanged from alpha.8: 238 Normal-mode encounter tips
+  on 28 maps, checked against readable Forever 1.60.1.71427 data without a
+  hotfix cache from that build.
 
 Coverage is partial. There is no automatic wing or room/pack routing, no
-alternate-mode support, and in-client acceptance has not been established.
-See the repository coverage ledger for supported encounters and open gaps.
+alternate-mode dungeon support, and in-client acceptance has not been
+established. See the repository coverage ledger for supported encounters and
+open gaps.

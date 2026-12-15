@@ -1,6 +1,6 @@
 # Forever dungeon coverage
 
-Normal mode only. This table describes alpha.8. See the [runtime ledger](../Forever/Coverage.json), the [71427 evidence](FOREVER_CURRENT_IDS_71427.json), the [saved-event ledger](FOREVER_LIVE_EVENTS_20261214.json) and [what changed](FOREVER_ALPHA8_20261214.md). There are 238 registered events across 28 maps, versus 229 on the same maps in alpha.7. The addon received the encounter event for 177 of them in play on earlier builds; no dungeon has completed in-client acceptance of the HUD.
+Normal-mode dungeons only; this table is unchanged in alpha.9, which adds the Barrow Deeps raid described in [its own note](FOREVER_BARROW_DEEPS_20261214.md). The dungeon table was last revised for alpha.8. See the [runtime ledger](../Forever/Coverage.json), the [71427 evidence](FOREVER_CURRENT_IDS_71427.json), the [saved-event ledger](FOREVER_LIVE_EVENTS_20261214.json) and [what changed](FOREVER_ALPHA8_20261214.md). There are 238 registered events across 28 maps, versus 229 on the same maps in alpha.7. The addon received the encounter event for 177 of them in play on earlier builds; no dungeon has completed in-client acceptance of the HUD.
 
 | Dungeon | Instance | Events |
 |---|---:|---|

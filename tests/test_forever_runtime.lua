@@ -199,7 +199,14 @@ for _, name in ipairs({ "DUNGEON_BY_INSTANCEID", "DUNGEON_BY_UIMAPID", "BOSS_BY_
     check(type(addon[name]) == "table", "package initializes " .. name)
 end
 check(type(addon.DUNGEONS) == "table", "Forever data table exists")
-check(#addon.DUNGEONS == 28, "candidate contains exactly twenty-eight dungeon records")
+do
+    local dungeons, raids = 0, 0
+    for _, entry in ipairs(addon.DUNGEONS) do
+        if entry.type == "raid" then raids = raids + 1 else dungeons = dungeons + 1 end
+    end
+    check(dungeons == 28, "candidate contains exactly twenty-eight dungeon records")
+    check(raids == 1, "candidate contains exactly one raid record")
+end
 local hall = addon.DUNGEON_BY_INSTANCEID[3065]
 local ragefire = addon.DUNGEON_BY_INSTANCEID[389]
 local stockade = addon.DUNGEON_BY_INSTANCEID[34]
@@ -284,9 +291,14 @@ check(addon.BOSS_BY_ENCOUNTERID[598].boss.tip == addon.BOSS_BY_ENCOUNTERID[599].
 check(contains(addon.DUNGEON_BY_INSTANCEID[209].overview, "Shadowhunter"), "Zul'Farrak overview provides specific trash counterplay")
 check(contains(addon.DUNGEON_BY_INSTANCEID[3039].overview, "Shaman"), "Krol'dok overview provides specific trash counterplay")
 for _, dungeon in ipairs(addon.DUNGEONS) do
-    check(type(dungeon.difficultyIDs) == "table" and #dungeon.difficultyIDs == 1
-        and dungeon.difficultyIDs[1] == 1,
-        "shipped dungeon explicitly restricts sourced advice to Normal difficulty")
+    check(type(dungeon.difficultyIDs) == "table" and #dungeon.difficultyIDs == 1,
+        "shipped entry restricts sourced advice to one difficulty")
+    if dungeon.type == "raid" then
+        check(dungeon.difficultyIDs[1] ~= 1, "shipped raid names the difficulty its events were observed on")
+    else
+        check(dungeon.type == "dungeon" and dungeon.difficultyIDs[1] == 1,
+            "shipped dungeon explicitly restricts sourced advice to Normal difficulty")
+    end
 end
 check(hall.uiMapID == nil and hall.areas == nil and next(addon.DUNGEON_BY_UIMAPID) == nil,
     "no guessed Hall city-map or subzone fallback is shipped")
@@ -346,24 +358,28 @@ check(assetTextures >= 3, "minimap/settings create all three packaged asset refe
 for _, shippedDungeon in ipairs(addon.DUNGEONS) do
     check(addon.DUNGEON_BY_INSTANCEID[shippedDungeon.instanceID] == shippedDungeon,
         "shipped dungeon has a working instance index")
-    state.inInstance, state.instanceType = true, "party"
+    -- Each entry is exercised in its own instance type and on its own difficulty:
+    -- party and Normal for a dungeon, raid and the observed difficulty for a raid.
+    local ownType = shippedDungeon.type == "raid" and "raid" or "party"
+    local ownMode = shippedDungeon.difficultyIDs[1]
+    state.inInstance, state.instanceType, state.difficultyID = true, ownType, ownMode
     state.instanceID, state.mapID = shippedDungeon.instanceID, shippedDungeon.uiMapID
     state.instanceName, state.subzone = "Localized shipped dungeon", ""
     emit("PLAYER_ENTERING_WORLD")
     for _, shippedBoss in ipairs(shippedDungeon.bosses or {}) do
-        emit("ENCOUNTER_START", shippedBoss.encounterID, "Localized shipped boss", 1, 5)
+        emit("ENCOUNTER_START", shippedBoss.encounterID, "Localized shipped boss", ownMode, 5)
         check(addon.bossActive and addon._activeBossEntry.boss == shippedBoss,
             "shipped encounter resolves through its production index")
         check(contains(addon._lastContent, shippedBoss.tip),
             "shipped encounter renders its authored tip")
-        emit("ENCOUNTER_END", shippedBoss.encounterID, "Localized shipped boss", 1, 5, 0)
+        emit("ENCOUNTER_END", shippedBoss.encounterID, "Localized shipped boss", ownMode, 5, 0)
     end
 
     for _, shippedBoss in ipairs(shippedDungeon.bosses or {}) do
         state.instanceID, state.mapID = 990001, nil
         state.instanceName = "Unrelated synthetic party instance"
         emit("PLAYER_ENTERING_WORLD")
-        emit("ENCOUNTER_START", shippedBoss.encounterID, "Wrong-instance shipped boss", 1, 5)
+        emit("ENCOUNTER_START", shippedBoss.encounterID, "Wrong-instance shipped boss", ownMode, 5)
         check(not addon.bossActive and addon._activeBossEntry == nil
             and addon._lastContent == "" and not addon.HUD:IsShown(),
             "each shipped encounter fails closed in an unrelated instance")
@@ -371,9 +387,11 @@ for _, shippedDungeon in ipairs(addon.DUNGEONS) do
         for _, otherDungeon in ipairs(addon.DUNGEONS) do
             if otherDungeon ~= shippedDungeon then
                 state.instanceID, state.mapID = otherDungeon.instanceID, otherDungeon.uiMapID
+                state.instanceType = otherDungeon.type == "raid" and "raid" or "party"
+                state.difficultyID = otherDungeon.difficultyIDs[1]
                 state.instanceName = "Localized other shipped dungeon"
                 emit("PLAYER_ENTERING_WORLD")
-                emit("ENCOUNTER_START", shippedBoss.encounterID, "Cross-dungeon shipped boss", 1, 5)
+                emit("ENCOUNTER_START", shippedBoss.encounterID, "Cross-dungeon shipped boss", state.difficultyID, 5)
                 check(not addon.bossActive and addon._activeBossEntry == nil
                     and addon._lastContent == "" and not addon.HUD:IsShown(),
                     "each shipped encounter is rejected in every other shipped dungeon")
@@ -382,18 +400,19 @@ for _, shippedDungeon in ipairs(addon.DUNGEONS) do
     end
 
     state.instanceID, state.mapID = shippedDungeon.instanceID, shippedDungeon.uiMapID
+    state.instanceType, state.difficultyID = ownType, ownMode
     state.instanceName = "Localized current shipped dungeon"
     emit("PLAYER_ENTERING_WORLD")
     local ownBoss = shippedDungeon.bosses[1]
     for _, foreignDungeon in ipairs(addon.DUNGEONS) do
         if foreignDungeon ~= shippedDungeon then
-            emit("ENCOUNTER_START", ownBoss.encounterID, "Legitimate current encounter", 1, 5)
-            emit("ENCOUNTER_START", foreignDungeon.bosses[1].encounterID, "Rejected foreign encounter", 1, 5)
+            emit("ENCOUNTER_START", ownBoss.encounterID, "Legitimate current encounter", ownMode, 5)
+            emit("ENCOUNTER_START", foreignDungeon.bosses[1].encounterID, "Rejected foreign encounter", ownMode, 5)
             check(addon.bossActive and addon._activeBossEntry.boss == ownBoss
                 and contains(addon._lastContent, "Legitimate current encounter")
                 and not contains(addon._lastContent, "Rejected foreign encounter"),
                 "a foreign dungeon event cannot replace the current dungeon's active boss tip")
-            emit("ENCOUNTER_END", ownBoss.encounterID, "Legitimate current encounter", 1, 5, 0)
+            emit("ENCOUNTER_END", ownBoss.encounterID, "Legitimate current encounter", ownMode, 5, 0)
         end
     end
 
@@ -423,12 +442,12 @@ for _, shippedDungeon in ipairs(addon.DUNGEONS) do
             "known encounter with unknown or zero difficulty fails closed")
     end
     KwikTipDB.showInDungeon = false
-    state.difficultyID = 1
+    state.difficultyID = ownMode
     emit("PLAYER_ENTERING_WORLD")
-    emit("ENCOUNTER_START", ownBoss.encounterID, "Normal-mode recovery boss", 1, 5)
+    emit("ENCOUNTER_START", ownBoss.encounterID, "Normal-mode recovery boss", ownMode, 5)
     check(addon.bossActive and contains(addon._lastContent, ownBoss.tip),
         "returning to Normal difficulty restores the sourced encounter tip")
-    emit("ENCOUNTER_END", ownBoss.encounterID, "Normal-mode recovery boss", 1, 5, 0)
+    emit("ENCOUNTER_END", ownBoss.encounterID, "Normal-mode recovery boss", ownMode, 5, 0)
 
     -- The event mode is a separate client signal. A Normal instance cannot
     -- make an alternate/unknown encounter mode safe by implication, and a
@@ -439,9 +458,9 @@ for _, shippedDungeon in ipairs(addon.DUNGEONS) do
             or eventModeCase == "zero" and 0 or nil
         for _, showOverview in ipairs({ false, true }) do
             KwikTipDB.showInDungeon = showOverview
-            state.difficultyID = 1
+            state.difficultyID = ownMode
             emit("PLAYER_ENTERING_WORLD")
-            emit("ENCOUNTER_START", ownBoss.encounterID, "Valid Normal fight before contradictory event", 1, 5)
+            emit("ENCOUNTER_START", ownBoss.encounterID, "Valid Normal fight before contradictory event", ownMode, 5)
             check(addon.bossActive and addon._activeBossEntry.boss == ownBoss,
                 "Normal instance and matching Normal event establish a valid fight")
             emit("ENCOUNTER_START", ownBoss.encounterID, "Contradictory event mode", eventMode, 5)
@@ -456,15 +475,17 @@ for _, shippedDungeon in ipairs(addon.DUNGEONS) do
                 check(addon._lastContent == "" and not addon.HUD:IsShown(),
                     "rejected event mode clears fight text and hides HUD when overview is off")
             end
-            emit("ENCOUNTER_START", ownBoss.encounterID, "Recovered matching Normal event", 1, 5)
+            emit("ENCOUNTER_START", ownBoss.encounterID, "Recovered matching Normal event", ownMode, 5)
             check(addon.bossActive and addon._activeBossEntry.boss == ownBoss
                 and contains(addon._lastContent, "Recovered matching Normal event"),
                 "a matching Normal event recovers after the rejected event mode")
-            emit("ENCOUNTER_END", ownBoss.encounterID, "Recovered matching Normal event", 1, 5, 0)
+            emit("ENCOUNTER_END", ownBoss.encounterID, "Recovered matching Normal event", ownMode, 5, 0)
         end
     end
     KwikTipDB.showInDungeon = false
 end
+-- Later sections assume a party instance on Normal unless they say otherwise.
+state.instanceType, state.difficultyID = "party", 1
 
 -- The Hall overview is an explicit instance-wide option, not inferred area or
 -- target coverage. These are simulated client routes, not observed game IDs.
@@ -971,6 +992,83 @@ do
             "summon preparation is available before the pull: " .. map)
     end
     check(contains(addon.BOSS_BY_ENCOUNTERID[478].boss.tip, "40% health"), "Balnazzar tip states the transform threshold")
+    state.inInstance, state.instanceType, state.instanceID, state.difficultyID = false, "none", 0, 1
+    emit("PLAYER_ENTERING_WORLD")
+end
+
+-- The Barrow Deeps raid: five observed events, served only in the raid on the
+-- difficulty they were observed on.
+do
+    local raid = addon.DUNGEON_BY_INSTANCEID[3052]
+    check(raid ~= nil and raid.type == "raid" and raid.previewNextBoss == false, "Barrow Deeps is registered as a raid without a guessed order")
+    local bosses = {
+        { 3491, "Chillhowl", "Furious Smash" },
+        { 3486, "Elder Tangleclaw", "Totemic Resurgence" },
+        { 3484, "Amethrax", "Crystal Breaker" },
+        { 3489, "Khalith the Dreadspinner", "Coiled Gallows" },
+        { 3483, "Well of Sorrow", "Power Overwhelming" },
+    }
+    check(#raid.bosses == #bosses, "only the observed Barrow Deeps events are registered")
+    check(addon.BOSS_BY_ENCOUNTERID[3488] == nil and addon.BOSS_BY_ENCOUNTERID[3490] == nil,
+        "cache-only Barrow Deeps events are not registered")
+    local function enter(instanceType, instanceID, difficultyID)
+        state.inInstance, state.instanceType = true, instanceType
+        state.instanceID, state.difficultyID = instanceID, difficultyID
+        emit("PLAYER_ENTERING_WORLD")
+    end
+    for _, row in ipairs(bosses) do
+        local id, name, marker = row[1], row[2], row[3]
+        local entry = addon.BOSS_BY_ENCOUNTERID[id]
+        check(entry and entry.dungeon == raid and entry.boss.name == name and contains(entry.boss.tip, marker),
+            "raid event is registered under the client name with specific counterplay: " .. id)
+        -- { instanceType, instanceID, instance difficulty, event difficulty, expected }
+        for _, fixture in ipairs({
+            { "raid", 3052, 243, 243, true },
+            { "raid", 3052, 1, 1, false },        -- another raid difficulty
+            { "raid", 3052, 244, 244, false },
+            { "raid", 3052, 243, 244, false },    -- event contradicts the instance
+            { "party", 3052, 243, 243, false },   -- not a raid instance
+            { "party", 3052, 1, 1, false },
+            { "raid", 389, 243, 243, false },     -- a dungeon map reported as a raid
+            { "party", 389, 1, 1, false },        -- another instance
+        }) do
+            KwikTipDB.showInDungeon = false
+            enter(fixture[1], fixture[2], fixture[3])
+            emit("ENCOUNTER_START", id, name, fixture[4], 10)
+            if fixture[5] then
+                check(addon.bossActive and addon.HUD:IsShown() and contains(addon._lastContent, marker),
+                    "raid event shows its tip in the raid on the observed difficulty: " .. id)
+            else
+                check(not addon.bossActive and not addon.HUD:IsShown(),
+                    "raid event stays quiet elsewhere: " .. id .. " " .. fixture[1] .. " " .. fixture[2] .. " " .. fixture[3] .. "/" .. fixture[4])
+            end
+            emit("ENCOUNTER_END", id, name, fixture[4], 10, 1)
+            check(not addon.bossActive and not addon.HUD:IsShown(), "raid event end leaves no stale tip: " .. id)
+        end
+    end
+    -- Opt-in overview and the manual picker work in the raid, and only there.
+    KwikTipDB.showInDungeon = true
+    enter("raid", 3052, 243)
+    check(contains(addon._lastContent, raid.overview), "raid overview is shown with the Persistent Tip Window on")
+    check(contains(addon._lastContent, "Raid overview") and not contains(addon._lastContent, "Dungeon overview"),
+        "the raid overview is labelled as a raid")
+    local picked, reason = addon:GetBossPreviewDungeon()
+    check(picked == raid and reason == nil, "boss preview is available in the raid")
+    check(addon:PreviewBoss(5) and contains(addon._lastContent, "Power Overwhelming"), "a raid boss can be previewed before the pull")
+    addon:ClearBossPreview()
+    enter("raid", 3052, 244)
+    picked, reason = addon:GetBossPreviewDungeon()
+    check(picked == nil and contains(reason, "raid size or difficulty"), "boss preview explains an unsupported raid difficulty")
+    check(not contains(addon._lastContent or "", raid.overview), "raid overview is not shown on another difficulty")
+    enter("raid", 389, 1)
+    picked, reason = addon:GetBossPreviewDungeon()
+    check(picked == nil and contains(reason, "Normal only"), "a dungeon reported as a raid instance stays unsupported")
+    -- A dungeon's event is still refused inside the raid.
+    enter("raid", 3052, 243)
+    KwikTipDB.showInDungeon = false
+    emit("ENCOUNTER_START", 2732, "Oggleflint", 243, 10)
+    check(not addon.bossActive, "a dungeon event does not show inside the raid")
+    emit("ENCOUNTER_END", 2732, "Oggleflint", 243, 10, 1)
     state.inInstance, state.instanceType, state.instanceID, state.difficultyID = false, "none", 0, 1
     emit("PLAYER_ENTERING_WORLD")
 end

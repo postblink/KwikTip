@@ -8,6 +8,13 @@ Add an entry only for settled decisions or explicit supersessions. Describe the 
 
 ## Current decisions
 
+### 2026-12-14 — Forever raid encounters are admitted from observed encounter starts
+
+- **Decision:** A Forever raid encounter is registered only when the saved encounter log shows the client sending its `ENCOUNTER_START` in that raid, and it is served only in a raid instance on the difficulty it was observed on. Dungeon entries keep the existing rule: readable client rows, party instances, Normal only.
+- **Why:** The `DungeonEncounter` rows for the Forever raids are in a table section the offline reader cannot decode, so the dungeon rule cannot admit them. An observed start is direct evidence of the event the addon listens for.
+- **Consequence:** Raids are listed under `included_raids` in `Forever/Coverage.json` with the evidence class `observed encounter starts`. Encounters seen only in a hotfix cache stay excluded with a recorded reason. A new raid size or difficulty needs its own observation before it is served.
+- **Source:** `docs/FOREVER_BARROW_DEEPS_20261214.md`, `tests/test_forever_coverage.py`.
+
 ### 2026-09-27 — Forever release scope is full dungeon coverage
 
 - **Decision:** The Forever-specific KwikTip release targets all Vanilla-era dungeon content units/wings plus all nine new Forever dungeons; it is not a two-dungeon preview or a nine-new-dungeon-only flavor. The current matrix has 26 Classic units (including Upper Blackrock Spire) plus nine new dungeons, but the exact total stays provisional until the client resolves the 34-vs-35 roster discrepancy.
