@@ -15,7 +15,7 @@ Inspired by QE Dungeon Tips by QEdev.
 | | Retail | WoW Forever |
 |---|---|---|
 | **Package** | `KwikTip` | `KwikTip_Forever` |
-| **Release** | v3.6.0 | 0.1.0-alpha.9 |
+| **Release** | v3.7.0 | 0.1.0-alpha.9 |
 | **Download** | [CurseForge](https://www.curseforge.com/wow/addons/kwiktip) · [Wago](https://addons.wago.io/addons/kwiktip) · [WoWInterface](https://www.wowinterface.com/downloads/info27074-KwikTip.html) | [GitHub](https://github.com/postblink/KwikTip/releases/tag/forever-v0.1.0-alpha.9) · [Wago alpha](https://addons.wago.io/addons/kwiktip/versions?stability=alpha) · [CurseForge files](https://www.curseforge.com/wow/addons/kwiktip/files) |
 | **Good to know** | Tips for selected dungeons, raids, delves and Timewalking content. | Partial Normal-mode dungeon coverage; the alpha is still being verified in game. |
 
@@ -49,11 +49,12 @@ CurseForge and Wago list the editions on the same project page. For Forever, sel
 KwikTip surfaces authored tips for supported encounters and mapped areas. Depending on the content, you may see boss mechanics, trash priorities, and notes for tanks, healers or damage dealers.
 
 - **Mapped areas:** the HUD can change as you move through supported subzones, including some boss rooms before the pull.
+- **Trash between bosses:** enable **Persistent Tip Window** to see trash tips for the packs leading up to the next boss. `/kwik trash` prints the full list, and `/kwik trash 2` switches to the second boss's section.
 - **Mythic+:** see active affix tips and Blizzard's banked Enemy Forces progress when available.
 - **Raids and delves:** use encounter guidance in supported content; delve tips are opt-in.
-- **Timewalking:** selected tips are available across registered dungeons, but coverage is incomplete.
+- **Timewalking:** every registered dungeon boss has a short tip. Most are basic reminders that have not been checked in a Timewalking run.
 
-Retail v3.6.0 targets patch 12.1.7. Content and area detection vary by instance; not every boss or trash pack has a tip.
+Retail v3.7.0 targets patch 12.1.7. Content and area detection vary by instance; not every boss or trash pack has a tip. Trash tips are grouped by the boss they lead up to; the addon does not identify the pack in front of you.
 
 ## WoW Forever
 
