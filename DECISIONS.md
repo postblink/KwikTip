@@ -8,6 +8,13 @@ Add an entry only for settled decisions or explicit supersessions. Describe the 
 
 ## Current decisions
 
+### 2026-12-14 — Retail trash tips are shown by boss section
+
+- **Decision:** Each Retail trash entry names the boss it leads up to (`section`). Between fights, the Persistent Tip Window shows the section for the next boss, limited to six entries or about 500 characters. `/kwik trash` prints the whole section and `/kwik trash <n>` selects one by hand.
+- **Why:** Hostile units cannot be identified in 12.x and only boss rooms have confirmed subzone names, so per-mob trash tips had been authored but not displayed since 1.5.25.
+- **Consequence:** Sections follow the "<Boss> Trash" headings of the guide the tips come from. The current section is the last boss pulled, or the one after the last kill, and is not saved across a reload. In a key the section replaces the affix-details view; the one-line affix summary stays. Area tips remain the way to attach advice to a confirmed subzone.
+- **Source:** `Core.lua` (Trash sections), `tests/test_trash_sections.lua`.
+
 ### 2026-09-27 — Forever release scope is full dungeon coverage
 
 - **Decision:** The Forever-specific KwikTip release targets all Vanilla-era dungeon content units/wings plus all nine new Forever dungeons; it is not a two-dungeon preview or a nine-new-dungeon-only flavor. The current matrix has 26 Classic units (including Upper Blackrock Spire) plus nine new dungeons, but the exact total stays provisional until the client resolves the 34-vs-35 roster discrepancy.

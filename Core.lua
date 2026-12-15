@@ -402,6 +402,77 @@ local function FormatAreaContent(dungeon, difficultyID)
 end
 
 -- ============================================================
+-- Trash sections
+-- ============================================================
+-- Hostile units cannot be identified in 12.x, so trash tips are not matched to
+-- the pack in front of the player. Each trash entry instead names the boss it
+-- leads up to (trash[].section = index into dungeon.bosses), and the section
+-- for the next boss is shown in the Persistent Tip Window between fights.
+-- "Next boss" is the last boss pulled this visit, or the one after the last
+-- kill; /kwik trash <n> sets it by hand. It is not saved across a reload.
+
+-- The HUD lists a section until it has six entries or about 500 characters of
+-- tips, whichever comes first, and always at least two. /kwik trash prints all.
+local TRASH_HUD_ENTRIES = 6
+local TRASH_HUD_CHARS   = 500
+
+local function TrashForSection(dungeon, section)
+    local mobs = {}
+    for _, mob in ipairs(dungeon.trash or {}) do
+        if mob.section == section and Prose(mob.tip) then
+            mobs[#mobs + 1] = mob
+        end
+    end
+    return mobs
+end
+
+-- Returns the HUD or chat block for one trash section, or nil when the
+-- section has no boss or no tips. capped applies the HUD limits above.
+local function FormatTrashContent(dungeon, section, capped)
+    local boss = dungeon.bosses[section]
+    if not boss then return nil end
+    local mobs = TrashForSection(dungeon, section)
+    if #mobs == 0 then return nil end
+
+    local displayName = dungeon.name
+    local instanceName = GetInstanceInfo()
+    if instanceName and instanceName ~= "" then
+        displayName = instanceName
+    end
+    local lines = { FormatHeader(displayName, string.format(L.TRASH_HEADING, boss.name)) }
+    local shown, used = 0, 0
+    for i, mob in ipairs(mobs) do
+        if capped and i > 2 and (i > TRASH_HUD_ENTRIES or used + #mob.tip > TRASH_HUD_CHARS) then break end
+        lines[#lines + 1] = GOLD .. mob.name .. RESET .. ": " .. GRAY .. mob.tip .. RESET
+        shown, used = i, used + #mob.tip
+    end
+    if shown < #mobs then
+        lines[#lines + 1] = GRAY .. string.format(L.TRASH_MORE, #mobs - shown) .. RESET
+    end
+    return table.concat(lines, "\n")
+end
+
+function KwikTip:GetTrashSection(dungeon)
+    local progress = self._trashProgress
+    if not progress or progress.dungeon ~= dungeon then
+        progress = { dungeon = dungeon, section = 1 }
+        self._trashProgress = progress
+    end
+    return progress.section
+end
+
+function KwikTip:SetTrashSection(dungeon, section)
+    self._trashProgress = { dungeon = dungeon, section = section }
+end
+
+local function BossIndex(dungeon, boss)
+    for i, candidate in ipairs(dungeon.bosses) do
+        if candidate == boss then return i end
+    end
+    return nil
+end
+
+-- ============================================================
 -- User notes
 -- ============================================================
 
@@ -471,6 +542,8 @@ function KwikTip:OnEncounterStart(encounterID, encounterName, difficultyID, grou
 
     self._activeBossEntry = entry
     self.bossActive = true
+    local bossIndex = BossIndex(entry.dungeon, entry.boss)
+    if bossIndex then self:SetTrashSection(entry.dungeon, bossIndex) end
     local content = FormatBossContent(entry.dungeon, entry.boss, difficultyID)
     local bar = entry.dungeon.mythicPlus and FormatAffixBar()
     local cStart = bar and (content .. "\n" .. bar) or content
@@ -498,6 +571,7 @@ function KwikTip:OnEncounterEnd(success)
             local dungeon = lastEntry.dungeon
             for i, boss in ipairs(dungeon.bosses) do
                 if boss == lastEntry.boss then
+                    self:SetTrashSection(dungeon, i + 1)
                     local nextBoss = dungeon.bosses[i + 1]
                     if nextBoss then
                         local bar     = dungeon.mythicPlus and FormatAffixBar()
@@ -524,6 +598,7 @@ end
 -- Called by CHALLENGE_MODE_START. Logs the keystone and refreshes content so
 -- the affix bar/details appear in the HUD immediately on entering the key.
 function KwikTip:OnChallengeModeStart()
+    self._trashProgress = nil  -- a new key starts at the first section
     if KwikTipDB and C_ChallengeMode then
         local level, affixes = C_ChallengeMode.GetActiveKeystoneInfo()
         if level then
@@ -612,6 +687,7 @@ function KwikTip:UpdateContent()
     if not IsSupportedInstance(inInstance, instanceType) then
         self.areaActive    = false
         self.dungeonActive = false
+        self._trashProgress = nil
         self:SetContent("")
         if self._targetEventsRegistered then
             frame:UnregisterEvent("UNIT_SPELLCAST_START")
@@ -647,11 +723,17 @@ function KwikTip:UpdateContent()
         local cArea = bar and (areaContent .. "\n" .. bar) or areaContent
         self:SetContent(AppendUserNote(AppendMPlusProgress(cArea)))
     elseif dungeon and KwikTipDB.showInDungeon then
-        -- No area match — show M+ affix details if active, otherwise a holding message.
+        -- No area match — show trash tips for the next boss's section where the
+        -- dungeon has them, else M+ affix details if active, else a holding message.
         self.areaActive    = false
         self.dungeonActive = true
-        local affixDetails = dungeon.mythicPlus and FormatAffixDetails()
-        if affixDetails then
+        local trashContent = FormatTrashContent(dungeon, self:GetTrashSection(dungeon), true)
+        local affixDetails = not trashContent and dungeon.mythicPlus and FormatAffixDetails()
+        if trashContent then
+            local bar = dungeon.mythicPlus and FormatAffixBar()
+            local cTrash = bar and (trashContent .. "\n" .. bar) or trashContent
+            self:SetContent(AppendUserNote(AppendMPlusProgress(cTrash)))
+        elseif affixDetails then
             local instanceName = GetInstanceInfo()
             local displayName = (instanceName and instanceName ~= "") and instanceName or dungeon.name
             local cAffix = GOLD .. displayName .. RESET .. "\n" .. affixDetails
@@ -776,10 +858,53 @@ end
 SLASH_KWIKTIP1 = "/kwiktip"
 SLASH_KWIKTIP2 = "/kwik"
 
+-- /kwik trash [n]: print every trash tip for the current section to local chat.
+-- With a boss number, switch the Persistent Tip Window to that section first.
+function KwikTip:PrintTrash(arg)
+    local prefix = "|cff00ff00KwikTip|r "
+    local inInstance, instanceType = IsInInstance()
+    local mapID = C_Map.GetBestMapForUnit("player")
+    local _, _, _, _, _, _, _, instanceID = GetInstanceInfo()
+    local dungeon = IsSupportedInstance(inInstance, instanceType)
+        and ((instanceID and KwikTip.DUNGEON_BY_INSTANCEID[instanceID])
+            or (mapID and KwikTip.DUNGEON_BY_UIMAPID[mapID]))
+    local hasSections = false
+    for _, mob in ipairs(dungeon and dungeon.trash or {}) do
+        if mob.section then hasSections = true break end
+    end
+    if not hasSections then
+        print(prefix .. L.TRASH_NONE_HERE)
+        return
+    end
+
+    if arg and arg ~= "" then
+        local section = tonumber(arg)
+        if not section or section % 1 ~= 0 or not dungeon.bosses[section] then
+            local names = {}
+            for i, boss in ipairs(dungeon.bosses) do names[i] = i .. " " .. boss.name end
+            print(prefix .. string.format(L.TRASH_SECTIONS, table.concat(names, ", ")))
+            return
+        end
+        self:SetTrashSection(dungeon, section)
+        self:UpdateContent()
+    end
+
+    local section = self:GetTrashSection(dungeon)
+    local content = FormatTrashContent(dungeon, section)
+    if content then
+        print(prefix .. content)
+    else
+        local boss = dungeon.bosses[section]
+        print(prefix .. string.format(L.TRASH_EMPTY_SECTION, boss and boss.name or tostring(section)))
+    end
+end
+
 SlashCmdList["KWIKTIP"] = function(msg)
     local cmd = (msg or ""):lower():match("^%s*(.-)%s*$")
     if cmd == "move" then
         KwikTip:ToggleMoveMode()
+    elseif cmd == "trash" or cmd:match("^trash%s") then
+        KwikTip:PrintTrash(cmd:match("^trash%s+(.-)$"))
     elseif cmd == "debug" then
         local inInstance, instanceType = IsInInstance()
         local mapID = C_Map.GetBestMapForUnit("player")
@@ -888,6 +1013,7 @@ SlashCmdList["KWIKTIP"] = function(msg)
         print(L.CMD_OPEN)
         print(L.CMD_MOVE)
         print(L.CMD_PREVIEW)
+        print(L.CMD_TRASH)
         print(L.CMD_DEBUG)
         print(L.CMD_DEBUGLOG)
         print(L.CMD_CLEARLOG)

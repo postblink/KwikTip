@@ -1,5 +1,15 @@
 # KwikTip (Retail)
 
+## 3.7.0
+
+For patch 12.1.7.
+
+- Trash tips are back. With **Persistent Tip Window** enabled, the HUD shows tips for the packs leading up to the next boss between fights, in 16 dungeons including all eight Season 2 Mythic+ dungeons.
+- `/kwik trash` prints the full list for the current section; `/kwik trash 2` switches to the second boss's section.
+- In a key, the trash section takes the place of the affix details between fights; the one-line affix summary stays.
+
+Trash tips are grouped by boss section from the guides. The addon cannot see which pack you are fighting, and the section resets after a reload until the next boss pull.
+
 ## 3.6.0
 
 For patch 12.1.7.

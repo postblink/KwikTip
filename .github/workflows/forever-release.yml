@@ -33,6 +33,10 @@ jobs:
         run: /usr/bin/python3 -B -m unittest discover -s tests -p 'test_forever*.py' -v
       - name: Check preserved Retail localization behavior
         run: lua5.1 tests/test_localization.lua
+      - name: Check Retail data routing and trash sections
+        run: |
+          lua5.1 tests/test_retail_data.lua
+          lua5.1 tests/test_trash_sections.lua
       - name: Prepare explicit Forever assets
         id: package
         env:
