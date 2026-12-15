@@ -819,5 +819,27 @@ KwikTip.DUNGEONS = {
               tip = "Control or kill the two Centurions first. Spread for Crushing Slam's knockback; save tank mitigation and healing for his faster, harder-hitting weapon phases." },
         },
     },
+    {
+        -- Raid. DungeonEncounter rows for this map sit in a table section the offline reader
+        -- cannot decode, so these five IDs come from ENCOUNTER_START events in the owner's
+        -- saved log (instance 3052, difficulty 243, 10 players). Encounters never seen there
+        -- are not registered. Strategy: Method's Barrow Deeps boss guides, December 2026.
+        instanceID = 3052, name = "The Barrow Deeps",
+        season = "forever", type = "raid",
+        difficultyIDs = { 243 }, previewNextBoss = false,
+        overview = "Boss tips: Chillhowl, Elder Tangleclaw, Amethrax, Khalith the Dreadspinner and Well of Sorrow. Other encounters and trash have no tips yet.",
+        bosses = {
+            { encounterID = 3491, name = "Chillhowl",
+              tip = "Stay spread 5+ yards for Snowlder Toss and Stalagmite Upheaval. When Frigid Squall pulls you in, run out through the Blizzard and be 20+ yards away when it ends, or Furious Smash hits you. Tank him at the room's edge and move him after each Smash; the ice stays. Tanks trade Rime Slam as Bitter Cold stacks." },
+            { encounterID = 3486, name = "Elder Tangleclaw",
+              tip = "Spread 5+ yards for Chain Lightning. Kill order: Crushing Waters bubbles on melee or healers, Fire Totem, Wind Totem, other bubbles, Water Totem, Earth Totem. Tank picks up the Raging Rumblers. Save cooldowns for 30%: Totemic Resurgence places all four totems." },
+            { encounterID = 3484, name = "Amethrax",
+              tip = "Tank at the room's edge with your back to the wall; everyone else behind the boss. Crystal Breaker comes three times a cycle, knocks back and wipes threat: the other tank taunts at once, with defensives for the third. Move the raid away from each Unstable Amethyst. Top everyone up for the double Geode Pulse." },
+            { encounterID = 3489, name = "Khalith the Dreadspinner",
+              tip = "Kill Khalith and Broodweaver Arrax together, or Arrax first; the survivor is empowered. The Fixate target circles Khalith near Arrax without being caught, and she can be slowed: keep her slowed. Break Coiled Gallows cocoons at once. Poison-dispel Ruinous Blight. Tank defensives for Dreadful Pierce." },
+            { encounterID = 3483, name = "Well of Sorrow",
+              tip = "Damage race: it enrages at 4 minutes. Spread 8+ yards. Keep Power Overwhelming as long as healers can cope, then stand in a green puddle from a dead Corrupted Tear to clear it. Kill the Tears apart so their puddles do not overlap. Someone stays in melee range at all times or Violent Swell hits everyone. Top the raid up before Merciless Flood." },
+        },
+    },
 
 }

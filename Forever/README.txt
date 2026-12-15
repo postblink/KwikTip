@@ -1,17 +1,18 @@
-KwikTip Forever 0.1.0-alpha.8 -- Dungeon refresh alpha
+KwikTip Forever 0.1.0-alpha.9 -- Dungeon and Barrow Deeps alpha
 
 THE RIGHT TIP, RIGHT WHEN IT MATTERS.
 
-KwikTip is a compact dungeon HUD for World of Warcraft: Forever. It keeps
-encounter reminders close at hand and lets you preview a boss before the pull.
+KwikTip is a compact dungeon and raid HUD for World of Warcraft: Forever. It
+keeps encounter reminders close at hand and lets you preview a boss before the
+pull.
 This is a separate edition from Retail and installs as KwikTip_Forever.
 
 GET STARTED
 
 - Type /kwik to open settings, or use the minimap button.
 - Turn on Persistent Tip Window for dungeon-wide preparation and trash advice.
-- Choose a boss in settings or type /kwik boss in a supported dungeon to list
-  available boss tips. Use /kwik boss <number or name> to preview one.
+- Choose a boss in settings or type /kwik boss in a supported dungeon or raid
+  to list available boss tips. Use /kwik boss <number or name> to preview one.
 - In Blackrock Spire, use All, Lower or Upper in the picker to filter the list.
   This is manual; it does not detect your wing or change encounter triggers.
 - In Maraudon, the persistent overview points to /kwik quests for routes for
@@ -35,11 +36,18 @@ dungeon's preparation advice says where they are summoned. Bossman Toof has
 bridge preparation but no automatic boss tip; Demon Fall Canyon and Karazhan
 Crypts have client data rows but their live availability is unconfirmed.
 
+The Barrow Deeps raid has tips for five bosses: Chillhowl, Elder Tangleclaw,
+Amethrax, Khalith the Dreadspinner and Well of Sorrow. They appear only in the
+10-player raid they were recorded in. There is no raid trash advice, and other
+Barrow Deeps bosses, Hyjal Summit and Onyxia's Lair have no tips.
+
 Registered map, Normal-mode and encounter IDs were checked against readable
 Forever 1.60.1.71427 client data. No hotfix cache from that build was
 available, and some table sections remain unreadable. In play on earlier
 builds the addon received the encounter event for 177 of the 238 registered
-tips; that record does not show how the HUD displayed them. The alpha has
+dungeon tips; that record does not show how the HUD displayed them. The raid's
+encounter IDs are not readable in client data; they come from the same record,
+which holds all five raid events. The alpha has
 passed offline load and routing tests, but in-client display, persistence and
 encounter behavior have not been fully verified. The picker and newer tips use English where a
 translation is unavailable.
@@ -60,7 +68,7 @@ COMMANDS
 /kwik                       Open settings
 /kwik move                  Move and resize the HUD
 /kwik preview               Preview role-note formatting
-/kwik boss                  List available bosses in a supported dungeon
+/kwik boss                  List available bosses in a supported instance
 /kwik boss <number or name> Preview a boss tip
 /kwik boss clear            Dismiss the manual boss preview
 /kwik help                  List available commands

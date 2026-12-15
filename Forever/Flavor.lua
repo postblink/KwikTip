@@ -3,12 +3,16 @@ local ADDON_NAME, KwikTip = ...
 
 KwikTip.IS_FOREVER = true
 
+-- An entry is served only in its own instance type, on its listed difficulties.
+-- Dungeons are Normal only. A raid lists the difficulty its encounter starts
+-- were observed on. A missing allowlist is unknown and fails closed.
 local function inDungeon(dungeon)
     local inInstance, instanceType = IsInInstance()
     local _, _, difficultyID, _, _, _, _, instanceID = GetInstanceInfo()
-    if not inInstance or instanceType ~= "party" or instanceID ~= dungeon.instanceID then return false end
-    -- Forever's sourced coverage is normal-only; absence of an allowlist is unknown.
-    if difficultyID ~= 1 or not dungeon.difficultyIDs then return false end
+    local isRaid = dungeon.type == "raid"
+    if not inInstance or instanceType ~= (isRaid and "raid" or "party") or instanceID ~= dungeon.instanceID then return false end
+    if not difficultyID or not dungeon.difficultyIDs then return false end
+    if not isRaid and difficultyID ~= 1 then return false end
     for _, id in ipairs(dungeon.difficultyIDs) do
         if id == difficultyID then return true end
     end
@@ -52,7 +56,7 @@ end
 
 local function getSupportedDungeon(self)
     local inInstance, instanceType = IsInInstance()
-    if not inInstance or instanceType ~= "party" then
+    if not inInstance or (instanceType ~= "party" and instanceType ~= "raid") then
         return nil, "Unavailable: enter a supported dungeon (Normal) to preview bosses."
     end
     local _, _, _, _, _, _, _, instanceID = GetInstanceInfo()
@@ -61,6 +65,9 @@ local function getSupportedDungeon(self)
         return nil, "Unavailable: this instance is not supported in KwikTip Forever."
     end
     if not inDungeon(dungeon) then
+        if dungeon.type == "raid" then
+            return nil, "Unavailable: this raid size or difficulty is not supported."
+        end
         return nil, "Unavailable: current difficulty is not supported (Normal only)."
     end
     if not dungeon.bosses or #dungeon.bosses == 0 then
@@ -564,7 +571,7 @@ function KwikTip:UpdateContent()
     local displayName = GetInstanceInfo()
     if not displayName or displayName == "" then displayName = dungeon.name end
     local content = "|cffffcc00" .. displayName .. "|r\n"
-        .. "|cffffffffDungeon overview|r\n|cffbbbbbb" .. dungeon.overview .. "|r"
+        .. "|cffffffff" .. (dungeon.type == "raid" and "Raid overview" or "Dungeon overview") .. "|r\n|cffbbbbbb" .. dungeon.overview .. "|r"
     if instanceID == MARAUDON_ID then
         content = content .. "\n|cff99ddbb" .. self:MaraudonQuestHint() .. "|r"
     end

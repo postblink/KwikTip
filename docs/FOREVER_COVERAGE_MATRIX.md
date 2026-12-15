@@ -1,6 +1,8 @@
 # KwikTip Forever — full dungeon coverage matrix
 
-## Current release: alpha.8
+## Current release: alpha.9
+
+Alpha.9 adds five Barrow Deeps raid bosses under a separate evidence class; see [the raid note](FOREVER_BARROW_DEEPS_20261214.md). The dungeon rows below are unchanged from alpha.8.
 
 See the [runtime coverage ledger](../Forever/Coverage.json) for included encounters and exclusions, and the [71427 evidence](FOREVER_CURRENT_IDS_71427.json) for the 35 tracked units, their 28 shared or standalone maps, and readable Normal-compatible rows. Demon Fall Canyon and Karazhan Crypts have separate client rows; current playability is not established. Alpha.8 adds the four Dungeon Set 2 summon encounters and manual All / Lower / Upper filtering to the Blackrock Spire pre-pull picker. It does not infer your wing or room. In-client acceptance is pending.
 
