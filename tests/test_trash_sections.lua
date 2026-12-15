@@ -137,6 +137,31 @@ state.instanceID = 2813
 addon:SetTrashSection(murderRow, 1)
 addon:UpdateContent()
 
+-- Limits the shipped data does not reach, on a synthetic instance: six short
+-- entries at most, and two entries at least however long they are.
+do
+    local long = string.rep("x", 400)
+    local synthetic = {
+        instanceID = 990001, uiMapID = 0, name = "Synthetic", mythicPlus = false,
+        bosses = { { encounterID = 990101, name = "Short Boss", tip = "t" }, { encounterID = 990102, name = "Long Boss", tip = "t" } },
+        trash = {},
+    }
+    for i = 1, 8 do synthetic.trash[#synthetic.trash + 1] = { name = "Short" .. i, section = 1, tip = "tip " .. i } end
+    for i = 1, 3 do synthetic.trash[#synthetic.trash + 1] = { name = "Long" .. i, section = 2, tip = long } end
+    addon.DUNGEON_BY_INSTANCEID[990001] = synthetic
+    state.instanceID = 990001
+    addon:SetTrashSection(synthetic, 1)
+    addon:UpdateContent()
+    ok(listed(addon.captured, sectionMobs(synthetic, 1)) == 6 and has(addon.captured, "+2 more"), "eight short entries are cut to six")
+    addon:SetTrashSection(synthetic, 2)
+    addon:UpdateContent()
+    ok(listed(addon.captured, sectionMobs(synthetic, 2)) == 2 and has(addon.captured, "+1 more"), "two entries are listed even when they exceed the character budget")
+    addon.DUNGEON_BY_INSTANCEID[990001] = nil
+end
+state.instanceID = 2813
+addon:SetTrashSection(murderRow, 1)
+addon:UpdateContent()
+
 -- The window is opt-in: nothing between fights when it is off.
 KwikTipDB.showInDungeon = false
 addon:UpdateContent()
