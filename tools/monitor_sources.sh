@@ -159,6 +159,59 @@ check_page() {
     rm -f "$tmp"
 }
 
+# ── Link set check ────────────────────────────────────────────────────────────
+# Reports links matching a pattern that were not on the page at the last check.
+# Used for a guide index, so a new season's guides are found by their real URLs
+# instead of by guessing each page's address in advance.
+
+check_links() {
+    local name="$1"
+    local url="$2"
+    local pattern="$3"
+    local slug
+    slug=$(printf '%s' "$name" | tr '/ ' '__')
+    local state="$STATE_DIR/links_${slug}.txt"
+    local tmp="$STATE_DIR/links_${slug}.tmp"
+
+    log "Checking links: $name"
+
+    local http_code curl_status
+    if http_code=$(curl -s -L --max-time 20 -A "$USER_AGENT" -o "$tmp" -w "%{http_code}" "$url"); then
+        :
+    else
+        curl_status=$?
+        rm -f "$tmp"
+        unavailable "$name" "fetch failed (curl exit $curl_status)"
+        return
+    fi
+    if [[ "$http_code" != "200" ]]; then
+        rm -f "$tmp"
+        unavailable "$name" "HTTP $http_code"
+        return
+    fi
+
+    local found
+    found=$(grep -oE -- "$pattern" "$tmp" | tr -d '"' | sort -u || true)
+    rm -f "$tmp"
+    if [[ -z "$found" ]]; then
+        unavailable "$name" "no matching links on the page"
+        return
+    fi
+
+    if [[ -f "$state" ]]; then
+        local link
+        while IFS= read -r link; do
+            [[ -z "$link" ]] && continue
+            append "- **[Links/$name]** New link: ${link} — <${url}>"
+            NEW_ITEMS=$((NEW_ITEMS + 1))
+        done < <(comm -13 "$state" <(printf '%s\n' "$found"))
+    else
+        append "- **[Links/$name]** Initial snapshot taken (${TIMESTAMP})"
+    fi
+
+    printf '%s\n' "$found" > "$state"
+}
+
 # ── Run ───────────────────────────────────────────────────────────────────────
 
 append ""
@@ -203,6 +256,10 @@ check_page "icyveins/kings-rest"               "https://www.icy-veins.com/wow/ki
 check_page "icyveins/temple-of-sethraliss"     "https://www.icy-veins.com/wow/temple-of-sethraliss-dungeon-guide"
 check_page "icyveins/ruby-life-pools"          "https://www.icy-veins.com/wow/ruby-life-pools-dungeon-guide"
 check_page "icyveins/altar-of-fangs"           "https://www.icy-veins.com/wow/altar-of-fangs-dungeon-guide"
+
+# Method's guide hub lists the current season's Mythic+ guides. New links here are
+# how the Season 3 guides (patch 12.2) will be noticed, whatever their addresses.
+check_links "method/mythic-plus-guides"        "https://www.method.gg/guides" '/guides/dungeons/[a-z0-9-]+"'
 
 # Single-boss raids. Wowhead's Labyrinth of Kindo'jan guide is not monitored:
 # a plain fetch returns a script shell with no guide text.
