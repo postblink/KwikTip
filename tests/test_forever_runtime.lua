@@ -253,16 +253,18 @@ check(addon.DUNGEON_BY_INSTANCEID[2980] == nil, "non-dungeon Dalaran map exclude
 for _, id in ipairs({2694,2697,2699,2704,2710,2761,2762,2763,2764,2765,2766,2767,2825,2891,2899,2925,2927,2928,2935,2940}) do
     check(addon.BOSS_BY_ENCOUNTERID[id] == nil, "alternate-mode identity never used for Normal")
 end
-for _, id in ipairs({240,2805,2810,3055,2795,2796,2797}) do
+for _, id in ipairs({2810,2795,2796,2797}) do
     check(addon.BOSS_BY_ENCOUNTERID[id] == nil, "unresolved aggregate/alias/strategy remains excluded")
 end
 for _, id in ipairs({449,450}) do
     check(contains(addon.BOSS_BY_ENCOUNTERID[id].boss.tip, id == 449 and "Curse of Blood" or "Mograine"), "Cathedral tips contain encounter-specific counterplay")
 end
-local encounterCount = 0
+
+local encounterCount, declaredBossCount = 0, 0
 for _ in pairs(addon.BOSS_BY_ENCOUNTERID) do encounterCount = encounterCount + 1 end
+for _, dungeon in ipairs(addon.DUNGEONS) do declaredBossCount = declaredBossCount + #dungeon.bosses end
 check(contains(addon.BOSS_BY_ENCOUNTERID[2780].boss.tip, "Web Spray"), "RFD gives specific counterplay for Tuten'kash")
-check(encounterCount == 229, "candidate indexes 229 encounter records")
+check(encounterCount == declaredBossCount, "runtime index contains every declared boss record")
 for id, marker in pairs({[2914] = "Net", [3301] = "Manamorph", [3355] = "Knockout", [3478] = "Shield Slam", [230] = "arena", [243] = "mana", [2791] = "vault", [3409] = "dragon", [3323] = "Clawbert"}) do
     local entry = addon.BOSS_BY_ENCOUNTERID[id]
     check(entry and contains(entry.boss.tip, marker), "current-build encounter has situation-specific advice: " .. id)
@@ -836,7 +838,9 @@ emit("PLAYER_ENTERING_WORLD")
 
 -- Lower Blackrock Spire shares map 229 with Upper; never infer a current wing.
 local lower = addon.DUNGEON_BY_INSTANCEID[229]
-check(lower ~= nil and #lower.bosses == 14, "Blackrock Spire includes fourteen positive event identities")
+check(lower ~= nil and #lower.bosses == 15, "Blackrock Spire includes fifteen positive event identities")
+check(lower.bosses[15].encounterID == 3761 and lower.previewWings.lower[3761] and not lower.previewWings.upper[3761],
+    "Mor Grayhoof is appended so existing numbering holds, and grouped with Lower")
 for i, id in ipairs({267,268,269,270,271,272,274,273,275}) do
     check(lower.bosses[i].encounterID == id, "Lower encounter matches positive 70888 row")
     check(#lower.bosses[i].tip > 20, "Lower Spire provides an actionable tip")
@@ -882,12 +886,101 @@ end
 state.inInstance, state.instanceType, state.instanceID = false, "none", 0
 emit("PLAYER_ENTERING_WORLD")
 
+-- New tips take the normal event path; preparation does not invent triggers.
+do
+    for _, row in ipairs({{3001, 3499, "Ravasaur Hunters", "crowd control"},
+        {289, 3055, "Kormok", "Bone Shield"}, {289, 2805, "Kirtonos", "knockback"}}) do
+        state.inInstance, state.instanceType = true, "party"
+        state.instanceID, state.difficultyID = row[1], 1
+        KwikTipDB.showInDungeon = false
+        emit("PLAYER_ENTERING_WORLD")
+        emit("ENCOUNTER_START", row[2], row[3], 1, 5)
+        check(addon.bossActive and contains(addon._lastContent, row[4]), row[3] .. " has encounter-specific advice")
+        emit("ENCOUNTER_END", row[2], row[3], 1, 5, 1)
+        check(not addon.bossActive and not addon.HUD:IsShown(), row[3] .. " returns to quiet HUD")
+    end
+    KwikTipDB.showInDungeon = true
+    for _, row in ipairs({{289, "Brazier of Beckoning"}, {289, "Blood of Innocents"},
+        {2970, "At Marrow"}, {3039, "bridge Centurions"}}) do
+        state.instanceID = row[1]
+        emit("PLAYER_ENTERING_WORLD")
+        check(contains(addon._lastContent, row[2]), "pre-pull preparation shows " .. row[2])
+    end
+    KwikTipDB.showInDungeon = false
+    state.inInstance, state.instanceType, state.instanceID = false, "none", 0
+    emit("PLAYER_ENTERING_WORLD")
+end
+
+-- Vitrix has a real Normal-compatible row; don't borrow the tip in another mode/map.
+do
+    KwikTipDB.showInDungeon = false
+    for _, fixture in ipairs({{3001, 1, 1, true}, {3001, 201, 201, false}, {3001, 1, 201, false}, {230, 1, 1, false}}) do
+        state.inInstance, state.instanceType = true, "party"
+        state.instanceID, state.difficultyID = fixture[1], fixture[2]
+        local eventDifficulty, expectTip = fixture[3], fixture[4]
+        emit("PLAYER_ENTERING_WORLD")
+        emit("ENCOUNTER_START", 3600, "Vitrix", eventDifficulty, 5)
+        if expectTip then
+            check(addon.bossActive and contains(addon._lastContent, "Poison Shock")
+                and contains(addon._lastContent, "stuns"), "Vitrix event shows actionable Poison Shock advice")
+        else
+            check(not addon.bossActive and not addon.HUD:IsShown(), "Vitrix tip rejects unsupported map or mode")
+        end
+        emit("ENCOUNTER_END", 3600, "Vitrix", eventDifficulty, 5, 1)
+        check(not addon.bossActive and not addon.HUD:IsShown(), "Vitrix end leaves no stale tip")
+    end
+end
+
+-- Dungeon Set 2 summons and Ribbly: rows read at 1.60.1.71427. Each tip belongs to
+-- its own map on Normal only; pre-summon steps live in the overview, not the event tip.
+do
+    KwikTipDB.showInDungeon = false
+    local added = {
+        { 230, 240, "Ribbly Screwspigot", "Gouge" },
+        { 230, 3758, "Theldren", "Va'jashni" },
+        { 429, 3759, "Isalien", "Empyrean" },
+        { 329, 3760, "Jarien and Sothos", "Sothos first" },
+        { 229, 3761, "Mor Grayhoof", "Healing Touch" },
+    }
+    for _, row in ipairs(added) do
+        local map, id, name, marker = row[1], row[2], row[3], row[4]
+        local entry = addon.BOSS_BY_ENCOUNTERID[id]
+        check(entry and entry.dungeon.instanceID == map and entry.boss.name == name,
+            "added event is registered on its own map under the client name: " .. id)
+        check(contains(entry.boss.tip, "Provisional Classic advice") and contains(entry.boss.tip, marker),
+            "added event carries labelled, specific counterplay: " .. id)
+        for _, fixture in ipairs({ { map, 1, 1, true }, { map, 201, 201, false }, { map, 1, 201, false }, { 389, 1, 1, false } }) do
+            state.inInstance, state.instanceType = true, "party"
+            state.instanceID, state.difficultyID = fixture[1], fixture[2]
+            emit("PLAYER_ENTERING_WORLD")
+            emit("ENCOUNTER_START", id, name, fixture[3], 5)
+            if fixture[4] then
+                check(addon.bossActive and addon.HUD:IsShown() and contains(addon._lastContent, marker),
+                    "added event shows its tip on Normal in its own dungeon: " .. id)
+            else
+                check(not addon.bossActive and not addon.HUD:IsShown(),
+                    "added event stays quiet in another map or mode: " .. id)
+            end
+            emit("ENCOUNTER_END", id, name, fixture[3], 5, 1)
+            check(not addon.bossActive and not addon.HUD:IsShown(), "added event end leaves no stale tip: " .. id)
+        end
+    end
+    for map, marker in pairs({ [230] = "Banner of Provocation", [429] = "Isalien", [329] = "Jarien and Sothos", [229] = "Mor Grayhoof" }) do
+        check(contains(addon.DUNGEON_BY_INSTANCEID[map].overview, "Dungeon Set 2")
+            and contains(addon.DUNGEON_BY_INSTANCEID[map].overview, marker),
+            "summon preparation is available before the pull: " .. map)
+    end
+    check(contains(addon.BOSS_BY_ENCOUNTERID[478].boss.tip, "40% health"), "Balnazzar tip states the transform threshold")
+    state.inInstance, state.instanceType, state.instanceID, state.difficultyID = false, "none", 0, 1
+    emit("PLAYER_ENTERING_WORLD")
+end
+
 -- Synthetic packaged-path events do not establish target-client event semantics.
 for _, slice in ipairs({
     {229, {3062,3063,3068,3069,3070}, {{994210,"Solakar Flamewreath"},{994211,"Goraluk Anvilcrack"},{994212,"Jed Runewatcher"}}},
     {2994, {3410,3403,3418,3409,3415}, {}},
     {2974, {3315,3322,3316,3323,3336,3327,3334}, {{994213,"Moontouched Wanderer"}}},
-    {3001, {3503,3498,3597,3507,3500,3501,3505,3502}, {{3499,"Tor'Rel and Izha'Rel"},{3504,"King Op"},{3600,"Vitrix"}}},
+    {3001, {3503,3498,3597,3507,3500,3501,3505,3600,3502,3499}, {{3504,"King Op"}}},
 }) do
     local map, ids, excluded = slice[1], slice[2], slice[3]
     local dungeon = addon.DUNGEON_BY_INSTANCEID[map]
@@ -989,15 +1082,22 @@ end
 
 -- Drowned City is admitted from exact-build readable DB2 sections only.
 local drowned = addon.DUNGEON_BY_INSTANCEID[2970]
-check(drowned ~= nil and #drowned.bosses == 6, "Drowned City includes Guardian-only counterplay")
+check(drowned ~= nil and #drowned.bosses == 6, "Drowned City retains six registered encounter events")
 for i, id in ipairs({3474,3475,3476,3511,3478,3479}) do
     check(drowned.bosses[i].encounterID == id, "Drowned City encounter matches verified 70888 row")
 end
 check(drowned.uiMapID == nil and drowned.areas == nil, "Drowned City has no guessed map or area routing")
-check(not contains(addon.BOSS_BY_ENCOUNTERID[3478].boss.tip, "Marrow") and not contains(addon.BOSS_BY_ENCOUNTERID[3478].boss.tip, "Bloodbolt"), "Deathless Guardians does not borrow Marrow advice")
 checkUnorderedClassicDungeon(drowned, "Drowned City", "DROWNED_CITY_NOTE")
 state.inInstance, state.instanceType, state.instanceID = true, "party", 2970
 state.difficultyID, state.mapID, state.subzone = 1, nil, ""
+emit("PLAYER_ENTERING_WORLD")
+emit("ENCOUNTER_START", 3478, "Deathless Guardians", 1, 5)
+check(addon.bossActive and addon.HUD:IsShown() and contains(addon._lastContent, "Deathless Guardians")
+    and contains(addon._lastContent, "Marrow") and contains(addon._lastContent, "Shield Slam"),
+    "the recorded Guardian event shows Marrow and Guardian counterplay under the client name")
+emit("ENCOUNTER_END", 3478, "Deathless Guardians", 1, 5, 1)
+emit("ENCOUNTER_START", 994104, "Deathless Marrow", 1, 5)
+check(not addon.bossActive, "Marrow's name cannot trigger a guessed separate event")
 for _, showOverview in ipairs({ false, true }) do
     KwikTipDB.showInDungeon = showOverview
     emit("PLAYER_ENTERING_WORLD")
@@ -1165,13 +1265,144 @@ check(contains(clearOut, "cleared") and addon._manualBossPreview == nil
     "/kwik boss clear dismisses preview and hides HUD")
 check(contains(captureSlash("help"), "/kwik boss"), "/kwik help documents /kwik boss")
 
--- Ambiguous match in Lower Blackrock Spire ("lord" matches Highlord Omokk and Overlord Wyrmthalak).
+do
+    local oldLog, oldFaction, oldSecret = C_QuestLog, UnitFactionGroup, issecretvalue
+    local active, ready, done = { [7070] = true, [7041] = true, [7028] = true }, {}, {}
+    local factionName, reads = "Alliance", 0
+    local secret = {}
+    issecretvalue = function(value) return value == secret end
+    UnitFactionGroup = function(unit) assert(unit == "player"); return factionName end
+    C_QuestLog = {
+        IsOnQuest = function(id) reads = reads + 1; return active[id] or false end,
+        ReadyForTurnIn = function(id) return ready[id] or false end,
+        IsQuestFlaggedCompleted = function(id) return done[id] or false end,
+        GetQuestObjectives = function(id)
+            if id == 7041 then return {{ text = "Vines healed: 3/8", finished = false }} end
+            if id == 7028 then return {{ text = secret, finished = false }} end
+        end,
+    }
+    check(contains(captureSlash("help"), "/kwik quests"), "/kwik help documents Maraudon quests")
+    local before = reads
+    emit("QUEST_LOG_UPDATE") -- Still in Ragefire Chasm.
+    check(reads == before and not contains(addon._lastContent, "Maraudon quests"), "other dungeons do not read Maraudon quests")
+    state.instanceID = 349
+    KwikTipDB.showInDungeon = true
+    emit("PLAYER_ENTERING_WORLD")
+    check(addon.HUD:IsShown() and contains(addon._lastContent, "Maraudon quests: 3 in your log"), "Maraudon overview shows active quest count")
+    check(contains(addon._lastContent, "\nUse /kwik quests"), "Maraudon overview puts the slash command on its own line")
+    local guide = captureSlash("quests")
+    check(contains(guide, "Shadowshard Rumblers") and contains(guide, "before the purple portal")
+        and contains(guide, "Archmage Tervosh") and not contains(guide, "Uthel'nay"), "active Alliance quest uses its giver and outer purple route")
+    check(contains(guide, "orange-crystal pool") and contains(guide, "Vylestem Vines") and contains(guide, "Noxxious Scion")
+        and contains(guide, "Vines healed: 3/8") and contains(guide, "Talendria"), "active vial quest gives pre-portal and instanced steps and readable progress")
+    check(contains(guide, "25 Theradric Crystal Carvings") and not contains(guide, "Legends of Maraudon"), "active guide excludes unaccepted quests and uses Forever carving count")
+    active[7070], ready[7041] = false, true
+    emit("QUEST_LOG_UPDATE")
+    check(contains(addon._lastContent, "Maraudon quests: 2 in your log"), "quest-log event updates the HUD after a quest leaves the log")
+    guide = captureSlash("quests")
+    check(contains(guide, "Ready to turn in") and contains(guide, "Nijel's Point")
+        and not contains(guide, "Noxxious Scion"), "completed objective routes to turn-in instead of back to the vines")
+    emit("ENCOUNTER_START", 422, "Noxxion", 1, 5)
+    emit("QUEST_LOG_UPDATE")
+    check(addon.bossActive and contains(addon._lastContent, "Noxxion") and not contains(addon._lastContent, "Maraudon quests:"), "quest updates do not replace active boss mechanics")
+    emit("ENCOUNTER_END", 422, "Noxxion", 1, 5, 1)
+    check(contains(addon._lastContent, "Maraudon quests: 2 in your log"), "quest hint returns with overview after the fight")
+    KwikTipDB.showInDungeon = false
+    emit("ZONE_CHANGED_NEW_AREA")
+    check(not addon.HUD:IsShown() and contains(captureSlash("quests"), "Twisted Evils"), "manual quest help works with HUD overview off")
+    state.inInstance, state.instanceType, state.instanceID = false, "none", 0
+    emit("PLAYER_ENTERING_WORLD")
+    factionName, done[7028] = "Horde", true
+    guide = captureSlash("Quests PICKUP")
+    check(contains(guide, "Uthel'nay") and contains(guide, "Vark Battlescar") and contains(guide, "Selendra")
+        and contains(guide, "Olana Brighthoof") and not contains(guide, "Archmage Tervosh") and not contains(guide, "Willow"), "outside pickup guide filters by faction and completed history")
+    check(contains(guide, "Cavindra") and contains(guide, "Zaetar's Spirit") and contains(guide, "Celebras the Redeemed"), "pickup guide includes easily missed cave and dungeon starters")
+    active = { [7067] = true, [7044] = true, [93404] = true, [96776] = true }
+    guide = captureSlash("quests")
+    check(contains(guide, "Gelk") and contains(guide, "Magra") and contains(guide, "Kolk") and contains(guide, "Maraudos") and contains(guide, "Veng"), "Pariah guide distinguishes all five khan locations")
+    check(contains(guide, "Noxxion") and contains(guide, "Lord Vyletongue") and contains(guide, "Celebras the Cursed"), "Legends guide covers both wings and the merge")
+    check(contains(guide, "Rotgrip") and contains(guide, "Landslide"), "Forever-only quests give lower-dungeon landmarks")
+    active = { [7046] = true, [7064] = true, [7066] = true }
+    ready[7046], ready[7066] = true, true
+    guide = captureSlash("quests")
+    check(contains(guide, "Celebras the Redeemed after the ritual") and contains(guide, "Keeper Remulos in Moonglade")
+        and contains(guide, "Princess Theradras at Zaetar's Grave") and contains(guide, "Selendra"), "scepter, princess and seed lead to the correct next NPC")
+    active = {}
+    check(contains(captureSlash("quests"), "No covered Maraudon quests in your log"), "a readable empty log is distinguished from unavailable data")
+    check(contains(captureSlash("quests nonsense"), "Usage: /kwik quests [pickup]"), "unknown quest subcommands report usage")
+    C_QuestLog.IsOnQuest = function() return secret end
+    check(contains(captureSlash("quests"), "Quest log unavailable"), "restricted quest reads do not claim an empty log")
+    C_QuestLog.IsOnQuest = function() error("unavailable") end
+    check(contains(captureSlash("quests"), "Quest log unavailable"), "failed quest reads do not break the slash handler")
+    C_QuestLog = nil
+    check(contains(captureSlash("quests"), "Quest log unavailable") and contains(captureSlash("quests pickup"), "Cavindra"), "offline pickup guide remains usable without the quest API")
+    factionName = nil
+    guide = captureSlash("quests pickup")
+    check(contains(guide, "Cavindra") and not contains(guide, "Uthel'nay") and not contains(guide, "Archmage Tervosh"), "unknown faction does not suggest opposing-faction quests")
+    C_QuestLog, UnitFactionGroup, issecretvalue = oldLog, oldFaction, oldSecret
+    state.inInstance, state.instanceType, state.instanceID = true, "party", 389
+    emit("PLAYER_ENTERING_WORLD")
+end
+
+-- Ambiguous match in Lower Blackrock Spire ("lord" matches Highlord Wyrmthalak and Overlord Wyrmthalak).
 state.instanceID = 229
 emit("PLAYER_ENTERING_WORLD")
 local ambigOut = captureSlash("boss lord")
 check(contains(ambigOut, "Multiple bosses match") and addon._manualBossPreview == nil
     and not addon.HUD:IsShown(),
     "/kwik boss refuses to guess on ambiguous boss names")
+
+do
+    local function click(button)
+        button:GetScript("OnClick")(button)
+    end
+    local function checkWing(expected, label)
+        local actual = {}
+        for _, row in ipairs(ui.rows) do
+            if row:IsShown() and row._boss then
+                actual[#actual + 1] = row._boss.encounterID
+            end
+        end
+        check(table.concat(actual, ",") == expected, label)
+    end
+
+    addon:ToggleConfig()
+    click(ui.dropBtn)
+    check(ui.dropList:IsShown() and ui.wingButtons and ui.wingButtons.lower:IsShown(),
+        "Blackrock Spire offers manual wing filters in the picker")
+    checkWing("267,268,269,270,271,272,274,273,275,3062,3063,3068,3069,3070,3761", "Spire starts with all bosses")
+    click(ui.wingButtons.upper)
+    checkWing("3062,3063,3068,3069,3070", "Upper filter shows only Upper Spire in data order")
+    click(ui.rows[1])
+    check(addon.HUD:IsShown() and contains(addon._lastContent, "Pyroguard Emberseer"),
+        "choosing an Upper row previews its actual encounter")
+    click(ui.dropBtn)
+    click(ui.wingButtons.lower)
+    checkWing("267,268,269,270,271,272,274,273,275,3761", "Lower filter has no stale Upper rows and lists the Lower summon")
+    check(contains(addon._lastContent, "Pyroguard Emberseer"), "filtering the list does not replace a selected preview")
+    captureSlash("boss clear")
+    check(contains(captureSlash("boss 10"), "Pyroguard Emberseer") and contains(addon._lastContent, "Pyroguard Emberseer"),
+        "slash numbering is independent of manual wing filter")
+    emit("ENCOUNTER_START", 3062, "Real Upper event", 1, 10)
+    check(addon.bossActive and addon._manualBossPreview == nil and contains(addon._lastContent, "Real Upper event"),
+        "Upper events take over even with Lower selected")
+    emit("PLAYER_REGEN_DISABLED")
+    check(not ui.dropList:IsShown(), "combat closes the filtered picker")
+    emit("ENCOUNTER_END", 3062, "Real Upper event", 1, 10, 1)
+    emit("PLAYER_REGEN_ENABLED")
+    click(ui.dropBtn)
+    check(ui.dropList:IsShown(), "filtered picker reopens after combat")
+    click(ui.wingButtons.all)
+    checkWing("267,268,269,270,271,272,274,273,275,3062,3063,3068,3069,3070,3761", "All restores both wings")
+    click(ui.wingButtons.upper)
+    state.instanceID = 389
+    emit("PLAYER_ENTERING_WORLD")
+    check(not ui.wingButtons.lower:IsShown(), "no wing filter in Ragefire Chasm")
+    state.instanceID = 229
+    emit("PLAYER_ENTERING_WORLD")
+    checkWing("267,268,269,270,271,272,274,273,275,3062,3063,3068,3069,3070,3761", "re-entry resets the manual filter")
+    addon:ToggleConfig()
+end
 
 -- 4. Persistent Tip Window ON restores overview + personal note when cleared.
 state.instanceID, state.subzone = 389, ""

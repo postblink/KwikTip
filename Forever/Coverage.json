@@ -1,10 +1,10 @@
 {
-  "version": "0.1.0-alpha.7",
-  "data_build": "1.60.1.71037 readable IDs and local-hotfix reconciliation; earlier per-entry files preserved for provenance",
+  "version": "0.1.0-alpha.8",
+  "data_build": "1.60.1.71427 readable IDs; no build-matched hotfix cache yet; earlier snapshots preserved for provenance",
   "interface": 16001,
   "client_tested": false,
   "complete_dungeons": 0,
-  "full_scope": "All Classic dungeon units/wings plus nine new Forever dungeons; 34/35 total pending UBRS classification",
+  "full_scope": "Returning Classic dungeon units/wings, including Lower and Upper Blackrock Spire, plus nine new Forever dungeons; 35 tracked units on 28 maps",
   "included_dungeons": [
     {
       "instanceID": 3065,
@@ -333,11 +333,13 @@
         236,
         237,
         238,
+        240,
         239,
         241,
         242,
         243,
         244,
+        3758,
         2791,
         2789,
         2790
@@ -346,15 +348,10 @@
         1
       ],
       "data_build": "1.60.1.70790",
-      "status": "partial source-backed encounter records; in-client acceptance pending",
+      "status": "partial source-backed encounter records, now including the observed Ribbly Screwspigot event and the Theldren summon row added in 1.60.1.71346; updated HUD not client tested",
       "evidence": "docs/FOREVER_BRD_IDS_70790.json",
-      "excluded_encounters": [
-        {
-          "encounterID": 240,
-          "name": "Ribbly Screwspigot",
-          "reason": "Aggregate/alias or insufficient strategy mapping; excluded rather than guessed"
-        }
-      ]
+      "excluded_encounters": [],
+      "summon_evidence": "docs/FOREVER_CURRENT_IDS_71427.json"
     },
     {
       "instanceID": 289,
@@ -364,13 +361,15 @@
         2802,
         2803,
         2804,
+        2805,
         2806,
         2807,
         2808,
         2809,
         2811,
         2812,
-        2813
+        2813,
+        3055
       ],
       "difficultyIDs": [
         1
@@ -380,19 +379,9 @@
       "evidence": "docs/FOREVER_SCHOLOMANCE_IDS_70790.json",
       "excluded_encounters": [
         {
-          "encounterID": 2805,
-          "name": "Kirtonos",
-          "reason": "Aggregate/alias or insufficient strategy mapping; excluded rather than guessed"
-        },
-        {
           "encounterID": 2810,
           "name": "Ras Frostwhisperer",
-          "reason": "Aggregate/alias or insufficient strategy mapping; excluded rather than guessed"
-        },
-        {
-          "encounterID": 3055,
-          "name": "Kormok",
-          "reason": "Aggregate/alias or insufficient strategy mapping; excluded rather than guessed"
+          "reason": "Guide calls the lich Ras Frostwhisper; the ID-specific loot record does not identify the creature for this event"
         }
       ]
     },
@@ -497,6 +486,7 @@
         344,
         345,
         346,
+        3759,
         2792,
         350,
         348,
@@ -517,14 +507,10 @@
         1
       ],
       "data_build": "1.60.1.70790",
-      "status": "nineteen source-backed normal-mode records; in-client acceptance pending",
+      "status": "twenty source-backed normal-mode records including the Isalien summon row added in 1.60.1.71346; updated HUD not client tested",
       "evidence": "docs/FOREVER_DIREMAUL_IDS_70790.json",
-      "excluded_encounters": [
-        {
-          "name": "Isalien",
-          "reason": "No matching preserved map DungeonEncounter row; no name or NPC fallback"
-        }
-      ]
+      "excluded_encounters": [],
+      "summon_evidence": "docs/FOREVER_CURRENT_IDS_71427.json"
     },
     {
       "instanceID": 329,
@@ -537,6 +523,7 @@
         476,
         477,
         478,
+        3760,
         479,
         480,
         481,
@@ -551,7 +538,7 @@
         1
       ],
       "data_build": "1.60.1.70790",
-      "status": "16 exact normal-compatible events; partial coverage, not client tested",
+      "status": "17 exact normal-compatible events including the observed Jarien and Sothos summon; partial coverage; updated HUD not client tested",
       "evidence": "docs/FOREVER_STRATHOLME_IDS_70790.json",
       "excluded_encounters": [
         {
@@ -568,16 +555,9 @@
           "encounterID": 2797,
           "name": "Ezra Grimm",
           "reason": "Current Normal-compatible row; encounter-specific strategy and trigger still unverified"
-        },
-        {
-          "name": "Jarien",
-          "reason": "No matched usable strategy or standalone normal record in bounded slice; no name fallback"
-        },
-        {
-          "name": "Sothos",
-          "reason": "No matched usable strategy or standalone normal record in bounded slice; no name fallback"
         }
-      ]
+      ],
+      "summon_evidence": "docs/FOREVER_CURRENT_IDS_71427.json"
     },
     {
       "instanceID": 109,
@@ -648,7 +628,7 @@
         1
       ],
       "data_build": "1.60.1.70888",
-      "status": "five boss tips and one Guardian add-event tip; partial Normal-only coverage; not client tested",
+      "status": "six event tips, including Marrow fight advice on the observed Deathless Guardians event; partial Normal-only coverage; updated HUD not client tested",
       "evidence": "docs/FOREVER_DROWNED_CITY_IDS_70888.json",
       "excluded_encounters": [
         {
@@ -669,55 +649,136 @@
         272,
         274,
         273,
-        275, 3062, 3063, 3068, 3069, 3070
+        275,
+        3062,
+        3063,
+        3068,
+        3069,
+        3070,
+        3761
       ],
       "difficultyIDs": [
         1
       ],
       "data_build": "1.60.1.70959",
-      "status": "nine Lower and five Upper positive current-build rows; Classic advice provisional; shared map does not detect wing; not client tested",
+      "status": "ten Lower (including the observed Mor Grayhoof summon) and five Upper positive current-build rows; Classic advice provisional; shared map does not detect wing; updated HUD not client tested",
       "evidence": "docs/FOREVER_LBRS_IDS_70888.json",
       "current_evidence": "docs/FOREVER_FOUR_MAPS_IDS_70959.json",
       "strategy_evidence": "docs/FOREVER_LBRS_CANDIDATE_20261112.json",
       "excluded_encounters": [
-        {"name": "Solakar Flamewreath", "reason": "No reconciled event mapping"},
-        {"name": "Goraluk Anvilcrack", "reason": "No reconciled event mapping"},
-        {"name": "Jed Runewatcher", "reason": "Rare; no reconciled event mapping"},
+        {
+          "name": "Solakar Flamewreath",
+          "reason": "No reconciled event mapping"
+        },
+        {
+          "name": "Goraluk Anvilcrack",
+          "reason": "No reconciled event mapping"
+        },
+        {
+          "name": "Jed Runewatcher",
+          "reason": "Rare; no reconciled event mapping"
+        },
         {
           "name": "All rare spawns",
           "reason": "No admitted positive event/strategy mapping; no name/NPC fallback"
         }
-      ]
+      ],
+      "summon_evidence": "docs/FOREVER_CURRENT_IDS_71427.json"
     },
     {
-      "instanceID": 2994, "name": "Alcaz Prison", "encounterIDs": [3410, 3403, 3418, 3409, 3415], "difficultyIDs": [1],
-      "data_build": "1.60.1.70959", "evidence": "docs/FOREVER_FOUR_MAPS_IDS_70959.json",
+      "instanceID": 2994,
+      "name": "Alcaz Prison",
+      "encounterIDs": [
+        3410,
+        3403,
+        3418,
+        3409,
+        3415
+      ],
+      "difficultyIDs": [
+        1
+      ],
+      "data_build": "1.60.1.70959",
+      "evidence": "docs/FOREVER_FOUR_MAPS_IDS_70959.json",
       "status": "partial, guide-sourced, not client tested",
       "excluded_encounters": []
     },
     {
-      "instanceID": 2974, "name": "Blackmaw Hold", "encounterIDs": [3315, 3322, 3316, 3323, 3336, 3327, 3334], "difficultyIDs": [1],
-      "data_build": "1.60.1.70959", "evidence": "docs/FOREVER_FOUR_MAPS_IDS_70959.json",
+      "instanceID": 2974,
+      "name": "Blackmaw Hold",
+      "encounterIDs": [
+        3315,
+        3322,
+        3316,
+        3323,
+        3336,
+        3327,
+        3334
+      ],
+      "difficultyIDs": [
+        1
+      ],
+      "data_build": "1.60.1.70959",
+      "evidence": "docs/FOREVER_FOUR_MAPS_IDS_70959.json",
       "status": "partial, guide-sourced, not client tested",
-      "excluded_encounters": [{"name": "Moontouched Wanderer / Gortek the Apprentice / Tunnelweb Matriarch", "reason": "Rare encounters have no reconciled mapping"}]
+      "excluded_encounters": [
+        {
+          "name": "Moontouched Wanderer / Gortek the Apprentice / Tunnelweb Matriarch",
+          "reason": "Rare encounters have no reconciled mapping"
+        }
+      ]
     },
     {
-      "instanceID": 3001, "name": "The Shaper's Terrace", "encounterIDs": [3503, 3498, 3597, 3507, 3500, 3501, 3505, 3502], "difficultyIDs": [1],
-      "data_build": "1.60.1.70959", "evidence": "docs/FOREVER_FOUR_MAPS_IDS_70959.json",
+      "instanceID": 3001,
+      "name": "The Shaper's Terrace",
+      "encounterIDs": [
+        3503,
+        3498,
+        3597,
+        3507,
+        3500,
+        3501,
+        3505,
+        3600,
+        3502,
+        3499
+      ],
+      "difficultyIDs": [
+        1
+      ],
+      "data_build": "1.60.1.70959",
+      "evidence": "docs/FOREVER_FOUR_MAPS_IDS_70959.json",
       "status": "partial, guide-sourced, not client tested",
-      "excluded_encounters": [{"encounterID": 3499, "name": "Ravasaur Hunters", "reason": "Guide names Tor'Rel and Izha'Rel; association unconfirmed"}, {"encounterID": 3504, "name": "King Op", "reason": "No reconciled guide strategy"}, {"encounterID": 3600, "name": "Vitrix", "reason": "Guide's early-launch one-shot warning and strategy require current validation"}]
+      "excluded_encounters": [
+        {
+          "encounterID": 3504,
+          "name": "King Op",
+          "reason": "No reconciled guide strategy"
+        }
+      ]
     },
     {
       "instanceID": 3039,
       "name": "Krol'dok Stronghold",
-      "encounterIDs": [3450, 3452, 3453, 3449, 3451],
-      "difficultyIDs": [1],
+      "encounterIDs": [
+        3450,
+        3452,
+        3453,
+        3449,
+        3451
+      ],
+      "difficultyIDs": [
+        1
+      ],
       "data_build": "1.60.1.70959",
       "status": "five IDs observed in prior player encounter log; guide aliases reconciled, new candidate not client tested",
       "evidence": "docs/FOREVER_KROLDOK_IDS_70959.json",
       "content_evidence": "docs/FOREVER_CONTENT_20261122.md",
       "excluded_encounters": [
-        {"name": "Bossman Toof", "reason": "No reconciled event mapping; unreadable sections prevent absence claims"}
+        {
+          "name": "Bossman Toof",
+          "reason": "No reconciled event mapping; unreadable sections prevent absence claims"
+        }
       ]
     }
   ],
@@ -727,9 +788,10 @@
     "Per-room or per-pull routing",
     "NPC target detection"
   ],
-  "live_acceptance": "Current readable IDs checked; new package HUD, encounters and room routing not yet tested in the client",
-  "current_client_build_observed": "1.60.1.71037",
+  "live_acceptance": "ENCOUNTER_START was received for 177 of 238 registered events in the owner's saved log through 2026-12-13, on earlier builds; that log does not show HUD display. The alpha.8 package's HUD, picker and quest guidance are not yet tested in the client",
+  "current_client_build_observed": "1.60.1.71427",
   "current_build_ids_reverified": true,
-  "current_build_evidence": "docs/FOREVER_CURRENT_IDS_71037.json",
-  "candidate_status": "Alpha; partial coverage; 71037 data not qualified against newer 71139; in-client acceptance pending"
+  "current_build_evidence": "docs/FOREVER_CURRENT_IDS_71427.json",
+  "candidate_status": "Alpha; partial Normal-mode coverage; 71427 readable IDs rechecked without a build-matched hotfix cache; in-client acceptance pending",
+  "live_events_evidence": "docs/FOREVER_LIVE_EVENTS_20261214.json"
 }

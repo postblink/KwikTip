@@ -22,12 +22,25 @@ mkdir -p "$STATE_DIR"
 
 TIMESTAMP=$(date -u +"%Y-%m-%d %H:%M UTC")
 NEW_ITEMS=0
+UNAVAILABLE_CHECKS=0
+REBASELINED=0
+
+# Icy Veins answers curl's default user agent with HTTP 403. Identify the monitor instead.
+USER_AGENT="KwikTip-source-monitor/1.0 (+https://github.com/postblink/KwikTip)"
 
 # ── Helpers ──────────────────────────────────────────────────────────────────
 
 log() { echo "[$(date +%H:%M:%S)] $*" >&2; }
 
 append() { printf '%s\n' "$1" >> "$REPORT"; }
+
+unavailable() {
+    local name="$1"
+    local reason="$2"
+    UNAVAILABLE_CHECKS=$((UNAVAILABLE_CHECKS + 1))
+    log "WARN: $reason for $name"
+    append "- **[Coverage/$name]** Unavailable: $reason; baseline not updated."
+}
 
 # ── YouTube RSS ──────────────────────────────────────────────────────────────
 # YouTube exposes a plain-XML Atom feed per channel — no JS required.
@@ -42,7 +55,8 @@ check_youtube() {
 
     log "Checking YouTube: $name"
     if ! curl -sf --max-time 15 "$url" -o "$tmp"; then
-        log "WARN: Failed to fetch YouTube feed for $name"
+        rm -f "$tmp"
+        unavailable "YouTube/$name" "feed fetch failed"
         return
     fi
 
@@ -66,38 +80,65 @@ check_youtube() {
 }
 
 # ── Web page hash check ───────────────────────────────────────────────────────
-# Strips <script> and <style> blocks before hashing to reduce noise from
-# analytics, ads, and nonces that change on every request.
+# Hashes the visible text only. Scripts, styles and markup attributes carry
+# analytics, ads and nonces that change between requests without the guide changing.
+# Prints "<md5> <text length>".
+
+page_text_hash() {
+    python3 -I -c '
+import hashlib, re, sys
+html = open(sys.argv[1], encoding="utf-8", errors="replace").read()
+html = re.sub(r"(?is)<(script|style|noscript|svg|iframe)\b.*?</\1>", " ", html)
+html = re.sub(r"(?s)<!--.*?-->", " ", html)
+text = re.sub(r"\s+", " ", re.sub(r"(?s)<[^>]+>", " ", html)).strip()
+print(hashlib.md5(text.encode()).hexdigest(), len(text))
+' "$1"
+}
 
 check_page() {
     local name="$1"
     local url="$2"
     local slug
     slug=$(printf '%s' "$name" | tr '/ ' '__')
-    local state="$STATE_DIR/page_${slug}.hash"
+    local state="$STATE_DIR/page_${slug}.texthash"
+    local legacy_state="$STATE_DIR/page_${slug}.hash"
     local tmp="$STATE_DIR/page_${slug}.tmp"
 
     log "Checking page: $name"
 
-    local http_code
-    http_code=$(curl -s --max-time 20 -o "$tmp" -w "%{http_code}" "$url")
+    local http_code curl_status
+    if http_code=$(curl -s --max-time 20 -A "$USER_AGENT" -o "$tmp" -w "%{http_code}" "$url"); then
+        :
+    else
+        curl_status=$?
+        rm -f "$tmp"
+        unavailable "$name" "fetch failed (curl exit $curl_status)"
+        return
+    fi
 
     if [[ "$http_code" == "404" ]]; then
         # Page not yet published — skip silently; will be picked up once it appears
         rm -f "$tmp"
         return
     elif [[ "$http_code" != "200" ]]; then
-        log "WARN: HTTP $http_code for $name"
         rm -f "$tmp"
+        unavailable "$name" "HTTP $http_code"
         return
     fi
 
-    # Strip volatile blocks then hash
-    local new_hash
-    new_hash=$(
-        sed 's/<script[^>]*>.*<\/script>//g; s/<style[^>]*>.*<\/style>//g' "$tmp" \
-        | md5sum | cut -d' ' -f1
-    )
+    local new_hash text_length
+    if ! read -r new_hash text_length < <(page_text_hash "$tmp") || [[ -z "$new_hash" ]]; then
+        rm -f "$tmp"
+        unavailable "$name" "could not read the page text"
+        return
+    fi
+
+    # A challenge or error page can come back as HTTP 200 with almost no text.
+    if (( text_length < 2000 )); then
+        rm -f "$tmp"
+        unavailable "$name" "page had only $text_length characters of text"
+        return
+    fi
 
     if [[ -f "$state" ]]; then
         local old_hash
@@ -106,6 +147,10 @@ check_page() {
             append "- **[Web/$name]** Content changed — <${url}>"
             NEW_ITEMS=$((NEW_ITEMS + 1))
         fi
+    elif [[ -f "$legacy_state" ]]; then
+        # Baseline from the older whole-page hash: not comparable, so re-take it quietly.
+        rm -f "$legacy_state"
+        REBASELINED=$((REBASELINED + 1))
     else
         append "- **[Web/$name]** Initial snapshot taken (${TIMESTAMP})"
     fi
@@ -152,15 +197,29 @@ check_page "method/altar-of-fangs"             "https://www.method.gg/guides/dun
 # and will auto-detect when Icy Veins eventually publishes them.
 check_page "icyveins/murder-row"               "https://www.icy-veins.com/wow/murder-row-dungeon-guide"
 check_page "icyveins/den-of-nalorakk"          "https://www.icy-veins.com/wow/den-of-nalorakk-dungeon-guide"
-check_page "icyveins/blinding-vale"            "https://www.icy-veins.com/wow/the-blinding-vale-dungeon-guide"
+check_page "icyveins/blinding-vale"            "https://www.icy-veins.com/wow/blinding-vale-dungeon-guide"
 check_page "icyveins/voidscar-arena"           "https://www.icy-veins.com/wow/voidscar-arena-dungeon-guide"
 check_page "icyveins/kings-rest"               "https://www.icy-veins.com/wow/kings-rest-dungeon-guide"
 check_page "icyveins/temple-of-sethraliss"     "https://www.icy-veins.com/wow/temple-of-sethraliss-dungeon-guide"
 check_page "icyveins/ruby-life-pools"          "https://www.icy-veins.com/wow/ruby-life-pools-dungeon-guide"
 check_page "icyveins/altar-of-fangs"           "https://www.icy-veins.com/wow/altar-of-fangs-dungeon-guide"
 
-if [[ $NEW_ITEMS -eq 0 ]]; then
-    append "  _(no changes detected)_"
+# Single-boss raids. Wowhead's Labyrinth of Kindo'jan guide is not monitored:
+# a plain fetch returns a script shell with no guide text.
+check_page "method/kithix"                     "https://www.method.gg/guides/the-unbinding-of-kithix/kithix"
+check_page "icyveins/kithix"                   "https://www.icy-veins.com/wow/kithix-raid-guide"
+check_page "icyveins/rotmire"                  "https://www.icy-veins.com/wow/rotmire-raid-guide"
+
+if [[ $REBASELINED -gt 0 ]]; then
+    append "- **[Coverage]** Baseline re-taken for $REBASELINED page(s) after the change to text-only hashing; earlier changes on those pages are not compared."
 fi
 
-log "Done. $NEW_ITEMS new item(s) detected."
+if [[ $NEW_ITEMS -eq 0 ]]; then
+    if [[ $UNAVAILABLE_CHECKS -eq 0 ]]; then
+        append "  _(no changes detected)_"
+    else
+        append "  _(no changes detected in reachable sources; $UNAVAILABLE_CHECKS check(s) unavailable)_"
+    fi
+fi
+
+log "Done. $NEW_ITEMS new item(s) detected; $UNAVAILABLE_CHECKS check(s) unavailable."

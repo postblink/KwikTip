@@ -203,7 +203,10 @@ class ForeverReleaseTests(unittest.TestCase):
             self.assertEqual(coverage["complete_dungeons"], 0)
             self.assertEqual({d["instanceID"] for d in coverage["included_dungeons"]}, {3065, 389, 34, 2999, 2998, 2959, 36, 43, 33, 48, 90, 47, 70, 230, 289, 209, 349, 189, 429, 329, 109, 129, 2970, 229, 3039, 2974, 2994, 3001})
             evidence = json.loads((output / "source-evidence.json").read_text())
-            self.assertEqual(evidence.get("current_build", {}).get("build"), "1.60.1.71037")
+            self.assertEqual(evidence.get("current_build", {}).get("build"), "1.60.1.71427")
+            self.assertEqual(evidence["current_build"]["comparison"]["previous_build"], "1.60.1.71139")
+            self.assertFalse(evidence["current_build"]["local_hotfixes"]["build_matched_cache"])
+            self.assertIsNone(evidence["current_build"]["local_hotfixes"]["row_changes"])
             self.assertEqual({d["instanceID"] for d in evidence["dungeons"]}, {3065, 389, 34, 2999, 2998, 2959, 36, 43, 33, 48, 90, 47, 70, 230, 289, 209, 349, 189, 429, 329, 109, 129, 2970, 229, 3039, 2974, 2994, 3001})
             ruins = next(d for d in coverage["included_dungeons"] if d["instanceID"] == 2999)
             self.assertEqual(ruins["encounterIDs"], [3353, 3357, 3411, 3412, 3354, 3355])
@@ -289,6 +292,30 @@ class ForeverReleaseTests(unittest.TestCase):
         for relative in candidates:
             with self.subTest(path=relative):
                 self.assertTrue(any(fnmatch.fnmatch(relative, pattern) or relative.startswith(pattern + "/") for pattern in meta["ignore"]))
+
+    def test_retail_pkgmeta_ships_loaded_files_and_drops_repository_files(self):
+        meta = yaml.load((ROOT / ".pkgmeta").read_text(), Loader=yaml.BaseLoader)
+
+        def ignored(relative):
+            return any(fnmatch.fnmatch(relative, pattern) or relative.startswith(pattern + "/") for pattern in meta["ignore"])
+
+        toc = (ROOT / "KwikTip.toc").read_text()
+        loaded = [line.strip().replace("\\", "/") for line in toc.splitlines() if line.strip().endswith(".lua")]
+        self.assertIn("DungeonData.lua", loaded)
+        textures = sorted({match.replace("\\\\", "/") for source in ROOT.glob("*.lua")
+                           for match in re.findall(r'AddOns\\\\KwikTip\\\\([^"]+)', source.read_text())})
+        self.assertIn("assets/ktmini.tga", textures)
+        for relative in loaded + textures + ["KwikTip.toc", "LICENSE", "CHANGELOG.md"]:
+            with self.subTest(shipped=relative):
+                self.assertTrue((ROOT / relative).is_file())
+                self.assertFalse(ignored(relative))
+        for relative in ["tests/test_localization.lua", "tools/monitor_sources.sh", "tools/validate_data.py",
+                         "assets/showcase/retail-tip-tour.gif", "assets/example.png", "CONTEXT.md", "DECISIONS.md"]:
+            with self.subTest(dropped=relative):
+                self.assertTrue(ignored(relative))
+        self.assertEqual(meta["manual-changelog"]["filename"], "CHANGELOG.md")
+        version = re.search(r"^## Version: (\S+)$", toc, re.M).group(1)
+        self.assertIn(f"## {version}\n", (ROOT / "CHANGELOG.md").read_text())
 
 
 if __name__ == "__main__":

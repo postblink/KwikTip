@@ -2,7 +2,7 @@
 ## Title: KwikTip: Forever (Alpha)
 ## Notes: Normal-mode dungeon preparation and boss tips; in-client validation pending.
 ## Author: Lucas Boyles
-## Version: 0.1.0-alpha.7
+## Version: 0.1.0-alpha.8
 ## DefaultState: enabled
 ## OptionalDeps: LibSharedMedia-3.0
 
@@ -21,4 +21,5 @@ Locale\tips.lua
 Core.lua
 Frames.lua
 UI_Config.lua
+MaraudonQuests.lua
 Flavor.lua
