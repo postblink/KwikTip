@@ -15,7 +15,7 @@ Inspired by QE Dungeon Tips by QEdev.
 | | Retail | WoW Forever |
 |---|---|---|
 | **Package** | `KwikTip` | `KwikTip_Forever` |
-| **Release** | v3.5.0 | 0.1.0-alpha.8 |
+| **Release** | v3.6.0 | 0.1.0-alpha.8 |
 | **Download** | [CurseForge](https://www.curseforge.com/wow/addons/kwiktip) · [Wago](https://addons.wago.io/addons/kwiktip) · [WoWInterface](https://www.wowinterface.com/downloads/info27074-KwikTip.html) | [GitHub](https://github.com/postblink/KwikTip/releases/tag/forever-v0.1.0-alpha.8) · [Wago alpha](https://addons.wago.io/addons/kwiktip/versions?stability=alpha) · [CurseForge files](https://www.curseforge.com/wow/addons/kwiktip/files) |
 | **Good to know** | Tips for selected dungeons, raids, delves and Timewalking content. | Partial Normal-mode dungeon coverage; the alpha is still being verified in game. |
 
@@ -53,7 +53,7 @@ KwikTip surfaces authored tips for supported encounters and mapped areas. Depend
 - **Raids and delves:** use encounter guidance in supported content; delve tips are opt-in.
 - **Timewalking:** selected tips are available across registered dungeons, but coverage is incomplete.
 
-Retail v3.5.0 targets patch 12.1.0. Content and area detection vary by instance; not every boss or trash pack has a tip.
+Retail v3.6.0 targets patch 12.1.7. Content and area detection vary by instance; not every boss or trash pack has a tip.
 
 ## WoW Forever
 

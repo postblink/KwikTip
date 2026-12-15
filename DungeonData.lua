@@ -180,9 +180,9 @@ KwikTip.DUNGEONS = {
                 encounterID = 3102,  -- confirmed in-game
                 npcID       = 234649,
                 name        = "Zaen Bladesorrow",
-                tip         = "During Murder in a Row find your own barrel to hide behind (prevents the Bleed). If targeted by Fire Bomb, cleave the Fel-Infused Freight to remove its group damage. Healers: CDs for the Killing Spree AoE channel, especially with a Fel-Infused Freight in the room. Dodge Same-Day Delivery barrels. Tank: defensive + Poison dispel for Envenom.",
+                tip         = "During Murder in a Row find your own barrel and stand inside its marked safe zone (prevents the Bleed). If targeted by Fire Bomb, cleave the Fel-Infused Freight to remove its group damage. Healers: CDs for the Killing Spree AoE channel, especially with a Fel-Infused Freight in the room. Dodge Same-Day Delivery barrels. Tank: defensive + Poison dispel for Envenom.",
                 notes = {
-                    { role = "general",   text = "Murder in a Row — each player hides behind their own barrel to avoid the Bleed. Dodge Same-Day Delivery barrels." },
+                    { role = "general",   text = "Murder in a Row — each player hides behind their own barrel, inside its marked safe zone, to avoid the Bleed. Dodge Same-Day Delivery barrels." },
                     { role = "dps",       text = "If targeted by Fire Bomb, cleave the Fel-Infused Freight — this removes its group damage." },
                     { role = "healer",    text = "CDs for Killing Spree AoE channel, especially while a Fel-Infused Freight is in the room." },
                     { role = "tank",      text = "Defensive on Envenom cast + Poison dispel to remove the debuff." },
@@ -215,14 +215,27 @@ KwikTip.DUNGEONS = {
             },
         },
         trash = {
-            { npcID = 0, name = "Corrupted Ghoul",      tip = "Interrupt Vile Bite — applies a stacking disease that reduces max HP. Dispel between pulls." },
-            { npcID = 0, name = "Hateful Shaper",        tip = "Interrupt Shadow Mend — heals nearby trash for a substantial amount. Spare interrupts on Mind Flay." },
-            { npcID = 0, name = "Ghostly Retainer",     tip = "Mind Rend is a long channel on a random player — interrupt it. Use a defensive while it channels." },
-            { npcID = 0, name = "Vilethorn Sapling",    tip = "Mass Entanglement roots the whole group — use AoE stops or knockbacks to interrupt the cast. Tenderize marks a player — use a defensive." },
-            { npcID = 0, name = "Fel Bat",             tip = "Sonic Screech is a heavy group-wide hit — interrupt it. Interrupt or CC to prevent subsequent casts." },
-            { npcID = 0, name = "Shadowmire Attendant", tip = "Shadow Bolt volley is the main threat — use spare interrupts. Avoid Darkspear ground patches." },
-            { npcID = 0, name = "Wrathguard Invader",  tip = "Chaos Strike passive cleaves — tank keeps the Wrathguard facing away from the group. Interrupt Fel Bolt." },
-            { npcID = 0, name = "Doomguard Sentry",    tip = "Cleave and War Stomp — tank faces away; dodge the War Stomp ground indicator. Interrupt Shadowbolt Volley." },
+            -- Live Season 2 roster per Method's Murder Row guide; names match LittleWigs' trash module.
+            { npcID = 0, name = "Row Hooligan",       tip = "Cutpurse hits a random player — defensive or bleed cleanse." },
+            { npcID = 0, name = "Felonious Mage",     tip = "Interrupt or CC the Fel Missiles channel. Purge Fel Crazed if you can." },
+            { npcID = 0, name = "Felwyrm",            tip = "Move out of the Fel Infused AoE it leaves on death." },
+            { npcID = 0, name = "Bribed Guard",       tip = "CC immune. Shield Bash stacks on the tank — defensive at high stacks. Glaive Toss hits the tank and cleaves nearby players; bleed cleanse if needed." },
+            { npcID = 0, name = "Bribed Captain",     tip = "CC immune. Kill first — Deep Corruption buffs nearby enemies. Shield Bash and Glaive Toss as the Bribed Guard." },
+            { npcID = 0, name = "Street Sneak",       tip = "Tank: Heartstop Poison stacks — defensive or poison dispel." },
+            { npcID = 0, name = "Seductive Sayaad",   tip = "Interrupt or CC the Seduction channel on a random player." },
+            { npcID = 0, name = "Massive Felwyrm",    tip = "CC immune. Over-infused pulses group damage and leaves a large AoE on death. Magic-dispel Corroding Spittle. Tank picks up the Felwyrms from Summon Wyrms." },
+            { npcID = 0, name = "Warehouse Worker",   tip = "Sharp Nail hits a random player — defensive or bleed cleanse." },
+            { npcID = 0, name = "Keen Taskmaster",    tip = "Back to Work! enrages nearby Warehouse Workers — soothe if you can; tank beware." },
+            { npcID = 0, name = "Unleashed Imp",      tip = "Spare interrupts on Felfire Burst." },
+            { npcID = 0, name = "Shivan Punisher",    tip = "CC immune. Focus it at 50% when it gains Demonic Frenzy (heavy pulsing damage). Avoid Whirlwind; tank beware Punishing Might." },
+            { npcID = 0, name = "Wrathguard Flayer",  tip = "Interrupt or soothe Fel Rage. Flay hits a random player — defensive or bleed cleanse." },
+            { npcID = 0, name = "Fel Invoker",        tip = "Interrupt or CC the Health Funnel channel. Avoid Felfire Bombardment circles." },
+            { npcID = 0, name = "Demon Fly",          tip = "Fel Dash deals random-target damage." },
+            { npcID = 0, name = "Trained Felhunter",  tip = "Tank: Shadow Bite empowers its melee swings." },
+            { npcID = 0, name = "Corrupted Warlock",  tip = "CC immune. Dispel Curse of Doom or stack to split it — a death summons a Doomguard. Defensive for Drain Life. Gains a Dark Pact shield at 50%." },
+            { npcID = 0, name = "Doomguard",          tip = "CC immune. Spare interrupts on Doom Bolt." },
+            { npcID = 0, name = "Felmaster Lucsei",   tip = "CC immune. Blade Dance stacks a group DoT — healer cooldowns. Tank points Eye Beam away and steps out." },
+            { npcID = 0, name = "Defiled Golem",      tip = "CC immune. Heavy channeled damage from Defiled Slam. Fel Beam fires lines at every player that leave puddles — avoid them." },
         },
         areas = {
             { id = "2813:1", subzone = "Silvermoon Pet Shop", bossIndex = 1 },  -- Kystia Manaheart; confirmed in-game
@@ -979,7 +992,7 @@ KwikTip.DUNGEONS = {
     },
     {
         instanceID = 2952,
-        uiMapID    = 0,  -- TODO: verify in-game
+        uiMapID    = 2502,  -- wago.tools UiMap.db2 row "Shadow Enclave" (instance map)
         name       = "The Shadow Enclave",
         location   = "Eversong Woods",
         season     = "midnight",
@@ -1085,7 +1098,7 @@ KwikTip.DUNGEONS = {
     },
     {
         instanceID = 2963,
-        uiMapID    = 2525,  -- synced from wago.tools UiMap.db2
+        uiMapID    = 0,  -- UiMap.db2 has only a Type-3 zone map (2510) for this delve; 2525 is The Darkway's map; verify in-game
         name       = "The Grudge Pit",
         location   = "Harandar",
         season     = "midnight",
@@ -1166,8 +1179,9 @@ KwikTip.DUNGEONS = {
         mythicPlus = false,
         bosses = {
             {
-                encounterID = 3398,
-                name        = "Esuritus",
+                encounterID     = 3398,
+                altEncounterIDs = { 3417 },  -- LittleWigs lists both for this boss
+                name            = "Esuritus",
                 tip         = "Interrupt Calling Bolt to prevent Voidcaller spawns. Dodge Crushing Rift — being hit spawns 4 Voidcallers. Kill all Voidcallers before Gorge — each consumed gives Esuritus a damage buff. Interrupt their Commune with the Void channel.",
                 notes = {
                     { role = "interrupt", text = "Calling Bolt — spawns a Voidcaller if it lands." },
@@ -1216,15 +1230,15 @@ KwikTip.DUNGEONS = {
         mythicPlus = false,
         bosses = {
             {
-                -- No LittleWigs module yet for this delve — encounterIDs unknown.
                 -- Variant bosses: Drakta (Open Night / Game Day), Gnok (Adopt-a-thon).
-                encounterID = 0,
+                encounterID = 3535,  -- LittleWigs SetEncounterID
                 name        = "Drakta",
                 tip         = "Move out of Soul Cleave's AOE after the wild swings. Roar of the Champion massively buffs Drakta's damage but slows him — stay away until it ends.",
             },
             {
-                encounterID = 0,
-                name        = "Gnok",
+                encounterID     = 3514,  -- LittleWigs SetEncounterID
+                altEncounterIDs = { 3515 },  -- LittleWigs "Gnok?" second-form module
+                name            = "Gnok",
                 tip         = "Phase 1: dodge Upheaval's AOE after the jump (jump itself undodgeable) and position away from mobs before Pulverize knockback. Kill him again as an undead monstrosity: dodge Ejecting Decay projectiles and Necrotic Upheaval (turns old pools into decay).",
             },
         },
@@ -1239,15 +1253,14 @@ KwikTip.DUNGEONS = {
         mythicPlus = false,
         bosses = {
             {
-                -- No LittleWigs module yet for this delve — encounterIDs unknown.
                 -- Variant bosses: Gralka Snake-Eater (Olds and Ends / Speaking Their Language),
                 -- The Osseous Amalgamation (Minchi's Osseous Adventurer).
-                encounterID = 0,
+                encounterID = 3512,  -- LittleWigs SetEncounterID
                 name        = "Gralka Snake-Eater",
                 tip         = "Kite Gralka away from her own poison — each snake eaten by Snake Eater raises her damage taken 15%. Heal through Venomblade Slash poison stacks. During Purging Breath she is stationary and breathes 2s per stack — move away.",
             },
             {
-                encounterID = 0,
+                encounterID = 3560,  -- LittleWigs SetEncounterID
                 name        = "Osseous Amalgamation",
                 tip         = "Marrowgar-style fight. Kite during Bone Storm (heavy melee damage); sidestep Bone Spikes (stun). Frost Strike slows — sidestep indicators. Watch for Bone Armor absorption shield.",
             },
@@ -1268,6 +1281,30 @@ KwikTip.DUNGEONS = {
                 altEncounterIDs = { 3525 },  -- Tier 11
                 name            = "Azta'rec",
                 tip             = "Dodge Noxious Bile frontal (leaves puddles); dispel Void Toxin fast (40% damage reduction DoT); interrupt Soul Extinction (~2M damage); dodge Venom Storm waves. Intermissions at 90/60/30%: memory game — Sermon of Ula'tek telegraphs 3-of-4 quadrants, then Echo repeats the SAME safe spot with no telegraph. Remember the pattern. ?? adds Echo of Azta'rec clone — kill it.",
+            },
+        },
+    },
+    {
+        -- Patch 12.1.5 labyrinth: nine chambers, with Kindo'jan available after clearing all nine on Tier 8+.
+        -- IDs from wago.tools Map/UiMap and LittleWigs; fight details from Wowhead's labyrinth guide.
+        instanceID = 3043,  -- wago.tools Map.db2; LittleWigs module instance
+        uiMapID    = 2647,  -- wago.tools UiMap.db2
+        altMapIDs  = { 2648 },  -- second UiMap row for the same instance (in-game confirm pending)
+        name       = "The Labyrinth of Kindo'jan",
+        location   = "Eversong Woods",
+        season     = "midnight",
+        type       = "delve",
+        mythicPlus = false,
+        bosses = {
+            {
+                encounterID = 3556,  -- LittleWigs SetEncounterID
+                name        = "Den'Zara",
+                tip         = "The last stop before Kindo'jan: use the waystone and the Altar of Corrosion past the door to adjust first. Defeating Den'Zara leads straight into the Kindo'jan fight.",
+            },
+            {
+                encounterID = 3548,  -- LittleWigs SetEncounterID
+                name        = "Kindo'jan",
+                tip         = "A patience fight: every avoidable hit adds Disgraceful Display, and 3 stacks within 5 minutes kills you outright. Dodge Eruption of Mojo circles and keep moving off the Erratic Mojo puddles. Dodge Whirling Axes. Kill the Amani Juggernaut from Crushing Blow first (Phalanx Charge knockback, Amani Aegis). Headhunter Axe Barrage does not add stacks. Loa calls: stand in a safe spot against De Rising Storm's push; find the real Shadow of Halazzi and keep its circle off Valeera; slip between the charging Nalorakk images; stand in the Jan'alai sigil Valeera pings. He enrages after 10 minutes.",
             },
         },
     },
@@ -1421,7 +1458,7 @@ KwikTip.DUNGEONS = {
             { npcID = 0, name = "Seneschal M'bara",         tip = "Interrupt every Unholy Mending cast; purge if one goes off." },
             { npcID = 0, name = "King Timaji",              tip = "CC immune, shares health with Queen Wasi. Erupting Slam targets a random player — move away. Kite if fixated by Bladestorm." },
             { npcID = 0, name = "Queen Wasi",               tip = "CC immune, shares health with King Timaji. Interrupt every Bind Soul; spare interrupts on Soul Bolt." },
-            { npcID = 0, name = "Queen Patlaa",             tip = "CC immune. Dodge Shoot; avoid the puddles it leaves." },
+            { npcID = 0, name = "Queen Patlaa",             tip = "CC immune. Shoot hits random players. Avoid Shadow Volley puddles. Remove Serpent Strike with a poison dispel or freedom effect. Soothe Bestial Berserk on the queen and her raptor." },
             { npcID = 0, name = "Spectral Shaman",          tip = "Swap to Healing Tide Totem immediately. Frost Shock slow — magic dispel or freedom." },
             { npcID = 0, name = "Phantom Hex Priest",       tip = "Interrupt or curse-dispel every Hex. Spare interrupts on Spectral Bolt." },
             { npcID = 0, name = "Royal Berserker",          tip = "CC immune. Bloodthirsty Axe hits 2 players — defensive or bleed cleanse. Avoid Violent Lunge AoE." },
@@ -1568,7 +1605,7 @@ KwikTip.DUNGEONS = {
             { npcID = 0, name = "Flashfrost Chillweaver", tip = "Interrupt/CC Ice Shield (buffs a random mob). Spare interrupt Frostbolt on the tank." },
             { npcID = 0, name = "Infused Whelp",          tip = "Cold Claws stacking debuff on the tank — dispel." },
             -- Kokia zone
-            { npcID = 0, name = "Primalist Cinderweaver", tip = "Interrupt Cinderbolt (random target). Avoid Living Bomb AoE — don't cleave allies, defensive if needed." },
+            { npcID = 0, name = "Primalist Cinderweaver", tip = "Interrupt Cinderbolt (random target). Magic-dispel Living Bomb — a dispelled bomb does not explode. If it will go off, move away so it does not cleave allies." },
             { npcID = 0, name = "Ashseer Flamelasher",    tip = "CC Flaming Barrage (channels into the tank). Blaze of Glory on death — avoid swirlies or purge to end the cast." },
             { npcID = 0, name = "Blazebound Destroyer",   tip = "CC immune. Defensive for Inferno party hit; heal through its DoT. Spare interrupt Fiery Blast (tank). Burnout on death — get out of the 20yd explosion." },
             { npcID = 0, name = "Flamegullet",            tip = "CC immune. Step out of Flame Breath frontal. Tank defensive for Fire Maw. At 50% gains Molten Blood stacks — save CDs for the added party damage." },
@@ -1851,7 +1888,7 @@ KwikTip.DUNGEONS = {
         mythicPlus = false,
         bosses = {
             {
-                encounterID = 2849,  -- synced from wago.tools JournalEncounter.db2
+                encounterID = 3379,  -- JournalEncounter.DungeonEncounterID (journal row 2849); matches BigWigs SetEncounterID
                 npcID       = 252959,  -- Wowhead NPC: Nymrissa Wavecaller
                 name        = "Nymrissa Wavecaller",
                 tip         = "Core loop: stop Bubblefin murlocs reaching Alluring Bubble — failures become Berserkers that pulse raid damage; kill them immediately. Swirling Whirlpools leave one safe gap: stack there, then use a healing cooldown for Pop! knockback. Heroic/Mythic: soak Frost Orbs (unsoaked = Shatter); keep Lingering Frost out of paths. Tank: swap Water Jet stacks and aim it through Lingering Frost to clear patches. Heal through Abyssal Rain. Mythic: kill Bubblefin Frostscale first — its shield gives nearby murlocs 99% damage reduction. Soft enrage: Wavecaller's Might; hard enrage: Unending Tides.",
@@ -1860,6 +1897,65 @@ KwikTip.DUNGEONS = {
                     { role = "general",   text = "Swirling Whirlpools have one safe gap — stack in it. Heroic/Mythic Frost Orbs must be soaked; place Lingering Frost away from paths and the bubble." },
                     { role = "healer",    text = "Plan a cooldown for Pop! knockback and Abyssal Rain. On Mythic, stagger Frost Orb soaks — each causes raid-wide Frost Burst." },
                     { role = "tank",      text = "Swap Water Jet stacks. Aim the jet through Lingering Frost to clear icy patches." },
+                },
+            },
+        },
+    },
+
+    -- --------------------------------------------------------
+    -- MIDNIGHT SEASON 2 SINGLE-BOSS RAID — The Unbinding of Kith'ix (Patch 12.1.5)
+    -- IDs from wago.tools DB2, matching BigWigs' module; mechanics from Method's
+    -- post-launch guide, cross-checked with Icy Veins and wow.gg.
+    -- --------------------------------------------------------
+    {
+        instanceID = 3095,  -- wago.tools Map.db2
+        uiMapID    = 2669,  -- wago.tools UiMap.db2
+        altMapIDs  = { 2670 },  -- second UiMap row for the same instance (in-game confirm pending)
+        name       = "The Unbinding of Kith'ix",
+        location   = "The Coiled Isle",
+        season     = "midnight",
+        type       = "raid",
+        mythicPlus = false,
+        bosses = {
+            {
+                encounterID = 3513,  -- JournalEncounter.DungeonEncounterID; matches BigWigs SetEncounterID
+                npcID       = 267861,  -- BigWigs RegisterEnableMob
+                name        = "Kith'ix",
+                tip         = "P1: keep every add 25+ yards from Kith'ix or Commanding Presence cuts the damage they take. Off-tank drags the Venomous Hulk onto the immobile Voidweaver; kill Voidweavers first (Nightfall ramps). Control Bomber Beetles and detonate them one at a time. Grab a Light's Embrace orb before every Extinguish. Dodge Twisted Appendage circles. Unspeakable Horrors targets move away before the fear is dispelled — stagger dispels. Intermission at 100 energy: all adds dead first, stand in Liadrin's light, heal Abyssal Grasp absorbs fast. P2 at 25%: Bloodlust and kill him before the 8th Eightfold Eclipse; drop Null Gates away from the raid.",
+                notes = {
+                    { role = "general",   text = "Adds stay 25+ yards from the boss. Collect a Light's Embrace orb before each Extinguish. Intermission: stay inside Liadrin's light. P2: place Null Gates away from the raid and avoid their Nullshards — Nullify stacks kill." },
+                    { role = "tank",      text = "Hulk onto the Voidweaver, faced away (Venom Roar cone knockback). Run Dark Devastation out of the raid and swap after each hit. P2: with Negation, taunt swap and touch a Null Gate before it expires — the blast destroys nearby gates." },
+                    { role = "healer",    text = "Stagger Overwhelming Fear dispels once targets are away from the raid. Intermission: heal Abyssal Grasp absorbs within 8 seconds or the player is dragged out. P2: rotate cooldowns across Eightfold Eclipse casts." },
+                    { role = "dps",       text = "Voidweavers first, then cleave the Hulk. Heroic: kill Mind Stinger Eggs as adds die. All adds must be dead before the intermission or they enrage." },
+                },
+            },
+        },
+    },
+
+    -- --------------------------------------------------------
+    -- MIDNIGHT SEASON 1 BONUS RAID — Sporefall (Patch 12.0.7, 1 boss)
+    -- IDs from wago.tools DB2, matching BigWigs' module; mechanics from Icy Veins,
+    -- with ability names cross-checked against Wowhead's journal and BigWigs.
+    -- --------------------------------------------------------
+    {
+        instanceID = 1592,  -- wago.tools Map.db2
+        uiMapID    = 2427,  -- wago.tools UiMap.db2
+        name       = "Sporefall",
+        location   = "Harandar",
+        season     = "midnight",
+        type       = "raid",
+        mythicPlus = false,
+        bosses = {
+            {
+                encounterID = 3159,  -- JournalEncounter.DungeonEncounterID; matches BigWigs SetEncounterID
+                npcID       = 238693,  -- BigWigs RegisterEnableMob
+                name        = "Rotmire",
+                tip         = "One repeating phase. Awaken Fungi: stay out of the spawn circles, then drag the fixating Shroomlings into one clump and kill them together. At 100 energy Fungal Bloom regrows every corpse as a Bursting Shroom — kill them all again before the cast ends. Take Festering Vines to the room's edge; they leave permanent area denial. Bursting Pustules ramps raid damage as the fight goes on. Heroic: stack on the immobile Sporecap (blue circle) and interrupt Poison Burst.",
+                notes = {
+                    { role = "general",   text = "Not in the green or blue circles when adds spawn. Festering Vines goes to the edge of the room." },
+                    { role = "tank",      text = "Swap after each Putrid Fist. Heroic: move the boss to the Sporecap so everything dies in one clump." },
+                    { role = "dps",       text = "Kill adds stacked together so Fungal Bloom's Bursting Shrooms die in one AoE. Mythic: keep Shroomling and Fungling corpses 10+ yards apart (Cross Fertilization)." },
+                    { role = "interrupt", text = "Heroic: every Sporecap Poison Burst." },
                 },
             },
         },

@@ -138,8 +138,18 @@ def validate(dungeons):
         results.append({"severity": "warning", "check": "s2_raid",
                       "msg": "Venomous Abyss raid not found"})
 
+    # Single-boss raids
+    for raid_name in ("The Unbinding of Kith'ix", "Sporefall"):
+        raid = name_index.get(raid_name)
+        if not raid:
+            results.append({"severity": "warning", "check": "single_boss_raids",
+                          "msg": f"Single-boss raid missing: {raid_name}"})
+        elif len(raid.get("bosses", [])) != 1:
+            results.append({"severity": "warning", "check": "single_boss_raids",
+                          "msg": f"{raid_name} has {len(raid['bosses'])} bosses, expected 1"})
+
     # S2 delves
-    for delve_name in ("The Ring of Glory", "Gnarldor Isle", "Venomfall Deeps"):
+    for delve_name in ("The Ring of Glory", "Gnarldor Isle", "Venomfall Deeps", "The Labyrinth of Kindo'jan"):
         if delve_name not in name_index:
             results.append({"severity": "warning", "check": "s2_delves",
                           "msg": f"S2 delve missing: {delve_name}"})

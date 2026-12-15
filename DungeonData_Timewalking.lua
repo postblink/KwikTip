@@ -368,21 +368,25 @@ local twDungeons = {
         bosses = {
             {
                 encounterID = 521,
+                altEncounterIDs = { 2010 },  -- JournalEncounter.DungeonEncounterID in current wago.tools DB2
                 name        = "Grand Magus Telestra",
                 tip         = "",
             },
             {
                 encounterID = 522,
+                altEncounterIDs = { 2009 },  -- JournalEncounter.DungeonEncounterID in current wago.tools DB2
                 name        = "Anomalus",
                 tip         = "",
             },
             {
                 encounterID = 524,
+                altEncounterIDs = { 2012 },  -- JournalEncounter.DungeonEncounterID in current wago.tools DB2
                 name        = "Ormorok the Tree-Shaper",
                 tip         = "",
             },
             {
                 encounterID = 527,
+                altEncounterIDs = { 2011 },  -- JournalEncounter.DungeonEncounterID in current wago.tools DB2
                 name        = "Keristrasza",
                 tip         = "",
             },

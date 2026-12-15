@@ -3,17 +3,24 @@ curse-id: 1478824
 wago-id: QN53W7KB
 wowi-id: 27074
 
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
 ignore:
   - CLAUDE.md
-  # Showcase source is for repository graphics, not the in-game addon.
+  - CONTEXT.md
+  - DECISIONS.md
+  # Repository graphics. The addon loads only assets/*.tga.
   - media
-  # Forever is packaged independently; keep its new files out of Retail ZIPs.
+  - assets/showcase
+  - assets/*.png
+  # Development tooling, tests and evidence are not loaded by the client.
+  # Forever is packaged independently by tools/forever_release.py.
   - Forever
-  - docs/FOREVER*
-  - tools/package_forever.py
-  - tools/forever_release.py
-  - tools/forever_marketplaces.py
-  - tests/test_forever*
+  - docs
+  - tools
+  - tests
 
 localizations:
   - localization-id: 1478824
