@@ -25,6 +25,8 @@ for _, dungeon in ipairs(KwikTip.DUNGEONS) do
     ok(type(dungeon.bosses) == "table" and #dungeon.bosses > 0, dungeon.name .. " has bosses")
     for _, boss in ipairs(dungeon.bosses) do
         bossCount = bossCount + 1
+        -- A boss with no tip shows an empty window at the pull.
+        ok(type(boss.tip) == "string" and #boss.tip >= 20, dungeon.name .. " / " .. boss.name .. " has a tip")
         local ids = { boss.encounterID }
         for _, id in ipairs(boss.altEncounterIDs or {}) do ids[#ids + 1] = id end
         for _, id in ipairs(ids) do

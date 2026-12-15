@@ -11,7 +11,9 @@
 -- instanceIDs sourced from LittleWigs (same GetInstanceInfo() space). Unverified in-game.
 -- encounterIDs are 0 — source from LittleWigs TW modules or Wowhead and fill in.
 -- uiMapIDs are 0 — verify in-game with: /run print(C_Map.GetBestMapForUnit("player"))
--- tips are empty — fill in pool by pool using Wowhead (primary) + warcraft.wiki.gg (secondary).
+-- Tips outside the Cataclysm pool are short reminders drawn from each boss's warcraft.wiki.gg page
+-- (December 2026); sources are listed in docs/TIMEWALKING_TIP_SOURCES.md. Those pages mix current
+-- journal text with older strategy notes, and the tips have not been checked in a Timewalking run.
 --
 -- NOTE: Skyreach (WoD TW pool) is already defined in DungeonData.lua as a Midnight M+
 -- dungeon (instanceID 1209). It covers both contexts — no duplicate entry needed here.
@@ -44,17 +46,17 @@ local twDungeons = {
             {
                 encounterID = 1922,
                 name        = "The Maker",
-                tip         = "",
+                tip         = "Spread for Exploding Beaker; crowd-control the player affected by Domination.",
             },
             {
                 encounterID = 1924,
                 name        = "Broggok",
-                tip         = "",
+                tip         = "Tank faces Slime Spray away from the group; move out of Poison Cloud and dispel Poison Bolt.",
             },
             {
                 encounterID = 1923,
                 name        = "Keli'dan the Breaker",
-                tip         = "",
+                tip         = "After the pull-in, run away immediately to escape Burning Nova; dispel Corruption.",
             },
         },
     },
@@ -73,27 +75,27 @@ local twDungeons = {
             {
                 encounterID = 1925,
                 name        = "Commander Sarannis",
-                tip         = "",
+                tip         = "Dispel Arcane Resonance from the tank at once; kill or control the Bloodwarder Mender she summons, which heals her allies.",
             },
             {
                 encounterID = 1926,
                 name        = "High Botanist Freywinn",
-                tip         = "",
+                tip         = "Kill Frayer Protectors quickly to end Tree Form and its healing; clear seedlings.",
             },
             {
                 encounterID = 1928,
                 name        = "Thorngrin the Tender",
-                tip         = "",
+                tip         = "Move away from Hellfire; heal players caught by Sacrifice.",
             },
             {
                 encounterID = 1927,
                 name        = "Laj",
-                tip         = "",
+                tip         = "Dispel Allergic Reaction and kill the adds when Laj teleports.",
             },
             {
                 encounterID = 1929,
                 name        = "Warp Splinter",
-                tip         = "",
+                tip         = "Kill or control the Saplings before they reach the boss and heal him; ranged players stay back from Stomp.",
             },
         },
     },
@@ -114,22 +116,22 @@ local twDungeons = {
             {
                 encounterID = 1897,
                 name        = "Selin Fireheart",
-                tip         = "",
+                tip         = "Destroy the Fel Crystal he drains to limit his mana and Fel Explosion damage.",
             },
             {
                 encounterID = 1898,
                 name        = "Vexallus",
-                tip         = "",
+                tip         = "Kill Pure Energy promptly and spread the killing blows to avoid stacking Energy Feedback on one player.",
             },
             {
                 encounterID = 1895,
                 name        = "Priestess Delrissa",
-                tip         = "",
+                tip         = "Crowd-control her companions and kill one enemy at a time; Delrissa heals, shields and dispels her allies.",
             },
             {
                 encounterID = 1894,
                 name        = "Kael'thas Sunstrider",
-                tip         = "",
+                tip         = "Break Shock Barrier, then interrupt Pyroblast; during Gravity Lapse, avoid Arcane Spheres.",
             },
         },
     },
@@ -148,17 +150,17 @@ local twDungeons = {
             {
                 encounterID = 1900,
                 name        = "Pandemonius",
-                tip         = "",
+                tip         = "Stop attacking during Dark Shell to avoid reflected spells and melee damage; brace against a wall for Void Blast.",
             },
             {
                 encounterID = 1901,
                 name        = "Tavarok",
-                tip         = "",
+                tip         = "Stay behind the boss to avoid Arcing Smash; heal the player caught in Crystal Prison.",
             },
             {
                 encounterID = 1899,
                 name        = "Nexus-Prince Shaffar",
-                tip         = "",
+                tip         = "Kill each Ethereal Beacon quickly before it becomes an Ethereal Apprentice.",
             },
         },
     },
@@ -177,17 +179,17 @@ local twDungeons = {
             {
                 encounterID = 1936,
                 name        = "Grand Warlock Nethekurse",
-                tip         = "",
+                tip         = "Move out of Lesser Shadow Fissure; melee back away during Dark Spin while ranged finish the boss.",
             },
             {
                 encounterID = 1937,
                 name        = "Warbringer O'mrogg",
-                tip         = "",
+                tip         = "Expect threat resets from Beatdown; protect its target and let the tank regain threat. Move away from Blast Wave.",
             },
             {
                 encounterID = 1938,
                 name        = "Warchief Kargath Bladefist",
-                tip         = "",
+                tip         = "Spread for Blade Dance and kill the incoming guards before they overwhelm the group.",
             },
         },
     },
@@ -206,22 +208,22 @@ local twDungeons = {
             {
                 encounterID = 1946,
                 name        = "Hungarfen",
-                tip         = "",
+                tip         = "Move away from Underbog Mushrooms; everyone, including the tank, backs away during Foul Spores.",
             },
             {
                 encounterID = 1945,
                 name        = "Ghaz'an",
-                tip         = "",
+                tip         = "Tank faces the boss away; everyone else attacks from the side to avoid Acid Breath and Tail Sweep.",
             },
             {
                 encounterID = 1947,
                 name        = "Swamplord Musel'ek",
-                tip         = "",
+                tip         = "Tank controls Claw while the group defeats the boss; return to melee range after the freeze.",
             },
             {
                 encounterID = 1948,
                 name        = "The Black Stalker",
-                tip         = "",
+                tip         = "Spread for Chain Lightning; kill Spore Striders if their damage overwhelms the healer.",
             },
         },
     },
@@ -248,17 +250,17 @@ local twDungeons = {
             {
                 encounterID = 1971,
                 name        = "Krik'thir the Gatewatcher",
-                tip         = "",
+                tip         = "Destroy Web Wrap to free trapped players; dispel Curse of Fatigue.",
             },
             {
                 encounterID = 1972,
                 name        = "Hadronox",
-                tip         = "",
+                tip         = "Dispel Leech Poison and move out of Acid Cloud.",
             },
             {
                 encounterID = 1973,
                 name        = "Anub'arak",
-                tip         = "",
+                tip         = "Dodge Pound and move away from Impale spikes; kill adds while the boss is submerged.",
             },
         },
     },
@@ -277,12 +279,12 @@ local twDungeons = {
             {
                 encounterID = 2006,
                 name        = "Bronjahm",
-                tip         = "",
+                tip         = "Dispel Corrupt Soul and kill any Corrupted Soul Fragment before it reaches the boss; move to the center for Soulstorm.",
             },
             {
                 encounterID = 2007,
                 name        = "The Devourer of Souls",
-                tip         = "",
+                tip         = "Interrupt Phantom Blast; stop damage during Mirrored Soul and move out of Wailing Souls.",
             },
         },
     },
@@ -301,22 +303,22 @@ local twDungeons = {
             {
                 encounterID = 1978,
                 name        = "Slad'ran",
-                tip         = "",
+                tip         = "Run out of Poison Nova; kill the snakes before they trap players.",
             },
             {
                 encounterID = 1980,
                 name        = "Moorabi",
-                tip         = "",
+                tip         = "Interrupt Transformation when possible; prepare for heavier tank damage if he transforms.",
             },
             {
                 encounterID = 1983,
                 name        = "Drakkari Colossus",
-                tip         = "",
+                tip         = "Sidestep the elemental's Surge, which can be avoided. Mortal Strikes halves healing on the colossus's target.",
             },
             {
                 encounterID = 1981,
                 name        = "Gal'darah",
-                tip         = "",
+                tip         = "Everyone but the tank moves away during Whirling Slash. In rhino form, Impaling Charge knocks a player back: heal them quickly.",
             },
         },
     },
@@ -335,22 +337,22 @@ local twDungeons = {
             {
                 encounterID = 1987,
                 name        = "General Bjarngrim",
-                tip         = "",
+                tip         = "Move away from Whirlwind; kill the Stormforged Lieutenants, whose Renew Steel heals him.",
             },
             {
                 encounterID = 1985,
                 name        = "Volkhan",
-                tip         = "",
+                tip         = "Move away from frozen golems before Shattering Stomp.",
             },
             {
                 encounterID = 1984,
                 name        = "Ionar",
-                tip         = "",
+                tip         = "Spread for Static Overload; run away from the sparks during Disperse.",
             },
             {
                 encounterID = 1986,
                 name        = "Loken",
-                tip         = "",
+                tip         = "Stay close to reduce Pulsing Shockwave damage; run out for Lightning Nova, then return.",
             },
         },
     },
@@ -370,25 +372,25 @@ local twDungeons = {
                 encounterID = 521,
                 altEncounterIDs = { 2010 },  -- JournalEncounter.DungeonEncounterID in current wago.tools DB2
                 name        = "Grand Magus Telestra",
-                tip         = "",
+                tip         = "Crowd-control or kill her split images; killing the arcane image limits the Time Stop stuns.",
             },
             {
                 encounterID = 522,
                 altEncounterIDs = { 2009 },  -- JournalEncounter.DungeonEncounterID in current wago.tools DB2
                 name        = "Anomalus",
-                tip         = "",
+                tip         = "Destroy the Chaotic Rift when Rift Shield makes the boss immune; kill its adds.",
             },
             {
                 encounterID = 524,
                 altEncounterIDs = { 2012 },  -- JournalEncounter.DungeonEncounterID in current wago.tools DB2
                 name        = "Ormorok the Tree-Shaper",
-                tip         = "",
+                tip         = "Dodge Crystal Spikes and stop casting into Spell Reflection.",
             },
             {
                 encounterID = 527,
                 altEncounterIDs = { 2011 },  -- JournalEncounter.DungeonEncounterID in current wago.tools DB2
                 name        = "Keristrasza",
-                tip         = "",
+                tip         = "Keep moving or jumping to clear Intense Cold; dispel Crystallize so players can move.",
             },
         },
     },
@@ -407,17 +409,17 @@ local twDungeons = {
             {
                 encounterID = 2026,
                 name        = "Prince Keleseth",
-                tip         = "",
+                tip         = "Break Frost Tomb to free players; control the skeletons while focusing the boss.",
             },
             {
                 encounterID = 2024,
                 name        = "Skarvald & Dalronn",
-                tip         = "",
+                tip         = "Bring both bosses low and kill them close together: a dead boss fights on as an untargetable ghost until the other dies.",
             },
             {
                 encounterID = 2025,
                 name        = "Ingvar the Plunderer",
-                tip         = "",
+                tip         = "Face the boss away and dodge Smash and Dark Smash; stop casting for his roars.",
             },
         },
     },
@@ -789,22 +791,22 @@ local twDungeons = {
             {
                 encounterID = 1397,
                 name        = "Saboteur Kip'tilak",
-                tip         = "",
+                tip         = "Move away from others with Sabotage; dodge the bomb explosion waves.",
             },
             {
                 encounterID = 1405,
                 name        = "Striker Ga'dok",
-                tip         = "",
+                tip         = "Dodge the fire during Strafing Run and move out of Acid Bombs.",
             },
             {
                 encounterID = 1406,
                 name        = "Commander Ri'mok",
-                tip         = "",
+                tip         = "Move the boss and yourself out of the fluid he exudes: it raises his damage and cuts yours. Stay behind or away during Frenzied Assault.",
             },
             {
                 encounterID = 1419,
                 name        = "Raigonn",
-                tip         = "",
+                tip         = "Use the cannons to land on Raigonn and destroy his Vulnerability; afterwards, move out of his way when he casts Fixate.",
             },
         },
     },
@@ -823,17 +825,17 @@ local twDungeons = {
             {
                 encounterID = 1442,
                 name        = "Trial of the King",
-                tip         = "",
+                tip         = "Dodge Shockwave, run out of Magnetic Field, and share Meteor damage with the group.",
             },
             {
                 encounterID = 2129,
                 name        = "Gekkan",
-                tip         = "",
+                tip         = "Interrupt the casters, above all the Oracle's Cleansing Flame heal. Iron Protector halves damage to enemies within 5 yards of the Ironhide.",
             },
             {
                 encounterID = 1441,
                 name        = "Xin the Weaponmaster",
-                tip         = "",
+                tip         = "Dodge Ground Slam, leave Circle of Flame before it detonates, and avoid the Blade Trap paths.",
             },
         },
     },
@@ -852,27 +854,27 @@ local twDungeons = {
             {
                 encounterID = 1426,
                 name        = "Instructor Chillheart",
-                tip         = "",
+                tip         = "Stay ahead of Ice Wave; after the boss falls, destroy the phylactery and dodge the books.",
             },
             {
                 encounterID = 1427,
                 name        = "Jandice Barov",
-                tip         = "",
+                tip         = "Face the boss away and dodge Wondrous Rapidity; find the correct image rather than killing the wrong ones.",
             },
             {
                 encounterID = 1428,
                 name        = "Rattlegore",
-                tip         = "",
+                tip         = "Click a Bone Pile for Bone Armor, refresh it when consumed, and avoid Soulflame.",
             },
             {
                 encounterID = 1429,
                 name        = "Lilian Voss",
-                tip         = "",
+                tip         = "Spread out, move from Dark Blaze, and kite the fixated soul while the group attacks it.",
             },
             {
                 encounterID = 1430,
                 name        = "Darkmaster Gandling",
-                tip         = "",
+                tip         = "During Harsh Lesson, kill your way out; healers can dispel Explosive Pain on friendly subjects to kill the enemies.",
             },
         },
     },
@@ -891,22 +893,22 @@ local twDungeons = {
             {
                 encounterID = 1303,
                 name        = "Gu Cloudstrike",
-                tip         = "",
+                tip         = "Spread and move out of Static Field; attack the serpent and avoid Lightning Breath while the boss is immune.",
             },
             {
                 encounterID = 1304,
                 name        = "Master Snowdrift",
-                tip         = "",
+                tip         = "Dodge Fists of Fury; stop attacking during Parry Stance and run if chased by Tornado Smash.",
             },
             {
                 encounterID = 1305,
                 name        = "Sha of Violence",
-                tip         = "",
+                tip         = "Dodge Sha Spike and dispel Enrage at low health; keep using abilities to clear Smoke Blades.",
             },
             {
                 encounterID = 1306,
                 name        = "Taran Zhu",
-                tip         = "",
+                tip         = "Use Meditate when Haze of Hate appears; avoid Ring of Malice and kill Gripping Hatred.",
             },
         },
     },
@@ -925,17 +927,17 @@ local twDungeons = {
             {
                 encounterID = 1412,
                 name        = "Ook-Ook",
-                tip         = "",
+                tip         = "Dodge Ground Pound and steer Rolling Barrels into the boss to increase his damage taken.",
             },
             {
                 encounterID = 1413,
                 name        = "Hoptallus",
-                tip         = "",
+                tip         = "Dodge Furlwind and Carrot Breath; pick up Big Ol' Hammer to smash the adds.",
             },
             {
                 encounterID = 1414,
                 name        = "Yan-Zhu the Uncasked",
-                tip         = "",
+                tip         = "Move or jump to clear Blackout Brew; jump Wall of Suds or click a Fizzy Bubble during Carbonation, depending on the brew.",
             },
         },
     },
@@ -954,22 +956,22 @@ local twDungeons = {
             {
                 encounterID = 1418,
                 name        = "Wise Mari",
-                tip         = "",
+                tip         = "Avoid Corrupted Waters; kill the water adds, then follow the rotating Wash Away spout to stay out of it.",
             },
             {
                 encounterID = 1417,
                 name        = "Lorewalker Stonestep",
-                tip         = "",
+                tip         = "If facing Strife and Peril, switch targets as Intensity stacks rise; otherwise destroy the suns, then defeat Zao Sunseeker.",
             },
             {
                 encounterID = 1416,
                 name        = "Liu Flameheart",
-                tip         = "",
+                tip         = "Dodge Serpent Wave and Jade Serpent Wave; move out of Jade Fire when the serpent appears.",
             },
             {
                 encounterID = 1439,
                 name        = "Sha of Doubt",
-                tip         = "",
+                tip         = "Kill each Figment of Doubt before it finishes Gathering Doubt and heals the boss.",
             },
         },
     },
@@ -995,22 +997,22 @@ local twDungeons = {
             {
                 encounterID = 1686,
                 name        = "Vigilant Kaathar",
-                tip         = "",
+                tip         = "Hide behind Holy Shield during Consecrated Light; tank keeps the boss far enough from the shield to leave a safe hiding spot.",
             },
             {
                 encounterID = 1685,
                 name        = "Soulbinder Nyami",
-                tip         = "",
+                tip         = "Stand in the safe center of Soul Vessel; interrupt Arbiter's Hammer and Arcane Bolt.",
             },
             {
                 encounterID = 1678,
                 name        = "Azzakel",
-                tip         = "",
+                tip         = "Spread with Curtain of Flame to avoid passing it on; interrupt Felblast and kill the portal adds.",
             },
             {
                 encounterID = 1714,
                 name        = "Teron'gor",
-                tip         = "",
+                tip         = "Interrupt Drain Life and Chaos Bolt; never dispel Unstable Affliction.",
             },
         },
     },
@@ -1029,22 +1031,22 @@ local twDungeons = {
             {
                 encounterID = 1653,
                 name        = "Slave Watcher Crushto",
-                tip         = "",
+                tip         = "Interrupt Ferocious Yell and kill hostile miners before they overwhelm the group.",
             },
             {
                 encounterID = 1655,  -- Magmolatus; Gog'duh is a preceding encounter in the same area
                 name        = "Forgemaster Gog'duh & Magmolatus",
-                tip         = "",
+                tip         = "Interrupt Firestorm; dispel Dancing Flames and Withering Flames quickly to stop them spreading.",
             },
             {
                 encounterID = 1652,
                 name        = "Roltall",
-                tip         = "",
+                tip         = "Dodge Fiery Boulders; during Heat Wave, avoid being pushed into Burning Slag.",
             },
             {
                 encounterID = 1654,
                 name        = "Gug'rokk",
-                tip         = "",
+                tip         = "Interrupt Molten Blast; kill Unstable Slag Elementals before they reach the kiln.",
             },
         },
     },
@@ -1063,22 +1065,22 @@ local twDungeons = {
             {
                 encounterID = 1746,
                 name        = "Witherbark",
-                tip         = "",
+                tip         = "Lead Unchecked Growth away from allies and the water globules; destroy Aqueous Globules before they reach the boss.",
             },
             {
                 encounterID = 1757,
                 name        = "Ancient Protectors",
-                tip         = "",
+                tip         = "Interrupt or remove Briarskin and Rapid Tides; stop the healer from restoring the other bosses.",
             },
             {
                 encounterID = 1751,
                 name        = "Archmage Sol",
-                tip         = "",
+                tip         = "Jump over Firebloom rings; interrupt Parasitic Growth to force a change of magic school.",
             },
             {
                 encounterID = 1756,
                 name        = "Yalnu",
-                tip         = "",
+                tip         = "During Genesis, stomp sprouting lashers before they grow; destroy Entanglement to free your allies.",
             },
         },
     },
@@ -1097,17 +1099,17 @@ local twDungeons = {
             {
                 encounterID = 1715,
                 name        = "Rocketspark & Borka",
-                tip         = "",
+                tip         = "Aim Mad Dash at Rocketspark to interrupt X21-01A Missile Barrage; avoid the charge.",
             },
             {
                 encounterID = 1732,
                 name        = "Nitrogg Thundertower",
-                tip         = "",
+                tip         = "Loot Blackrock Mortar Shells from defeated boomers and use a turret to destroy the cannon; hide behind cover from Suppressive Fire.",
             },
             {
                 encounterID = 1736,
                 name        = "Skylord Tovra",
-                tip         = "",
+                tip         = "Dodge Spinning Spear and Freezing Snare; move out of Diffused Energy pools.",
             },
         },
     },
@@ -1126,22 +1128,22 @@ local twDungeons = {
             {
                 encounterID = 1677,
                 name        = "Sadana Bloodfury",
-                tip         = "",
+                tip         = "Stand on an uncorrupted blue rune for Dark Eclipse; kill Defiled Souls before Dark Communion consumes them.",
             },
             {
                 encounterID = 1688,
                 name        = "Nhallish",
-                tip         = "",
+                tip         = "During Soul Shred, defeat your spirit to return. Do not run over the crypts in the floor: each one spawns a spirit.",
             },
             {
                 encounterID = 1679,
                 name        = "Bonemaw",
-                tip         = "",
+                tip         = "Stand in Necrotic Pitch as Inhale begins to resist the pull, then leave it; dodge Body Slam.",
             },
             {
                 encounterID = 1682,
                 name        = "Ner'zhul",
-                tip         = "",
+                tip         = "During Ritual of Bones, focus one skeleton to open a gap; move away from Omen of Death.",
             },
         },
     },
@@ -1165,22 +1167,22 @@ local twDungeons = {
             {
                 encounterID = 1832,
                 name        = "Amalgam of Souls",
-                tip         = "",
+                tip         = "Move away from allies with Soul Echoes; tanks dodge Reap Soul.",
             },
             {
                 encounterID = 1833,
                 name        = "Illysanna Ravencrest",
-                tip         = "",
+                tip         = "Group when targeted by Dark Rush, then spread for Brutal Glaive; interrupt Arcane Blitz.",
             },
             {
                 encounterID = 1834,
                 name        = "Smashspite the Hateful",
-                tip         = "",
+                tip         = "Intercept Hateful Charge for a marked player who already has the charge debuff, if you do not; tanks mitigate Brutal Haymaker.",
             },
             {
                 encounterID = 1835,
                 name        = "Kur'talos Ravencrest",
-                tip         = "",
+                tip         = "Move in a circle to dodge Dark Obliteration during Dreadlord's Guile; dispel Cloud of Hypnosis.",
             },
         },
     },
@@ -1199,17 +1201,17 @@ local twDungeons = {
             {
                 encounterID = 1868,
                 name        = "Patrol Captain Gerdo",
-                tip         = "",
+                tip         = "Jump to clear Arcane Lockdown; dodge Streetsweeper lines.",
             },
             {
                 encounterID = 1869,
                 name        = "Talixae Flamewreath",
-                tip         = "",
+                tip         = "Interrupt and dispel Withering Soul; move out of Infernal Eruption.",
             },
             {
                 encounterID = 1870,
                 name        = "Advisor Melandrus",
-                tip         = "",
+                tip         = "Spread for Blade Surge; dodge Piercing Gale from the boss and his images.",
             },
         },
     },
@@ -1228,22 +1230,22 @@ local twDungeons = {
             {
                 encounterID = 1836,
                 name        = "Archdruid Glaidalis",
-                tip         = "",
+                tip         = "Face Primal Rampage away from the group; heal Grievous Tear targets above 90% health.",
             },
             {
                 encounterID = 1837,
                 name        = "Oakheart",
-                tip         = "",
+                tip         = "Face Nightmare Breath away from the group; avoid Strangling Roots.",
             },
             {
                 encounterID = 1838,
                 name        = "Dresaron",
-                tip         = "",
+                tip         = "Run against Down Draft and avoid the eggs; face Breath of Corruption away from allies.",
             },
             {
                 encounterID = 1839,
                 name        = "Shade of Xavius",
-                tip         = "",
+                tip         = "Stay away from allies with Induced Paranoia; stand near an ally to clear Waking Nightmare.",
             },
         },
     },
@@ -1262,27 +1264,27 @@ local twDungeons = {
             {
                 encounterID = 1810,
                 name        = "Warlord Parjesh",
-                tip         = "",
+                tip         = "If targeted by Impaling Spear, stand behind a naga reinforcement to intercept it.",
             },
             {
                 encounterID = 1811,
                 name        = "Lady Hatecoil",
-                tip         = "",
+                tip         = "Stand on a sand dune for Static Nova; move off the dunes with Focused Lightning.",
             },
             {
                 encounterID = 1812,
                 name        = "King Deepbeard",
-                tip         = "",
+                tip         = "Take damage to break Gaseous Bubbles before they expire; otherwise dodge Aftershock.",
             },
             {
                 encounterID = 1813,
                 name        = "Serpentrix",
-                tip         = "",
+                tip         = "Kill the Hydra Spawns he summons when he resurfaces; keep moving with Toxic Wound to stay out of the Toxic Puddle.",
             },
             {
                 encounterID = 1814,
                 name        = "Wrath of Azshara",
-                tip         = "",
+                tip         = "Share Crushing Depths with allies; dispel Arcane Bomb and move out of its landing area.",
             },
         },
     },
@@ -1301,22 +1303,22 @@ local twDungeons = {
             {
                 encounterID = 1790,
                 name        = "Rokmora",
-                tip         = "",
+                tip         = "Kill Blightshard Skitters before Shatter; stand still during Crystalline Ground.",
             },
             {
                 encounterID = 1791,
                 name        = "Ularogg Cragshaper",
-                tip         = "",
+                tip         = "During Stance of the Mountain, follow and destroy the Bellowing Idol hiding the boss.",
             },
             {
                 encounterID = 1792,
                 name        = "Naraxas",
-                tip         = "",
+                tip         = "Kill the drogbar before she devours them; run away from her when she casts Spiked Tongue.",
             },
             {
                 encounterID = 1793,
                 name        = "Dargrul the Underking",
-                tip         = "",
+                tip         = "Hide behind Crystal Spikes for Magma Wave; kite the Molten Charskin into a spike to stun it.",
             },
         },
     },
@@ -1335,27 +1337,27 @@ local twDungeons = {
             {
                 encounterID = 1815,
                 name        = "Tirathon Saltheril",
-                tip         = "",
+                tip         = "Tank: use active mitigation for Darkstrikes; interrupt Furious Blast when the boss has no shield.",
             },
             {
                 encounterID = 1850,
                 name        = "Inquisitor Tormentorum",
-                tip         = "",
+                tip         = "Interrupt Sap Soul, kill the freed prisoners, and face the orb during Inquisitive Stare.",
             },
             {
                 encounterID = 1816,
                 name        = "Ash'Golm",
-                tip         = "",
+                tip         = "Activate Countermeasures to freeze the boss and fire; burn the boss while Brittle.",
             },
             {
                 encounterID = 1817,
                 name        = "Glazer",
-                tip         = "",
+                tip         = "Use lenses to redirect Focus into the boss's back; keep the beam off overloaded lenses.",
             },
             {
                 encounterID = 1818,
                 name        = "Cordana Felsong",
-                tip         = "",
+                tip         = "Use Elune's Light to clear Deepening Shadows and reveal Creeping Doom; dodge the approaching spirits.",
             },
         },
     },

@@ -52,7 +52,7 @@ KwikTip surfaces authored tips for supported encounters and mapped areas. Depend
 - **Trash between bosses:** enable **Persistent Tip Window** to see trash tips for the packs leading up to the next boss. `/kwik trash` prints the full list, and `/kwik trash 2` switches to the second boss's section.
 - **Mythic+:** see active affix tips and Blizzard's banked Enemy Forces progress when available.
 - **Raids and delves:** use encounter guidance in supported content; delve tips are opt-in.
-- **Timewalking:** selected tips are available across registered dungeons, but coverage is incomplete.
+- **Timewalking:** every registered dungeon boss has a short tip. Most are basic reminders that have not been checked in a Timewalking run.
 
 Retail v3.7.0 targets patch 12.1.7. Content and area detection vary by instance; not every boss or trash pack has a tip. Trash tips are grouped by the boss they lead up to; the addon does not identify the pack in front of you.
 

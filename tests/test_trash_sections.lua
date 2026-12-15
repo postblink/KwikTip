@@ -264,6 +264,20 @@ state.inInstance = false
 SlashCmdList.KWIKTIP("trash")
 ok(has(lastPrinted(), addon.L.TRASH_NONE_HERE), "/kwik trash outside an instance says there are none")
 
+-- A Timewalking pull shows the boss tip through the same handlers.
+do
+    local furnace = addon.DUNGEON_BY_INSTANCEID[542]
+    state.inInstance, state.instanceType, state.instanceID = true, "party", 542
+    addon._trashProgress = nil
+    addon:OnEncounterStart(furnace.bosses[1].encounterID, furnace.bosses[1].name, 24, 5)
+    ok(addon.bossActive and has(addon.captured, furnace.bosses[1].tip), "a Timewalking pull shows its boss tip")
+    addon:OnEncounterEnd(1)
+    addon:UpdateContent()
+    ok(not has(addon.captured or "", "Trash before"), "a Timewalking dungeon has no trash section")
+    state.inInstance = false
+    addon:UpdateContent()
+end
+
 -- The help text lists the command.
 SlashCmdList.KWIKTIP("help")
 local listed = false
