@@ -566,7 +566,6 @@ function KwikTip:OnEncounterEnd(success)
     self.bossActive = false
     if success == 1 then
         -- Try to advance to the next boss tip in the dungeon sequence.
-        local advanced = false
         if lastEntry then
             local dungeon = lastEntry.dungeon
             for i, boss in ipairs(dungeon.bosses) do
@@ -578,7 +577,6 @@ function KwikTip:OnEncounterEnd(success)
                         local content = FormatBossContent(dungeon, nextBoss, lastDifficultyID)
                         local cNext   = bar and (content .. "\n" .. bar) or content
                         self:SetContent(AppendUserNote(AppendMPlusProgress(cNext)))
-                        advanced = true
                     end
                     break
                 end
