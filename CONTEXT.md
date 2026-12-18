@@ -7,4 +7,4 @@ For global workstation rules, see `~/.agent-rules/global-routing.md`.
 
 Read `DECISIONS.md` before changing data identity, localization, HUD behavior,
 or guide-sourcing rules. Record only durable settled decisions there; feature
-ideas belong in `IDEAS.md`.
+ideas belong in `IDEAS.md` (kept locally; git-ignored, not in this repo).
