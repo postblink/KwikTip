@@ -34,21 +34,21 @@ Add an entry only for settled decisions or explicit supersessions. Describe the 
 - **Decision:** Detect instances, encounters, NPCs, and maps from canonical game IDs. Use Blizzard APIs for localized display names and locale files only for authored tip prose.
 - **Why:** Names vary by locale and game patch; IDs preserve the stable data contract.
 - **Consequence:** Resolve missing IDs from DB2 first; use runtime/in-game checks only for genuinely dynamic subzone names or positions.
-- **Source:** `AGENTS.md`.
+- **Source:** `AGENTS.md` (local project rules; git-ignored, not in this repo).
 
 ### 2026-09-09 — Game data and strategy content remain separate
 
 - **Decision:** Static client data provides IDs and names; tips come from ranked guide sources, led by Tactyks/method.gg for Mythic+.
 - **Why:** It keeps data correctness independent from mutable strategy advice.
-- **Consequence:** Review `tools/.monitor/updates.md` before any tip-content work; source monitoring may trigger prose updates without changing IDs.
-- **Source:** `AGENTS.md`.
+- **Consequence:** Review the local source-monitor report (`tools/.monitor/updates.md`, git-ignored) before any tip-content work; source monitoring may trigger prose updates without changing IDs.
+- **Source:** `AGENTS.md` (local project rules; git-ignored, not in this repo).
 
 ### 2026-09-09 — The HUD is contextual and deliberately quiet
 
 - **Decision:** The HUD surfaces area-relevant information inside supported instances and stays hidden elsewhere unless move mode is active.
 - **Why:** A pull-time aid should reduce cognitive load rather than become another UI panel to manage.
 - **Consequence:** HUD mouse passthrough is disabled by default and only enabled in move mode.
-- **Source:** `AGENTS.md`.
+- **Source:** `AGENTS.md` (local project rules; git-ignored, not in this repo).
 
 ### 2026-09-17 — Forever content targets the modern client API
 
