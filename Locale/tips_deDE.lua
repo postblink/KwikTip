@@ -51,7 +51,7 @@ end
 -- Boss tip overrides — keyed by encounterID
 -- Populate as translations are written.
 -- ============================================================
-local boss = KwikTip.TIP_OVERRIDE_BY_ENCOUNTERID
+local boss = KwikTip.TIP_OVERRIDE_BY_ENCOUNTERID -- luacheck: ignore 211 (used once translations are added)
 
 -- Example (commented out until actual translations exist):
 -- boss[3056] = {  -- Emberdawn
@@ -66,7 +66,7 @@ local boss = KwikTip.TIP_OVERRIDE_BY_ENCOUNTERID
 -- Area tip overrides — keyed by "instanceID:areaIndex"
 -- Populate as translations are written.
 -- ============================================================
-local area = KwikTip.AREA_OVERRIDE_BY_ID
+local area = KwikTip.AREA_OVERRIDE_BY_ID -- luacheck: ignore 211 (used once translations are added)
 
 -- Example:
 -- area["2805:1"] = {  -- Windrunner Spire, area 1 (The Promenade)

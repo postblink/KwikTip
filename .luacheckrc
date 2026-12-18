@@ -10,6 +10,7 @@ globals = {
     "SLASH_KWIKTIP1", -- slash command registration
     "SLASH_KWIKTIP2",
     "SlashCmdList",   -- WoW dispatch table; we assign SlashCmdList["KWIKTIP"]
+    "StaticPopupDialogs", -- WoW popup registry; UI_Config.lua adds KWIKTIP_SUPPORT
 }
 
 -- WoW API globals read by the addon (never assigned at the top level)
@@ -66,6 +67,11 @@ read_globals = {
 
     -- Optional third-party lib
     "LibStub",
+
+    -- Locale and popups
+    "GetLocale",
+    "CLOSE",
+    "StaticPopup_Show",
 }
 
 -- Suppress intentional WoW callback patterns:

@@ -1,0 +1,56 @@
+name: Retail checks
+
+# Lint, syntax and offline tests for the Retail addon on every pull request.
+# The Forever workflow already runs the Forever tests on PRs; this covers
+# the Retail files listed in KwikTip.toc.
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: retail-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Install Lua 5.1 and luacheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends lua5.1 lua-check
+
+      - name: List Retail Lua files from KwikTip.toc
+        id: files
+        run: |
+          files=$(grep -E '\.lua$' KwikTip.toc | tr -d '\r' | sed 's#\\#/#g' | tr '\n' ' ')
+          test -n "$files"
+          echo "list=$files" >> "$GITHUB_OUTPUT"
+
+      - name: Syntax
+        env:
+          FILES: ${{ steps.files.outputs.list }}
+        run: for f in $FILES tests/*.lua; do luac5.1 -p "$f" || exit 1; done
+
+      - name: Lint (luacheck)
+        env:
+          FILES: ${{ steps.files.outputs.list }}
+        run: luacheck --no-color $FILES
+
+      - name: Retail Lua tests
+        run: |
+          lua5.1 tests/test_localization.lua
+          lua5.1 tests/test_retail_data.lua
+          lua5.1 tests/test_trash_sections.lua
+
+      - name: Dungeon data validation
+        run: /usr/bin/python3 -B tools/validate_data.py
