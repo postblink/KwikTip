@@ -75,40 +75,92 @@ end
                     self.assertIn(static[encounter_id]['tableDifficultyID'], (0, 1))
 
     def check_raids(self, report, evidence, raids, verified_dungeons):
-        """Raid rows sit in an unreadable table section, so a raid encounter is admitted
-        only when the saved log shows the client sending that exact start event."""
+        """Raid rows sit in an unreadable table section. A raid encounter is admitted when
+        the saved log shows the client sending that exact start event, or when the pinned
+        published records identify it. The ledger says which, encounter by encounter."""
         declared = {row['instanceID']: row for row in report.get('included_raids', [])}
         self.assertEqual(set(raids), set(declared))
+        self.assertEqual(len(declared), len(report.get('included_raids', [])))
         self.assertFalse(set(raids) & set(verified_dungeons))
         self.assertFalse(set(raids) & {row['instanceID'] for row in report['included_dungeons']})
         readable_raid_maps = {row['instanceID'] for row in evidence['comparison']['added_maps'] if row['type'] == 2}
         dungeon_ids = {i for row in report['included_dungeons'] for i in row['encounterIDs']}
+        published = json.loads((ROOT / report['raid_published_evidence']).read_text())
+        self.assertEqual(published['evidence_class'], 'published encounter records')
+        self.assertFalse(published['client_tested'])
+        for source in published['sources'].values():
+            # A published source is pinned to a commit; a repository source names its file.
+            if 'commit' in source:
+                self.assertRegex(source['commit'], r'^[0-9a-f]{40}$')
+                self.assertIn(source['commit'], source['url'])
+            else:
+                self.assertTrue((ROOT / source['path']).is_file())
+        published_raids = {row['instanceID']: row for row in published['raids']}
+        raid_ids_global = set()
         for map_id, encounters in raids.items():
             with self.subTest(raid=map_id):
                 row = declared[map_id]
                 self.assertIn(map_id, readable_raid_maps, 'The readable Map row must say this instance is a raid')
-                self.assertEqual(row['evidence_class'], 'observed encounter starts')
                 difficulty = {d for _, _, d in encounters}
-                self.assertEqual([next(iter(difficulty))], row['difficultyIDs'])
                 self.assertEqual(len(difficulty), 1)
+                raid_difficulty = next(iter(difficulty))
+                self.assertEqual([raid_difficulty], row['difficultyIDs'])
                 ids = [e for e, _, _ in encounters]
                 self.assertEqual(ids, row['encounterIDs'])
                 self.assertEqual(len(ids), len(set(ids)))
                 self.assertFalse(set(ids) & dungeon_ids)
-                log = json.loads((ROOT / row['evidence']).read_text())
+                self.assertFalse(set(ids) & raid_ids_global)
+                raid_ids_global.update(ids)
+                # Every registered encounter is in exactly one evidence class.
+                observed_ids, published_ids = row['observed_encounterIDs'], row['published_encounterIDs']
+                self.assertEqual(ids, observed_ids + published_ids)
+                self.assertEqual(row['evidence_class'], {
+                    (True, False): 'observed encounter starts',
+                    (False, True): 'published encounter records',
+                    (True, True): 'observed encounter starts and published encounter records',
+                }[(bool(observed_ids), bool(published_ids))])
+                names = {e: n for e, n, _ in encounters}
+                log = json.loads((ROOT / report['live_events_evidence']).read_text())
                 observed = {(e['instanceID'], e['difficultyID'], e['encounterID']): e
                             for e in log['events'] + log['observed_unregistered']}
-                for encounter_id, name, encounter_difficulty in encounters:
-                    seen = observed.get((map_id, encounter_difficulty, encounter_id))
-                    self.assertIsNotNone(seen, f'{name} was never observed on this raid and difficulty')
-                    self.assertEqual(seen['encounterName'], name)
+                for encounter_id in observed_ids:
+                    seen = observed.get((map_id, raid_difficulty, encounter_id))
+                    self.assertIsNotNone(seen, f'{names[encounter_id]} was never observed on this raid and difficulty')
+                    self.assertEqual(seen['encounterName'], names[encounter_id])
                     self.assertGreaterEqual(seen['starts'], 1)
+                record = published_raids.get(map_id, {'encounters': []})
+                records = {e['encounterID']: e for e in record['encounters']}
+                single_source = []
+                for encounter_id in published_ids:
+                    self.assertEqual(row['published_evidence'], report['raid_published_evidence'])
+                    entry = records.get(encounter_id)
+                    self.assertIsNotNone(entry, f'{names[encounter_id]} has neither an observed start nor a published record')
+                    self.assertEqual(entry['name'], names[encounter_id])
+                    self.assertTrue(entry['sources'])
+                    self.assertLessEqual(set(entry['sources']), set(published['sources']))
+                    self.assertIsNone(observed.get((map_id, raid_difficulty, encounter_id)),
+                                      'An observed event belongs in observed_encounterIDs')
+                    if len(entry['sources']) < 2:
+                        single_source.append(encounter_id)
+                self.assertEqual(row['single_source_encounterIDs'], single_source,
+                                 'An ID with one published source must be declared in the ledger')
+                if published_ids:
+                    # The difficulty is either the one observed here or sourced twice.
+                    self.assertEqual(record['difficultyID'], raid_difficulty)
+                    self.assertLessEqual(set(record['difficulty_sources']), set(published['sources']))
+                    if not observed_ids:
+                        self.assertGreaterEqual(len(record['difficulty_sources']), 2)
                 excluded = {x['encounterID'] for x in row.get('excluded_encounters', [])}
                 self.assertFalse(set(ids) & excluded)
                 cache_only = {x['encounterID'] for x in evidence['local_hotfixes']['cross_build_cache']
                               ['dungeon_encounter_records_absent_from_readable_rows'] if x['instanceID'] == map_id}
                 self.assertLessEqual(cache_only - set(ids), excluded,
                                      'Every cache-only raid encounter left out needs an explicit disposition')
+        # A raid the published records name but the package leaves out needs a recorded reason.
+        for row in published.get('not_admitted', []):
+            self.assertNotIn(row['instanceID'], raids)
+            self.assertTrue(row['reason'])
+            self.assertLessEqual(set(row['sources']), set(published['sources']))
 
 
 if __name__ == '__main__':

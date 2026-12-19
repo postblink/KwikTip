@@ -24,7 +24,7 @@ class KroldokCandidateTests(unittest.TestCase):
         release = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(release)
         version, _ = release.metadata()
-        self.assertEqual(version, "0.1.0-alpha.9")
+        self.assertEqual(version, "0.1.0-alpha.10")
         with self.assertRaises(ValueError):
             release.validate_tag("forever-v0.1.0-alpha.6", version)
         with tempfile.TemporaryDirectory() as temp:
@@ -41,8 +41,8 @@ class KroldokCandidateTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 release.prepare(target, "forever-v0.1.0-test.20261117")
             self.assertFalse(target.exists())
-            result = release.prepare(target, "forever-v0.1.0-alpha.9")
-            self.assertEqual(result["archive_name"], "KwikTip_Forever-0.1.0-alpha.9.zip")
+            result = release.prepare(target, "forever-v0.1.0-alpha.10")
+            self.assertEqual(result["archive_name"], "KwikTip_Forever-0.1.0-alpha.10.zip")
             sys.modules["forever_release"] = release
             spec = importlib.util.spec_from_file_location("kroldok_marketplace_test", ROOT / "tools/forever_marketplaces.py")
             assert spec and spec.loader
@@ -51,7 +51,7 @@ class KroldokCandidateTests(unittest.TestCase):
             for tag in ("forever-v0.1.0-alpha.6", "forever-v0.1.0-test.20261117", "forever-v0.1.0-test.20261118", "forever-v0.1.0-test.20261122"):
                 with self.assertRaises(ValueError):
                     markets.verified_inputs(target, tag)
-            self.assertEqual(markets.verified_inputs(target, "forever-v0.1.0-alpha.9")[0], version)
+            self.assertEqual(markets.verified_inputs(target, "forever-v0.1.0-alpha.10")[0], version)
             toc = (target / "package/KwikTip_Forever/KwikTip_Forever.toc").read_text()
             self.assertIn("## DefaultState: enabled", toc)
             self.assertIn("KwikTip: Forever (Alpha)", toc)

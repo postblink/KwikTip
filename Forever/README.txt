@@ -1,4 +1,4 @@
-KwikTip Forever 0.1.0-alpha.9 -- Dungeon and Barrow Deeps alpha
+KwikTip Forever 0.1.0-alpha.10 -- Dungeon and raid alpha
 
 THE RIGHT TIP, RIGHT WHEN IT MATTERS.
 
@@ -36,18 +36,24 @@ dungeon's preparation advice says where they are summoned. Bossman Toof has
 bridge preparation but no automatic boss tip; Demon Fall Canyon and Karazhan
 Crypts have client data rows but their live availability is unconfirmed.
 
-The Barrow Deeps raid has tips for five bosses: Chillhowl, Elder Tangleclaw,
-Amethrax, Khalith the Dreadspinner and Well of Sorrow. They appear only in the
-10-player raid they were recorded in. There is no raid trash advice, and other
-Barrow Deeps bosses, Hyjal Summit and Onyxia's Lair have no tips.
+Two raids have boss tips: all nine bosses of The Barrow Deeps (10 players),
+including the hidden Umbrinoth, and all thirteen bosses of Hyjal Summit (20
+players). Three Hyjal Summit fights use the game's own event names: Priestess
+of the Eclipse is Anara Chillwind, The Restoration of Ala'ro is Elder Minderel,
+and Sylvestris and Stormwraith is Sylvestris Dusksong. Raid tips appear only
+in that raid at that size. There is no raid trash advice, and Onyxia's Lair
+has no tips yet.
 
 Registered map, Normal-mode and encounter IDs were checked against readable
 Forever 1.60.1.71427 client data. No hotfix cache from that build was
 available, and some table sections remain unreadable. In play on earlier
-builds the addon received the encounter event for 177 of the 238 registered
-dungeon tips; that record does not show how the HUD displayed them. The raid's
-encounter IDs are not readable in client data; they come from the same record,
-which holds all five raid events. The alpha has
+builds the addon received the encounter event for 177 of the 242 registered
+dungeon tips; that record does not show how the HUD displayed them. Raid
+encounter IDs are not readable in client data. Five Barrow Deeps events come
+from the same record. The other four, and all of Hyjal Summit, come from IDs
+published by widely used boss-mod and collection addons, and KwikTip has not
+yet seen those events in play. If one is wrong, its tip stays hidden. The
+Umbrinoth tip follows early kill reports. The alpha has
 passed offline load and routing tests, but in-client display, persistence and
 encounter behavior have not been fully verified. The picker and newer tips use English where a
 translation is unavailable.

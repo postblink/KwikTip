@@ -8,6 +8,13 @@ Add an entry only for settled decisions or explicit supersessions. Describe the 
 
 ## Current decisions
 
+### 2026-12-19 — Forever raid encounters may also be admitted from published encounter records
+
+- **Decision:** A Forever raid encounter the saved log has not shown may be registered when a pinned published source gives its encounter ID, instance and client name, and the raid's difficulty ID is either observed or given by two published sources. The ledger marks every raid encounter as observed or published and lists any ID that has one source. This extends the 2026-12-14 rule; an observed start remains the stronger class.
+- **Why:** Owner direction on 2026-12-19 is to complete the Forever content from sources, and in-game ID collection is not planned. The boss-mod modules used as sources listen for the same `ENCOUNTER_START` IDs, and every identity the saved log can test (five encounter IDs and difficulty 243) matches them.
+- **Consequence:** Hyjal Summit (13 events, difficulty 242) and the last four Barrow Deeps events are served without an observed start. A wrong ID or difficulty fails closed: the tip does not appear. A raid with no sourced difficulty stays unregistered, as Onyxia's Lair does. When the saved log later shows a published event, move it to the observed list.
+- **Source:** `docs/FOREVER_RAIDS_20261219.md`, `docs/FOREVER_RAID_PUBLISHED_IDS_20261219.json`, `tests/test_forever_coverage.py`.
+
 ### 2026-12-14 — Retail trash tips are shown by boss section
 
 - **Decision:** Each Retail trash entry names the boss it leads up to (`section`). Between fights, the Persistent Tip Window shows the section for the next boss, limited to six entries or about 500 characters. `/kwik trash` prints the whole section and `/kwik trash <n>` selects one by hand.
