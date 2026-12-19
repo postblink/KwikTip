@@ -1,16 +1,22 @@
-KwikTip Forever @VERSION@ — dungeon and Barrow Deeps alpha
+KwikTip Forever @VERSION@ — dungeon and raid alpha
 
-- New: boss tips for five Barrow Deeps raid bosses (Chillhowl, Elder
-  Tangleclaw, Amethrax, Khalith the Dreadspinner, Well of Sorrow), with the
-  manual pre-pull picker and /kwik boss working in the raid.
-- Raid tips appear only in the 10-player raid they were recorded in. The
-  encounter IDs come from a saved in-game encounter log, because the client
-  rows for this raid cannot be read offline.
-- No raid trash advice. Other Barrow Deeps bosses, Hyjal Summit and Onyxia's
-  Lair have no tips.
-- Dungeon coverage is unchanged from alpha.8: 238 Normal-mode encounter tips
-  on 28 maps, checked against readable Forever 1.60.1.71427 data without a
-  hotfix cache from that build.
+- New: boss tips for all thirteen Hyjal Summit bosses (20 players), from
+  Bandalar to The Wild King.
+- New: the last four Barrow Deeps bosses (Ravus and Darlissa, Del'lynar
+  Songwood, Sonya Darkhallow and the hidden Umbrinoth). All nine bosses of the
+  10-player raid now have tips. The Umbrinoth tip follows early kill reports.
+- New dungeon tips: Ras Frostwhisperer in Scholomance, and Crimson
+  Hammersmith, Black Guard Swordsmith and Ezra Grimm in Stratholme. That makes
+  242 Normal-mode encounter tips on 28 maps.
+- Changed: the Well of Sorrow tip no longer gives an enrage time, because
+  Blizzard lengthened the timer on December 16.
+- Three Hyjal Summit fights use the game's own event names: Priestess of the
+  Eclipse (Anara Chillwind), The Restoration of Ala'ro (Elder Minderel) and
+  Sylvestris and Stormwraith.
+- The new raid encounter IDs come from published boss-mod and collection
+  addon data, not from play with KwikTip. Raid tips appear only in that raid
+  at that size; a wrong ID leaves the tip hidden.
+- No raid trash advice. Onyxia's Lair has no tips yet.
 
 Coverage is partial. There is no automatic wing or room/pack routing, no
 alternate-mode dungeon support, and in-client acceptance has not been

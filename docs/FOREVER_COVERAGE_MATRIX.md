@@ -1,8 +1,8 @@
 # KwikTip Forever — full dungeon coverage matrix
 
-## Current release: alpha.9
+## Current candidate: alpha.10
 
-Alpha.9 adds five Barrow Deeps raid bosses under a separate evidence class; see [the raid note](FOREVER_BARROW_DEEPS_20261214.md). The dungeon rows below are unchanged from alpha.8.
+Alpha.10 adds all thirteen Hyjal Summit bosses and the last four Barrow Deeps bosses under a second raid evidence class, published encounter records, and four dungeon events: Ras Frostwhisperer in Scholomance and Crimson Hammersmith, Black Guard Swordsmith and Ezra Grimm in Stratholme. See [the alpha.10 note](FOREVER_RAIDS_20261219.md). Alpha.9 added five Barrow Deeps raid bosses from observed encounter starts; see [the raid note](FOREVER_BARROW_DEEPS_20261214.md).
 
 See the [runtime coverage ledger](../Forever/Coverage.json) for included encounters and exclusions, and the [71427 evidence](FOREVER_CURRENT_IDS_71427.json) for the 35 tracked units, their 28 shared or standalone maps, and readable Normal-compatible rows. Demon Fall Canyon and Karazhan Crypts have separate client rows; current playability is not established. Alpha.8 adds the four Dungeon Set 2 summon encounters and manual All / Lower / Upper filtering to the Blackrock Spire pre-pull picker. It does not infer your wing or room. In-client acceptance is pending.
 

@@ -205,7 +205,7 @@ do
         if entry.type == "raid" then raids = raids + 1 else dungeons = dungeons + 1 end
     end
     check(dungeons == 28, "candidate contains exactly twenty-eight dungeon records")
-    check(raids == 1, "candidate contains exactly one raid record")
+    check(raids == 2, "candidate contains exactly two raid records")
 end
 local hall = addon.DUNGEON_BY_INSTANCEID[3065]
 local ragefire = addon.DUNGEON_BY_INSTANCEID[389]
@@ -260,9 +260,16 @@ check(addon.DUNGEON_BY_INSTANCEID[2980] == nil, "non-dungeon Dalaran map exclude
 for _, id in ipairs({2694,2697,2699,2704,2710,2761,2762,2763,2764,2765,2766,2767,2825,2891,2899,2925,2927,2928,2935,2940}) do
     check(addon.BOSS_BY_ENCOUNTERID[id] == nil, "alternate-mode identity never used for Normal")
 end
-for _, id in ipairs({2810,2795,2796,2797}) do
-    check(addon.BOSS_BY_ENCOUNTERID[id] == nil, "unresolved aggregate/alias/strategy remains excluded")
+-- Readable Normal rows that were held back until a source identified the event or its trigger.
+for id, marker in pairs({[2810] = "Chill Nova", [2796] = "Bone Smelt", [2795] = "Blacksmithing Plans", [2797] = "Premium Grimm Tobacco"}) do
+    local entry = addon.BOSS_BY_ENCOUNTERID[id]
+    check(entry and contains(entry.boss.tip, marker), "optional encounter has sourced advice: " .. id)
+    check(entry and (id == 2797 or contains(entry.boss.tip, "Provisional Classic advice")), "Classic-derived advice is labelled: " .. id)
 end
+check(addon.DUNGEON_BY_INSTANCEID[289].bosses[14].encounterID == 2810
+    and addon.DUNGEON_BY_INSTANCEID[289].bosses[13].encounterID == 3055, "Ras is listed last so Scholomance boss numbers do not move")
+check(addon.DUNGEON_BY_INSTANCEID[329].bosses[17].encounterID == 2800
+    and addon.DUNGEON_BY_INSTANCEID[329].bosses[18].encounterID == 2796, "new Stratholme encounters are listed after the existing ones")
 for _, id in ipairs({449,450}) do
     check(contains(addon.BOSS_BY_ENCOUNTERID[id].boss.tip, id == 449 and "Curse of Blood" or "Mograine"), "Cathedral tips contain encounter-specific counterplay")
 end
@@ -996,79 +1003,120 @@ do
     emit("PLAYER_ENTERING_WORLD")
 end
 
--- The Barrow Deeps raid: five observed events, served only in the raid on the
--- difficulty they were observed on.
+-- Raids. An entry is served only in its own raid instance on the one difficulty it lists:
+-- 243 for The Barrow Deeps, where five starts were observed, and 242 for Hyjal Summit, whose
+-- events are admitted from published records. Onyxia's Lair has no sourced difficulty and
+-- is not registered.
 do
-    local raid = addon.DUNGEON_BY_INSTANCEID[3052]
-    check(raid ~= nil and raid.type == "raid" and raid.previewNextBoss == false, "Barrow Deeps is registered as a raid without a guessed order")
-    local bosses = {
-        { 3491, "Chillhowl", "Furious Smash" },
-        { 3486, "Elder Tangleclaw", "Totemic Resurgence" },
-        { 3484, "Amethrax", "Crystal Breaker" },
-        { 3489, "Khalith the Dreadspinner", "Coiled Gallows" },
-        { 3483, "Well of Sorrow", "Power Overwhelming" },
-    }
-    check(#raid.bosses == #bosses, "only the observed Barrow Deeps events are registered")
-    check(addon.BOSS_BY_ENCOUNTERID[3488] == nil and addon.BOSS_BY_ENCOUNTERID[3490] == nil,
-        "cache-only Barrow Deeps events are not registered")
     local function enter(instanceType, instanceID, difficultyID)
         state.inInstance, state.instanceType = true, instanceType
         state.instanceID, state.difficultyID = instanceID, difficultyID
         emit("PLAYER_ENTERING_WORLD")
     end
-    for _, row in ipairs(bosses) do
-        local id, name, marker = row[1], row[2], row[3]
-        local entry = addon.BOSS_BY_ENCOUNTERID[id]
-        check(entry and entry.dungeon == raid and entry.boss.name == name and contains(entry.boss.tip, marker),
-            "raid event is registered under the client name with specific counterplay: " .. id)
-        -- { instanceType, instanceID, instance difficulty, event difficulty, expected }
-        for _, fixture in ipairs({
-            { "raid", 3052, 243, 243, true },
-            { "raid", 3052, 1, 1, false },        -- another raid difficulty
-            { "raid", 3052, 244, 244, false },
-            { "raid", 3052, 243, 244, false },    -- event contradicts the instance
-            { "party", 3052, 243, 243, false },   -- not a raid instance
-            { "party", 3052, 1, 1, false },
-            { "raid", 389, 243, 243, false },     -- a dungeon map reported as a raid
-            { "party", 389, 1, 1, false },        -- another instance
-        }) do
-            KwikTipDB.showInDungeon = false
-            enter(fixture[1], fixture[2], fixture[3])
-            emit("ENCOUNTER_START", id, name, fixture[4], 10)
-            if fixture[5] then
-                check(addon.bossActive and addon.HUD:IsShown() and contains(addon._lastContent, marker),
-                    "raid event shows its tip in the raid on the observed difficulty: " .. id)
-            else
-                check(not addon.bossActive and not addon.HUD:IsShown(),
-                    "raid event stays quiet elsewhere: " .. id .. " " .. fixture[1] .. " " .. fixture[2] .. " " .. fixture[3] .. "/" .. fixture[4])
+    local raids = {
+        { instanceID = 3052, name = "The Barrow Deeps", difficulty = 243, other = 242, size = 10, preview = { 5, "Power Overwhelming" },
+          bosses = {
+            { 3491, "Chillhowl", "Furious Smash" },
+            { 3486, "Elder Tangleclaw", "Totemic Resurgence" },
+            { 3484, "Amethrax", "Crystal Breaker" },
+            { 3489, "Khalith the Dreadspinner", "Coiled Gallows" },
+            { 3483, "Well of Sorrow", "Power Overwhelming" },
+            { 3485, "Ravus and Darlissa", "Primal Attraction" },
+            { 3487, "Del'lynar Songwood", "Arcane Orb" },
+            { 3490, "Sonya Darkhallow", "Avatar of Vengeance" },
+            { 3488, "Umbrinoth", "Infernal Slash" },
+          } },
+        { instanceID = 2981, name = "Hyjal Summit", difficulty = 242, other = 243, size = 20, preview = { 13, "Assimilation" },
+          bosses = {
+            { 3337, "Bandalar, Summit Guardian", "Heaven's Wrath" },
+            { 3344, "Ancient of Decay", "Mycosis" },
+            { 3339, "Time-Lost Battalion", "Prismatic Aegis" },
+            { 3340, "Sylvestris and Stormwraith", "Charged Shot" },
+            { 3338, "Old Gloomlurker", "Mist-Forgotten Horror" },
+            { 3345, "Gharalis the Abyssal", "Reeking Miasma" },
+            { 3346, "Kathris the Haunted", "Soul Tether" },
+            { 3341, "Priestess of the Eclipse", "Anara Chillwind" },
+            { 3342, "The Restoration of Ala'ro", "Elder Minderel" },
+            { 3343, "Tracker Stillwind", "Howling Wind" },
+            { 3347, "Council of Thorns", "Tranquility" },
+            { 3348, "Nythus the Dreambound", "Crushing Brambles" },
+            { 3349, "The Wild King", "Wild Spirits" },
+          } },
+    }
+    check(addon.DUNGEON_BY_INSTANCEID[249] == nil and addon.BOSS_BY_ENCOUNTERID[1084] == nil,
+        "Onyxia's Lair stays unregistered without a sourced difficulty")
+    check(not contains(addon.BOSS_BY_ENCOUNTERID[3483].boss.tip, "minutes"),
+        "Well of Sorrow names no enrage duration after the timer was changed")
+    check(contains(addon.BOSS_BY_ENCOUNTERID[3488].boss.tip, "Provisional"), "Umbrinoth's single-source strategy is labelled provisional")
+    for _, expected in ipairs(raids) do
+        local raid = addon.DUNGEON_BY_INSTANCEID[expected.instanceID]
+        check(raid ~= nil and raid.type == "raid" and raid.name == expected.name and raid.previewNextBoss == false,
+            expected.name .. " is registered as a raid without a guessed order")
+        check(raid.difficultyIDs[1] == expected.difficulty, expected.name .. " lists its one sourced difficulty")
+        check(#raid.bosses == #expected.bosses, expected.name .. " registers exactly its sourced events")
+        for index, row in ipairs(expected.bosses) do
+            local id, name, marker = row[1], row[2], row[3]
+            local entry = addon.BOSS_BY_ENCOUNTERID[id]
+            check(raid.bosses[index].encounterID == id, "raid boss order is stable for /kwik boss numbers: " .. id)
+            check(entry and entry.dungeon == raid and entry.boss.name == name and contains(entry.boss.tip, marker),
+                "raid event is registered under the client name with specific counterplay: " .. id)
+            -- { instanceType, instanceID, instance difficulty, event difficulty, expected }
+            for _, fixture in ipairs({
+                { "raid", expected.instanceID, expected.difficulty, expected.difficulty, true },
+                { "raid", expected.instanceID, 1, 1, false },        -- another raid difficulty
+                { "raid", expected.instanceID, 244, 244, false },
+                { "raid", expected.instanceID, expected.other, expected.other, false }, -- the other raid's difficulty
+                { "raid", expected.instanceID, expected.difficulty, 244, false },       -- event contradicts the instance
+                { "party", expected.instanceID, expected.difficulty, expected.difficulty, false }, -- not a raid instance
+                { "party", expected.instanceID, 1, 1, false },
+                { "raid", 389, expected.difficulty, expected.difficulty, false },       -- a dungeon map reported as a raid
+                { "party", 389, 1, 1, false },        -- another instance
+            }) do
+                KwikTipDB.showInDungeon = false
+                enter(fixture[1], fixture[2], fixture[3])
+                emit("ENCOUNTER_START", id, name, fixture[4], expected.size)
+                if fixture[5] then
+                    check(addon.bossActive and addon.HUD:IsShown() and contains(addon._lastContent, marker),
+                        "raid event shows its tip in the raid on its listed difficulty: " .. id)
+                else
+                    check(not addon.bossActive and not addon.HUD:IsShown(),
+                        "raid event stays quiet elsewhere: " .. id .. " " .. fixture[1] .. " " .. fixture[2] .. " " .. fixture[3] .. "/" .. fixture[4])
+                end
+                emit("ENCOUNTER_END", id, name, fixture[4], expected.size, 1)
+                check(not addon.bossActive and not addon.HUD:IsShown(), "raid event end leaves no stale tip: " .. id)
             end
-            emit("ENCOUNTER_END", id, name, fixture[4], 10, 1)
-            check(not addon.bossActive and not addon.HUD:IsShown(), "raid event end leaves no stale tip: " .. id)
         end
+        -- A boss of one raid never shows inside the other.
+        local otherRaid = expected.instanceID == 3052 and raids[2] or raids[1]
+        enter("raid", otherRaid.instanceID, otherRaid.difficulty)
+        emit("ENCOUNTER_START", expected.bosses[1][1], expected.bosses[1][2], otherRaid.difficulty, otherRaid.size)
+        check(not addon.bossActive, "a raid event does not show inside another raid: " .. expected.bosses[1][1])
+        emit("ENCOUNTER_END", expected.bosses[1][1], expected.bosses[1][2], otherRaid.difficulty, otherRaid.size, 1)
+        -- Opt-in overview and the manual picker work in the raid, and only there.
+        KwikTipDB.showInDungeon = true
+        enter("raid", expected.instanceID, expected.difficulty)
+        check(contains(addon._lastContent, raid.overview), "raid overview is shown with the Persistent Tip Window on")
+        check(contains(addon._lastContent, "Raid overview") and not contains(addon._lastContent, "Dungeon overview"),
+            "the raid overview is labelled as a raid")
+        local picked, reason = addon:GetBossPreviewDungeon()
+        check(picked == raid and reason == nil, "boss preview is available in the raid")
+        check(addon:PreviewBoss(expected.preview[1]) and contains(addon._lastContent, expected.preview[2]),
+            "a raid boss can be previewed before the pull")
+        addon:ClearBossPreview()
+        enter("raid", expected.instanceID, 244)
+        picked, reason = addon:GetBossPreviewDungeon()
+        check(picked == nil and contains(reason, "raid size or difficulty"), "boss preview explains an unsupported raid difficulty")
+        check(not contains(addon._lastContent or "", raid.overview), "raid overview is not shown on another difficulty")
+        -- A dungeon's event is still refused inside the raid.
+        enter("raid", expected.instanceID, expected.difficulty)
+        KwikTipDB.showInDungeon = false
+        emit("ENCOUNTER_START", 2732, "Oggleflint", expected.difficulty, expected.size)
+        check(not addon.bossActive, "a dungeon event does not show inside the raid")
+        emit("ENCOUNTER_END", 2732, "Oggleflint", expected.difficulty, expected.size, 1)
     end
-    -- Opt-in overview and the manual picker work in the raid, and only there.
-    KwikTipDB.showInDungeon = true
-    enter("raid", 3052, 243)
-    check(contains(addon._lastContent, raid.overview), "raid overview is shown with the Persistent Tip Window on")
-    check(contains(addon._lastContent, "Raid overview") and not contains(addon._lastContent, "Dungeon overview"),
-        "the raid overview is labelled as a raid")
-    local picked, reason = addon:GetBossPreviewDungeon()
-    check(picked == raid and reason == nil, "boss preview is available in the raid")
-    check(addon:PreviewBoss(5) and contains(addon._lastContent, "Power Overwhelming"), "a raid boss can be previewed before the pull")
-    addon:ClearBossPreview()
-    enter("raid", 3052, 244)
-    picked, reason = addon:GetBossPreviewDungeon()
-    check(picked == nil and contains(reason, "raid size or difficulty"), "boss preview explains an unsupported raid difficulty")
-    check(not contains(addon._lastContent or "", raid.overview), "raid overview is not shown on another difficulty")
     enter("raid", 389, 1)
-    picked, reason = addon:GetBossPreviewDungeon()
+    local picked, reason = addon:GetBossPreviewDungeon()
     check(picked == nil and contains(reason, "Normal only"), "a dungeon reported as a raid instance stays unsupported")
-    -- A dungeon's event is still refused inside the raid.
-    enter("raid", 3052, 243)
-    KwikTipDB.showInDungeon = false
-    emit("ENCOUNTER_START", 2732, "Oggleflint", 243, 10)
-    check(not addon.bossActive, "a dungeon event does not show inside the raid")
-    emit("ENCOUNTER_END", 2732, "Oggleflint", 243, 10, 1)
     state.inInstance, state.instanceType, state.instanceID, state.difficultyID = false, "none", 0, 1
     emit("PLAYER_ENTERING_WORLD")
 end

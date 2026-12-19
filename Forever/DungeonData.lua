@@ -441,6 +441,10 @@ KwikTip.DUNGEONS = {
               tip = "Move out of fire and keep clear of nearby blasts." },
             { encounterID = 3055, name = "Kormok",
               tip = "Pick up and clear the summoned skeletons. Watch your health while attacking into Bone Shield: it absorbs damage and damages attackers." },
+            -- The client row spells the event Ras Frostwhisperer; guides call the lich Ras
+            -- Frostwhisper. Scholomance has one Ras. Listed last so /kwik boss numbers do not move.
+            { encounterID = 2810, name = "Ras Frostwhisperer",
+              tip = "Provisional Classic advice: Clear the room before pulling. Interrupt his casts where you can. Ranged and healers stay at maximum range, out of Chill Nova's knockback and slow. He fears one player at a time: dispel it, and tank him where a feared tank stays in the healer's sight." },
         },
     },
     {
@@ -606,6 +610,14 @@ KwikTip.DUNGEONS = {
               tip = "Interrupt spellcasts to reduce incoming damage." },
             { encounterID = 2800, name = "Stonespine",
               tip = "Rare patrol: keep the tank healthy through Vicious Rend." },
+            -- Optional encounters with readable Normal rows, not seen in the saved log.
+            -- Listed last so existing /kwik boss numbers do not move.
+            { encounterID = 2796, name = "Crimson Hammersmith",
+              tip = "Provisional Classic advice: He appears when someone picks up the Blacksmithing Plans on the Scarlet side, so clear nearby packs first. Bone Smelt burns his target and halves its armor for 20 seconds: heal the tank hard through it." },
+            { encounterID = 2795, name = "Black Guard Swordsmith",
+              tip = "Provisional Classic advice: He appears when someone picks up the Blacksmithing Plans beside the first ziggurat on the Scourge side, so clear the area first. One Forever guide reports a curse that makes players miss: remove it if you see it." },
+            { encounterID = 2797, name = "Ezra Grimm",
+              tip = "Optional: he appears when the box of Premium Grimm Tobacco in the smoke shop near the main gate is opened. No special abilities are reported for him yet, so treat it as a plain fight." },
         },
     },
     {
@@ -821,13 +833,16 @@ KwikTip.DUNGEONS = {
     },
     {
         -- Raid. DungeonEncounter rows for this map sit in a table section the offline reader
-        -- cannot decode, so these five IDs come from ENCOUNTER_START events in the owner's
-        -- saved log (instance 3052, difficulty 243, 10 players). Encounters never seen there
-        -- are not registered. Strategy: Method's Barrow Deeps boss guides, December 2026.
+        -- cannot decode. The first five IDs come from ENCOUNTER_START events in the owner's
+        -- saved log (instance 3052, difficulty 243, 10 players). The last four were not seen
+        -- there and are admitted from published encounter records instead; see
+        -- docs/FOREVER_RAID_PUBLISHED_IDS_20261219.json. Strategy: Method's Barrow Deeps boss
+        -- guides, December 2026; Umbrinoth has no full guide yet and is marked provisional.
+        -- New bosses are listed last so existing /kwik boss numbers do not move.
         instanceID = 3052, name = "The Barrow Deeps",
         season = "forever", type = "raid",
         difficultyIDs = { 243 }, previewNextBoss = false,
-        overview = "Boss tips: Chillhowl, Elder Tangleclaw, Amethrax, Khalith the Dreadspinner and Well of Sorrow. Other encounters and trash have no tips yet.",
+        overview = "Boss tips for all nine bosses; no trash tips yet. The last four sit behind a door that needs the Brooch of the Wardens, made from fragments the first five bosses drop and reputation with The Watchers. Umbrinoth is hidden: he is reported to appear when a healer resurrects Sonya Darkhallow's corpse.",
         bosses = {
             { encounterID = 3491, name = "Chillhowl",
               tip = "Stay spread 5+ yards for Snowlder Toss and Stalagmite Upheaval. When Frigid Squall pulls you in, run out through the Blizzard and be 20+ yards away when it ends, or Furious Smash hits you. Tank him at the room's edge and move him after each Smash; the ice stays. Tanks trade Rime Slam as Bitter Cold stacks." },
@@ -837,8 +852,59 @@ KwikTip.DUNGEONS = {
               tip = "Tank at the room's edge with your back to the wall; everyone else behind the boss. Crystal Breaker comes three times a cycle, knocks back and wipes threat: the other tank taunts at once, with defensives for the third. Move the raid away from each Unstable Amethyst. Top everyone up for the double Geode Pulse." },
             { encounterID = 3489, name = "Khalith the Dreadspinner",
               tip = "Kill Khalith and Broodweaver Arrax together, or Arrax first; the survivor is empowered. The Fixate target circles Khalith near Arrax without being caught, and she can be slowed: keep her slowed. Break Coiled Gallows cocoons at once. Poison-dispel Ruinous Blight. Tank defensives for Dreadful Pierce." },
+            -- Blizzard lengthened the enrage timer on 16 December 2026, so the tip names no duration.
             { encounterID = 3483, name = "Well of Sorrow",
-              tip = "Damage race: it enrages at 4 minutes. Spread 8+ yards. Keep Power Overwhelming as long as healers can cope, then stand in a green puddle from a dead Corrupted Tear to clear it. Kill the Tears apart so their puddles do not overlap. Someone stays in melee range at all times or Violent Swell hits everyone. Top the raid up before Merciless Flood." },
+              tip = "Damage race against an enrage timer. Spread 8+ yards. Keep Power Overwhelming as long as healers can cope, then stand in a green puddle from a dead Corrupted Tear to clear it. Kill the Tears apart so their puddles do not overlap. Someone stays in melee range at all times or Violent Swell hits everyone. Top the raid up before Merciless Flood." },
+            { encounterID = 3485, name = "Ravus and Darlissa",
+              tip = "They share health and abilities, so hit either. Tank them at opposite ends of the room: brought together, or reached by a charmed player, they gain Love Crazed. Primal Attraction charms a player toward each boss: slow or stun that player and damage them to 50% health to break it. Carry Out With a Bang to the room's edge. Tank defensives for Ravish." },
+            { encounterID = 3487, name = "Del'lynar Songwood",
+              tip = "Two groups, each with a tank. Arcane Orb flies at the tank: three or more of that group stand in its path, then the other tank taunts. Groups alternate, because soaking leaves Arcane Vulnerability. Keep away from the Arcane Images. After every second orb, run to the wall opposite the boss for Inexorable Advance. Carry Runic Tempest 5+ yards out. He leaves at 10%." },
+            { encounterID = 3490, name = "Sonya Darkhallow",
+              tip = "Tank her near a wall with your back to it; the other tank taunts right after Shadow Strike. Others spread for Fan of Knives. At 75%, 50% and 25% the room goes dark: stack on the outer ring and move together each time she blinks in, three times, clear of pools and Trap of Night runes. Kite a Mark of the Raven beam away from players. Kill the Avatar of Vengeance at once." },
+            { encounterID = 3488, name = "Umbrinoth",
+              tip = "Provisional, from first-kill reports: Tank him facing one way; the raid stacks in front to split Infernal Slash. Marked players leave the stack: dispel Mark of Doom away from others or it kills; Mark of Chaos drops flames, then an Infernal. Step out of Rain of Chaos. Kill Fel Imps from the Nether Tear portal before they reach the stack. Most damage is Fire." },
+        },
+    },
+    {
+        -- Raid. Not seen in the owner's saved log. The thirteen IDs and their client names are
+        -- admitted from published encounter records: the hotfix-cache list in
+        -- docs/FOREVER_CURRENT_IDS_71427.json, the All The Things database and the BigWigs Forever
+        -- modules agree on every one. Difficulty 242 (20 players) comes from BigWigs and DBM. See
+        -- docs/FOREVER_RAID_PUBLISHED_IDS_20261219.json. Strategy: Method's Hyjal Summit boss
+        -- guides, December 2026, cross-checked where a second guide exists.
+        -- Three events have client names that differ from the boss's name in guides; those tips
+        -- open with the guide name.
+        instanceID = 2981, name = "Hyjal Summit",
+        season = "forever", type = "raid",
+        difficultyIDs = { 242 }, previewNextBoss = false,
+        overview = "Boss tips for all thirteen bosses; no trash tips yet. Bring magic, curse, poison and disease dispels: most fights lean on them, and Nature resistance from a Shaman or Hunter helps on several. Gharalis appears only after four Pearls of Elune are collected underwater. Elder Minderel's fight starts when Ala'ro is healed.",
+        bosses = {
+            { encounterID = 3337, name = "Bandalar, Summit Guardian",
+              tip = "Face him away from the raid: Wild Slash is a frontal cone for the tank alone. Force of Nature summons Treants: an add tank gathers them beside the boss and the raid cleaves them down before the next wave. Dispel Entangling Roots at once, because Heaven's Wrath follows: marked players move 10+ yards from everyone. Ranged and healers stay spread." },
+            { encounterID = 3344, name = "Ancient of Decay",
+              tip = "Face it away from the raid; tanks swap at one or two stacks of Rotting Breath, which cuts healing taken. Players with Mycosis run to one agreed side before being dispelled: each dispel leaves a mushroom patch that reapplies it. During Putrefaction the raid moves together, a little at a time. When one side fills with patches, move the boss to the clean side." },
+            { encounterID = 3339, name = "Time-Lost Battalion",
+              tip = "Three bosses take turns: the next joins when the active one reaches 50%; swap once the old one goes inactive. Vaelorian: spread 10 yards, dispel Fel Kindling, tank leaves the fire and taunts after Metamorphosis. Basaltus: leave Boulder Toss's line and decurse Curse of the Mountain. Astraea: burn Prismatic Aegis; run out before Arcane Bloom is dispelled." },
+            { encounterID = 3340, name = "Sylvestris and Stormwraith",
+              tip = "Shared health: Sylvestris to about 80%, Stormwraith to about 60%, then both. Tank her at a pillar: Charged Shot knocks back and wipes threat, so the other tank taunts during the cast. Spread 11+ yards for Ricochet and Storm Leap; leave Rain of Arrows. On Stormwraith, decurse Ruination at once and swap tanks at two or three Rupture stacks." },
+            { encounterID = 3338, name = "Old Gloomlurker",
+              tip = "Unnerving Mist hides anything beyond about 23 yards: stay near your group and call positions by markers. Mournful Blow knocks the tank back and wipes threat, so the other tank taunts at once. Beseech the Mists summons a Mist-Forgotten Horror nearby: find and kill it fast, because it hurts the whole raid while it lives. Keep the boss away from it." },
+            { encounterID = 3345, name = "Gharalis the Abyssal",
+              tip = "Tanks swap after each Vicious Bite. Spread and stay off Rotting Spit pools. With Reeking Miasma, jump in the water to remove it. Heal through Boiling Scream. When Gharalis dies, Kathris appears briefly: burn her with cooldowns beside his corpse. If she is not low enough she revives him at full health and you repeat. It ends when she reaches 40%." },
+            { encounterID = 3346, name = "Kathris the Haunted",
+              tip = "Interrupt every Shriek: it silences the raid. Decurse Tortured Mind fast, or the player is mind controlled. Tanks swap after each Shrouding Bolt. At 30%, 20% and 10% she casts Soul Tether from the centre: do not stand on her. Players with Soul Rip run far out and loosely stack; each leaves a ghost. Stun and kill the ghosts before they reach her." },
+            { encounterID = 3341, name = "Priestess of the Eclipse",
+              tip = "Anara Chillwind. Players with Lunar or Umbral Mark move to the raid's outer edge before being dispelled; each dispel leaves a Collapsing Star. On Starfall the stacked raid steps a few yards aside together. A tank with Lunar or Umbral Fire hands her over and runs far from everyone to be dispelled. If she channels Singularity, run far from the centre: being pulled in kills." },
+            { encounterID = 3342, name = "The Restoration of Ala'ro",
+              tip = "Elder Minderel. First heal Ala'ro to full while holding adds: tank the two Huntresses apart and leave Lunar Rage. Kill Druids of the Claw first (kite, slow, stun; they one-shot), then Druids of the Talon. Then Minderel: tanks swap on Faerie Fire, step out of Cyclone's path both ways, everyone dispels Prismatic Affliction. Burn him during Crystallize." },
+            { encounterID = 3343, name = "Tracker Stillwind",
+              tip = "He alternates fire and frost weapons. Fire: melee stay out of his front, leave the Multi-Shot cone, heal Serrated Barb targets. Frost: Freezing Arrow leaves traps; when Howling Wind starts, the off-tank triggers one and the whole raid stands in it so the wind cannot blow anyone off the mountain. Tanks taunt on Pierce Armor. Stay near the centre." },
+            { encounterID = 3347, name = "Council of Thorns",
+              tip = "Four bosses, one health pool: tank each 20+ yards apart. Mave: interrupt every Tranquility. Baelin: Tranquilizing Shot removes Tiger's Fury; in bear form, line-of-sight Empowering Roar and keep his tank full for Maul. Starsong: dispel Mass Insect Swarm. Sendariel: gather and AoE the Treants, leave Hurricane, and stop hitting anything with Barkskin." },
+            { encounterID = 3348, name = "Nythus the Dreambound",
+              tip = "Tank him facing away and swap at one or two stacks of Breath of Decay. Emerald Lightning hits whoever is farthest away and chains: two ranged stand apart to take it. Crushing Brambles roots players, and anyone still rooted when the cast ends dies: free them at once. When Unstable Dream ends he is stunned and takes double damage: save cooldowns. He turns friendly at 10%." },
+            { encounterID = 3349, name = "The Wild King",
+              tip = "He cycles animal forms. Spider: stack and AoE the Silken Tombs off rooted players; cleanse Malignancy. Raven: Tremor Totem or dispel Dreadful Screech; tanks swap on Dire Laceration. Thunder Lizard: move away from Savage Slam. Later, Wild Spirits fixate players: lead yours through the boss so it dies before it reaches you. From about 45%, leave Assimilation pools: they heal him." },
         },
     },
 

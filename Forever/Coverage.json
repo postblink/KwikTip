@@ -1,10 +1,10 @@
 {
-  "version": "0.1.0-alpha.9",
+  "version": "0.1.0-alpha.10",
   "data_build": "1.60.1.71427 readable IDs; no build-matched hotfix cache yet; earlier snapshots preserved for provenance",
   "interface": 16001,
   "client_tested": false,
   "complete_dungeons": 0,
-  "full_scope": "Returning Classic dungeon units/wings, including Lower and Upper Blackrock Spire, plus nine new Forever dungeons; 35 tracked units on 28 maps; raids are covered only where encounter starts have been observed",
+  "full_scope": "Returning Classic dungeon units/wings, including Lower and Upper Blackrock Spire, plus nine new Forever dungeons; 35 tracked units on 28 maps; raid encounters are covered where a start has been observed or published encounter records identify the event and its difficulty",
   "included_dungeons": [
     {
       "instanceID": 3065,
@@ -80,7 +80,7 @@
         {
           "name": "Lordaeron Captain",
           "encounterID": 3408,
-          "reason": "Rare faction-sensitive encounter omitted from this bounded slice; no inferred name/NPC fallback"
+          "reason": "Rare, reported as friendly to Alliance; the one guide that covers it (checked 2026-12-19) reports no abilities and marks its details unconfirmed, so there is no counterplay to give"
         }
       ]
     },
@@ -123,7 +123,7 @@
         {
           "name": "Mana Wraith",
           "encounterID": 3312,
-          "reason": "No reconciled strategy"
+          "reason": "No guide read on 2026-12-19 describes this encounter's abilities or how it is reached; one calls it level 27 street trash that is also a client boss name"
         },
         {
           "name": "Arcanic Enigma",
@@ -369,21 +369,18 @@
         2811,
         2812,
         2813,
-        3055
+        3055,
+        2810
       ],
       "difficultyIDs": [
         1
       ],
       "data_build": "1.60.1.70790",
-      "status": "partial source-backed encounter records; in-client acceptance pending",
+      "status": "source-backed encounter records including Ras Frostwhisperer; partial coverage; in-client acceptance pending",
       "evidence": "docs/FOREVER_SCHOLOMANCE_IDS_70790.json",
-      "excluded_encounters": [
-        {
-          "encounterID": 2810,
-          "name": "Ras Frostwhisperer",
-          "reason": "Guide calls the lich Ras Frostwhisper; the ID-specific loot record does not identify the creature for this event"
-        }
-      ]
+      "excluded_encounters": [],
+      "provisional": "Ras Frostwhisperer (2810): the client row's spelling differs from the guides' Ras Frostwhisper; ForeverDB's record for 2810 now links creature 10508 and his loot. Classic strategy, not seen in the saved log",
+      "content_evidence": "docs/FOREVER_RAIDS_20261219.md"
     },
     {
       "instanceID": 209,
@@ -532,32 +529,21 @@
         484,
         2798,
         2799,
-        2800
+        2800,
+        2796,
+        2795,
+        2797
       ],
       "difficultyIDs": [
         1
       ],
       "data_build": "1.60.1.70790",
-      "status": "17 exact normal-compatible events including the observed Jarien and Sothos summon; partial coverage; updated HUD not client tested",
+      "status": "20 exact normal-compatible events including the observed Jarien and Sothos summon and three optional encounters; partial coverage; updated HUD not client tested",
       "evidence": "docs/FOREVER_STRATHOLME_IDS_70790.json",
-      "excluded_encounters": [
-        {
-          "encounterID": 2795,
-          "name": "Black Guard Swordsmith",
-          "reason": "Current Normal-compatible row; encounter-specific strategy and trigger still unverified"
-        },
-        {
-          "encounterID": 2796,
-          "name": "Crimson Hammersmith",
-          "reason": "Current Normal-compatible row; encounter-specific strategy and trigger still unverified"
-        },
-        {
-          "encounterID": 2797,
-          "name": "Ezra Grimm",
-          "reason": "Current Normal-compatible row; encounter-specific strategy and trigger still unverified"
-        }
-      ],
-      "summon_evidence": "docs/FOREVER_CURRENT_IDS_71427.json"
+      "excluded_encounters": [],
+      "summon_evidence": "docs/FOREVER_CURRENT_IDS_71427.json",
+      "provisional": "Crimson Hammersmith, Black Guard Swordsmith and Ezra Grimm: readable rows not seen in the saved log; Classic or single-guide advice, labelled in the tips",
+      "content_evidence": "docs/FOREVER_RAIDS_20261219.md"
     },
     {
       "instanceID": 109,
@@ -753,7 +739,7 @@
         {
           "encounterID": 3504,
           "name": "King Op",
-          "reason": "No reconciled guide strategy"
+          "reason": "Rare that is not present every run; guides read on 2026-12-19 record one ability (Shock) and no counterplay"
         }
       ]
     },
@@ -777,22 +763,22 @@
       "excluded_encounters": [
         {
           "name": "Bossman Toof",
-          "reason": "No reconciled event mapping; unreadable sections prevent absence claims"
+          "reason": "No reconciled event mapping; the All The Things database (2026-12-18) still lists him as a creature without an encounter, and unreadable sections prevent absence claims"
         }
       ]
     }
   ],
   "not_included": [
     "All other dungeons",
-    "Hyjal Summit, Onyxia's Lair and other raid sizes or difficulties",
+    "Onyxia's Lair (tip drafted in docs/FOREVER_RAIDS_20261219.md; no sourced difficulty ID) and other raid sizes or difficulties",
     "Per-room or per-pull routing",
     "NPC target detection"
   ],
-  "live_acceptance": "ENCOUNTER_START was received for 177 of 238 registered dungeon events and all 5 registered raid events in the owner's saved log through 2026-12-13, on earlier builds; that log does not show HUD display. The alpha.9 package's HUD, picker, quest guidance and raid tips are not yet tested in the client",
+  "live_acceptance": "ENCOUNTER_START was received for 177 of 242 registered dungeon events and 5 of 22 registered raid events in the owner's saved log through 2026-12-13, on earlier builds; that log does not show HUD display. The other 17 raid events are admitted from published records and have not been observed. The alpha.10 package's HUD, picker, quest guidance and raid tips are not yet tested in the client",
   "current_client_build_observed": "1.60.1.71427",
   "current_build_ids_reverified": true,
   "current_build_evidence": "docs/FOREVER_CURRENT_IDS_71427.json",
-  "candidate_status": "Alpha; partial Normal-mode dungeon coverage and five Barrow Deeps raid bosses; 71427 readable IDs rechecked without a build-matched hotfix cache; in-client acceptance pending",
+  "candidate_status": "Alpha; partial Normal-mode dungeon coverage, nine Barrow Deeps and thirteen Hyjal Summit raid bosses; 71427 readable IDs rechecked without a build-matched hotfix cache; 17 raid events rest on published records, not observation; in-client acceptance pending",
   "live_events_evidence": "docs/FOREVER_LIVE_EVENTS_20261214.json",
   "included_raids": [
     {
@@ -803,27 +789,87 @@
         3486,
         3484,
         3489,
-        3483
+        3483,
+        3485,
+        3487,
+        3490,
+        3488
       ],
-      "status": "source-backed boss tips for the five encounters seen in the owner's saved log; difficulty 243 (10 players) only; no trash advice",
+      "status": "source-backed boss tips for all nine bosses; five events seen in the owner's saved log, four admitted from published records; difficulty 243 (10 players) only; no trash advice",
       "evidence": "docs/FOREVER_LIVE_EVENTS_20261214.json",
-      "evidence_class": "observed encounter starts",
-      "evidence_limits": "DungeonEncounter rows for this map are in a table section the offline reader cannot decode. The saved log shows the client sent these start events; it does not record the client build or show HUD display.",
+      "evidence_class": "observed encounter starts and published encounter records",
+      "evidence_limits": "DungeonEncounter rows for this map are in a table section the offline reader cannot decode. The saved log shows the client sent five of these start events; it does not record the client build or show HUD display. The other four have not been observed.",
       "difficultyIDs": [
         243
       ],
-      "excluded_encounters": [
-        {
-          "encounterID": 3488,
-          "name": "Umbrinoth",
-          "reason": "seen only in a hotfix cache written by build 71346; no encounter start observed and no boss guide found"
-        },
-        {
-          "encounterID": 3490,
-          "name": "Sonya Darkhallow",
-          "reason": "seen only in a hotfix cache written by build 71346; no encounter start observed and no boss guide found"
-        }
-      ]
+      "excluded_encounters": [],
+      "observed_encounterIDs": [
+        3491,
+        3486,
+        3484,
+        3489,
+        3483
+      ],
+      "published_encounterIDs": [
+        3485,
+        3487,
+        3490,
+        3488
+      ],
+      "single_source_encounterIDs": [
+        3485,
+        3487
+      ],
+      "published_evidence": "docs/FOREVER_RAID_PUBLISHED_IDS_20261219.json",
+      "content_evidence": "docs/FOREVER_RAIDS_20261219.md",
+      "provisional": "Umbrinoth: no full boss guide exists yet; the tip follows first-kill reports and is labelled provisional. Ravus and Darlissa (3485) and Del'lynar Songwood (3487) have one ID source"
+    },
+    {
+      "instanceID": 2981,
+      "name": "Hyjal Summit",
+      "encounterIDs": [
+        3337,
+        3344,
+        3339,
+        3340,
+        3338,
+        3345,
+        3346,
+        3341,
+        3342,
+        3343,
+        3347,
+        3348,
+        3349
+      ],
+      "status": "source-backed boss tips for all thirteen bosses, admitted from published records; difficulty 242 (20 players) only; no trash advice",
+      "evidence": "docs/FOREVER_RAID_PUBLISHED_IDS_20261219.json",
+      "evidence_class": "published encounter records",
+      "observed_encounterIDs": [],
+      "published_encounterIDs": [
+        3337,
+        3344,
+        3339,
+        3340,
+        3338,
+        3345,
+        3346,
+        3341,
+        3342,
+        3343,
+        3347,
+        3348,
+        3349
+      ],
+      "single_source_encounterIDs": [],
+      "published_evidence": "docs/FOREVER_RAID_PUBLISHED_IDS_20261219.json",
+      "content_evidence": "docs/FOREVER_RAIDS_20261219.md",
+      "evidence_limits": "No Hyjal Summit event is in the saved log. Encounter IDs and client names agree across the hotfix-cache list, the All The Things database and the BigWigs Forever modules; difficulty 242 comes from the BigWigs and Deadly Boss Mods difficulty tables. Neither has been observed in the client.",
+      "difficultyIDs": [
+        242
+      ],
+      "excluded_encounters": []
     }
-  ]
+  ],
+  "raid_published_evidence": "docs/FOREVER_RAID_PUBLISHED_IDS_20261219.json"
 }

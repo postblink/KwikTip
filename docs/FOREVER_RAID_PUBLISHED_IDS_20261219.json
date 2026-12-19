@@ -1,0 +1,246 @@
+{
+  "collected": "2026-12-19",
+  "evidence_class": "published encounter records",
+  "client_tested": false,
+  "summary": "Encounter IDs, client encounter names and raid difficulty IDs for Forever raid encounters that the owner's saved encounter log does not contain. They are read from published sources that depend on the same ENCOUNTER_START event, pinned to a commit, and from the hotfix-cache list already kept in this repository.",
+  "limits": "None of these events has been observed by KwikTip in the client. The offline reader still cannot decode the DungeonEncounter rows for raid maps. An ID with one source is listed in Forever/Coverage.json under single_source_encounterIDs. A wrong ID or difficulty fails closed: the tip does not appear.",
+  "sources": {
+    "bigwigs_forever": {
+      "name": "BigWigs_Forever boss modules",
+      "url": "https://github.com/BigWigsMods/BigWigs_Forever/tree/e2a8e2273f1c58c5866fbed8d8f84d9b8cbe405f",
+      "commit": "e2a8e2273f1c58c5866fbed8d8f84d9b8cbe405f",
+      "committed": "2026-12-18",
+      "reads": "mod:SetEncounterID(...) and the instance ID in BigWigs:NewBoss(...) of each module under TheBarrowDeeps/, HyjalSummit/ and OnyxiasLair/"
+    },
+    "all_the_things": {
+      "name": "All The Things database, Forever",
+      "url": "https://github.com/ATTWoWAddon/AllTheThings/tree/39922d92817bc621b9a4b687570664c3e69ff668/.contrib/.db/forever/dungeons%20%26%20raids",
+      "commit": "39922d92817bc621b9a4b687570664c3e69ff668",
+      "committed": "2026-12-18",
+      "reads": "e(<encounterID>, ...) entries and their creature IDs in '1.0 - hyjal summit.lua' and \"1.0 - onyxia's lair.lua\"; the Barrow Deeps file lists creatures without encounter IDs"
+    },
+    "hotfix_cache_71346": {
+      "name": "Hotfix cache written by client build 1.60.1.71346",
+      "path": "docs/FOREVER_CURRENT_IDS_71427.json",
+      "reads": "local_hotfixes.cross_build_cache.dungeon_encounter_records_absent_from_readable_rows"
+    },
+    "saved_log": {
+      "name": "Owner's saved encounter-start log",
+      "path": "docs/FOREVER_LIVE_EVENTS_20261214.json",
+      "reads": "difficultyID of the five observed Barrow Deeps events"
+    },
+    "bigwigs_core": {
+      "name": "BigWigs difficulty tables",
+      "url": "https://github.com/BigWigsMods/BigWigs/tree/d32316a4f90953d23b90a86822b0e12398cc4c68",
+      "commit": "d32316a4f90953d23b90a86822b0e12398cc4c68",
+      "committed": "2026-12-18",
+      "reads": "Plugins/Statistics.lua: [242] 20 Player (Hyjal Summit - WoW Forever), [243] 10 Player (The Barrow Deeps - WoW Forever); Core/BossPrototype.lua lists the same two IDs; Loader.lua maps instances 249, 2981 and 3052 to BigWigs_Forever"
+    },
+    "dbm_core": {
+      "name": "Deadly Boss Mods difficulty mapping",
+      "url": "https://github.com/DeadlyBossMods/DeadlyBossMods/tree/8e326d6939cb20cf80510d27e4acb5cbd6c12d3d",
+      "commit": "8e326d6939cb20cf80510d27e4acb5cbd6c12d3d",
+      "committed": "2026-12-18",
+      "reads": "DBM-Core/modules/objects/Difficulties.lua: 243 is the Forever 10-player raid, 242 (or 255) the Forever 20-player raid"
+    }
+  },
+  "cross_check": {
+    "note": "Every identity the saved log can test agrees with the published sources: the five observed Barrow Deeps encounter IDs equal the BigWigs_Forever IDs for the same bosses, and the observed difficulty 243 equals the ID both boss mods give for the Forever 10-player raid.",
+    "observed_encounterIDs_equal_in_bigwigs_forever": [
+      3483,
+      3484,
+      3486,
+      3489,
+      3491
+    ],
+    "observed_difficultyID_equal_in_boss_mods": 243
+  },
+  "raids": [
+    {
+      "instanceID": 3052,
+      "name": "The Barrow Deeps",
+      "difficultyID": 243,
+      "difficulty_sources": [
+        "saved_log",
+        "bigwigs_core",
+        "dbm_core"
+      ],
+      "encounters": [
+        {
+          "encounterID": 3485,
+          "name": "Ravus and Darlissa",
+          "sources": [
+            "bigwigs_forever"
+          ]
+        },
+        {
+          "encounterID": 3487,
+          "name": "Del'lynar Songwood",
+          "sources": [
+            "bigwigs_forever"
+          ]
+        },
+        {
+          "encounterID": 3490,
+          "name": "Sonya Darkhallow",
+          "sources": [
+            "bigwigs_forever",
+            "hotfix_cache_71346"
+          ]
+        },
+        {
+          "encounterID": 3488,
+          "name": "Umbrinoth",
+          "sources": [
+            "bigwigs_forever",
+            "hotfix_cache_71346"
+          ]
+        }
+      ]
+    },
+    {
+      "instanceID": 2981,
+      "name": "Hyjal Summit",
+      "difficultyID": 242,
+      "difficulty_sources": [
+        "bigwigs_core",
+        "dbm_core"
+      ],
+      "encounters": [
+        {
+          "encounterID": 3337,
+          "name": "Bandalar, Summit Guardian",
+          "sources": [
+            "bigwigs_forever",
+            "all_the_things",
+            "hotfix_cache_71346"
+          ]
+        },
+        {
+          "encounterID": 3344,
+          "name": "Ancient of Decay",
+          "sources": [
+            "bigwigs_forever",
+            "all_the_things",
+            "hotfix_cache_71346"
+          ]
+        },
+        {
+          "encounterID": 3339,
+          "name": "Time-Lost Battalion",
+          "sources": [
+            "bigwigs_forever",
+            "all_the_things",
+            "hotfix_cache_71346"
+          ]
+        },
+        {
+          "encounterID": 3340,
+          "name": "Sylvestris and Stormwraith",
+          "sources": [
+            "bigwigs_forever",
+            "all_the_things",
+            "hotfix_cache_71346"
+          ],
+          "guide_name": "Sylvestris Dusksong"
+        },
+        {
+          "encounterID": 3338,
+          "name": "Old Gloomlurker",
+          "sources": [
+            "bigwigs_forever",
+            "all_the_things",
+            "hotfix_cache_71346"
+          ]
+        },
+        {
+          "encounterID": 3345,
+          "name": "Gharalis the Abyssal",
+          "sources": [
+            "bigwigs_forever",
+            "all_the_things",
+            "hotfix_cache_71346"
+          ]
+        },
+        {
+          "encounterID": 3346,
+          "name": "Kathris the Haunted",
+          "sources": [
+            "bigwigs_forever",
+            "all_the_things",
+            "hotfix_cache_71346"
+          ]
+        },
+        {
+          "encounterID": 3341,
+          "name": "Priestess of the Eclipse",
+          "sources": [
+            "bigwigs_forever",
+            "all_the_things",
+            "hotfix_cache_71346"
+          ],
+          "guide_name": "Anara Chillwind"
+        },
+        {
+          "encounterID": 3342,
+          "name": "The Restoration of Ala'ro",
+          "sources": [
+            "bigwigs_forever",
+            "all_the_things",
+            "hotfix_cache_71346"
+          ],
+          "guide_name": "Elder Minderel"
+        },
+        {
+          "encounterID": 3343,
+          "name": "Tracker Stillwind",
+          "sources": [
+            "bigwigs_forever",
+            "all_the_things",
+            "hotfix_cache_71346"
+          ]
+        },
+        {
+          "encounterID": 3347,
+          "name": "Council of Thorns",
+          "sources": [
+            "bigwigs_forever",
+            "all_the_things",
+            "hotfix_cache_71346"
+          ]
+        },
+        {
+          "encounterID": 3348,
+          "name": "Nythus the Dreambound",
+          "sources": [
+            "bigwigs_forever",
+            "all_the_things",
+            "hotfix_cache_71346"
+          ]
+        },
+        {
+          "encounterID": 3349,
+          "name": "The Wild King",
+          "sources": [
+            "bigwigs_forever",
+            "all_the_things",
+            "hotfix_cache_71346"
+          ]
+        }
+      ]
+    }
+  ],
+  "not_admitted": [
+    {
+      "instanceID": 249,
+      "name": "Onyxia's Lair",
+      "encounterID": 1084,
+      "encounterName": "Onyxia",
+      "sources": [
+        "bigwigs_forever",
+        "all_the_things"
+      ],
+      "reason": "No source read gives the difficulty ID of the Forever 40-player raid. Both boss mods list only the legacy 40-player IDs 9 and 186 without tying either to Forever, and a raid entry without a sourced difficulty fails closed."
+    }
+  ]
+}
