@@ -16,11 +16,16 @@ GET STARTED
   when the encounter takes over.
 - Choose a boss in settings or type /kwik boss in a supported dungeon or raid
   to list available boss tips. Use /kwik boss <number or name> to preview one.
-- In Blackrock Spire, use All, Lower or Upper in the picker to filter the list.
-  This is manual; it does not detect your wing or change encounter triggers.
-- In Maraudon, the persistent overview points to /kwik quests for routes for
-  quests in your log. Use /kwik quests pickup to see where to get the quests,
-  including from outside the dungeon. Details are printed in your local chat.
+- Filter the boss picker by wing in Blackrock Spire and Hyjal Summit. This
+  changes the list only, not boss numbers or encounter triggers.
+- Use /kwik compact on for short combat tips and assigned-role advice where
+  available. Previews stay full. Use /kwik compact off for full tips (default).
+- Use /kwik quests for active routes or /kwik quests pickup for starters in
+  Maraudon, Deadmines and Wailing Caverns. To narrow the list, try
+  /kwik quests pickup deadmines. Pickup notes do not check eligibility.
+- Use /kwik trash in The Hall of Thanes, Krol'dok Stronghold or Zul'Farrak
+  to list sections, then /kwik trash 1 for the first section. Trash and
+  quest commands print to local chat only.
 - A matching boss encounter takes over the HUD. Combat clears a manual preview;
   after the fight, the overview returns if you enabled it, otherwise the HUD
   stays quiet. /kwik boss clear dismisses a manual preview.
