@@ -1,5 +1,7 @@
 # Forever alpha.9: The Barrow Deeps
 
+> Alpha.10 registers the other four Barrow Deeps bosses and Hyjal Summit from published encounter records, and removes the fixed enrage time from the Well of Sorrow tip. See [the alpha.10 note](FOREVER_RAIDS_20261219.md). The text below describes alpha.9.
+
 ## What changed
 
 Alpha.9 adds boss tips for five encounters in The Barrow Deeps raid. Dungeon coverage is unchanged from alpha.8.

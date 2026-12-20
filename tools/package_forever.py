@@ -26,7 +26,7 @@ FOREVER_FILES = {
     "KwikTip_Forever.toc": "KwikTip_Forever.toc",
     "DungeonData.lua": "DungeonData.lua",
     "RuntimeIndexes.lua": "RuntimeIndexes.lua",
-    "MaraudonQuests.lua": "MaraudonQuests.lua",
+    "DungeonQuests.lua": "DungeonQuests.lua",
     "Flavor.lua": "Flavor.lua",
     "Locale/tips.lua": "Locale/tips.lua",
     "README.txt": "README.txt",

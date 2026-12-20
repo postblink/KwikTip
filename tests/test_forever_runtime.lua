@@ -78,6 +78,8 @@ function Methods:Hide()
 end
 function Methods:SetShown(value) if value then self:Show() else self:Hide() end end
 function Methods:IsShown() return self.shown end
+function Methods:SetEnabled(value) self.enabled = value end
+function Methods:IsEnabled() return self.enabled ~= false end
 function Methods:SetAlpha(value) self.alpha = value end
 function Methods:GetAlpha() return self.alpha end
 function Methods:SetText(value) self.text = tostring(value or "") end
@@ -205,7 +207,7 @@ do
         if entry.type == "raid" then raids = raids + 1 else dungeons = dungeons + 1 end
     end
     check(dungeons == 28, "candidate contains exactly twenty-eight dungeon records")
-    check(raids == 1, "candidate contains exactly one raid record")
+    check(raids == 2, "candidate contains exactly two raid records")
 end
 local hall = addon.DUNGEON_BY_INSTANCEID[3065]
 local ragefire = addon.DUNGEON_BY_INSTANCEID[389]
@@ -260,9 +262,16 @@ check(addon.DUNGEON_BY_INSTANCEID[2980] == nil, "non-dungeon Dalaran map exclude
 for _, id in ipairs({2694,2697,2699,2704,2710,2761,2762,2763,2764,2765,2766,2767,2825,2891,2899,2925,2927,2928,2935,2940}) do
     check(addon.BOSS_BY_ENCOUNTERID[id] == nil, "alternate-mode identity never used for Normal")
 end
-for _, id in ipairs({2810,2795,2796,2797}) do
-    check(addon.BOSS_BY_ENCOUNTERID[id] == nil, "unresolved aggregate/alias/strategy remains excluded")
+-- Readable Normal rows that were held back until a source identified the event or its trigger.
+for id, marker in pairs({[2810] = "Chill Nova", [2796] = "Bone Smelt", [2795] = "Blacksmithing Plans", [2797] = "Premium Grimm Tobacco"}) do
+    local entry = addon.BOSS_BY_ENCOUNTERID[id]
+    check(entry and contains(entry.boss.tip, marker), "optional encounter has sourced advice: " .. id)
+    check(entry and (id == 2797 or contains(entry.boss.tip, "Provisional Classic advice")), "Classic-derived advice is labelled: " .. id)
 end
+check(addon.DUNGEON_BY_INSTANCEID[289].bosses[14].encounterID == 2810
+    and addon.DUNGEON_BY_INSTANCEID[289].bosses[13].encounterID == 3055, "Ras is listed last so Scholomance boss numbers do not move")
+check(addon.DUNGEON_BY_INSTANCEID[329].bosses[17].encounterID == 2800
+    and addon.DUNGEON_BY_INSTANCEID[329].bosses[18].encounterID == 2796, "new Stratholme encounters are listed after the existing ones")
 for _, id in ipairs({449,450}) do
     check(contains(addon.BOSS_BY_ENCOUNTERID[id].boss.tip, id == 449 and "Curse of Blood" or "Mograine"), "Cathedral tips contain encounter-specific counterplay")
 end
@@ -860,8 +869,7 @@ emit("PLAYER_ENTERING_WORLD")
 -- Lower Blackrock Spire shares map 229 with Upper; never infer a current wing.
 local lower = addon.DUNGEON_BY_INSTANCEID[229]
 check(lower ~= nil and #lower.bosses == 15, "Blackrock Spire includes fifteen positive event identities")
-check(lower.bosses[15].encounterID == 3761 and lower.previewWings.lower[3761] and not lower.previewWings.upper[3761],
-    "Mor Grayhoof is appended so existing numbering holds, and grouped with Lower")
+check(lower.bosses[15].encounterID == 3761, "Mor Grayhoof is appended so existing numbering holds")
 for i, id in ipairs({267,268,269,270,271,272,274,273,275}) do
     check(lower.bosses[i].encounterID == id, "Lower encounter matches positive 70888 row")
     check(#lower.bosses[i].tip > 20, "Lower Spire provides an actionable tip")
@@ -996,79 +1004,134 @@ do
     emit("PLAYER_ENTERING_WORLD")
 end
 
--- The Barrow Deeps raid: five observed events, served only in the raid on the
--- difficulty they were observed on.
+-- Raids. An entry is served only in its own raid instance on the one difficulty it lists:
+-- 243 for The Barrow Deeps, where five starts were observed, and 242 for Hyjal Summit, whose
+-- events are admitted from published records. Onyxia's Lair has no sourced difficulty and
+-- is not registered.
 do
-    local raid = addon.DUNGEON_BY_INSTANCEID[3052]
-    check(raid ~= nil and raid.type == "raid" and raid.previewNextBoss == false, "Barrow Deeps is registered as a raid without a guessed order")
-    local bosses = {
-        { 3491, "Chillhowl", "Furious Smash" },
-        { 3486, "Elder Tangleclaw", "Totemic Resurgence" },
-        { 3484, "Amethrax", "Crystal Breaker" },
-        { 3489, "Khalith the Dreadspinner", "Coiled Gallows" },
-        { 3483, "Well of Sorrow", "Power Overwhelming" },
-    }
-    check(#raid.bosses == #bosses, "only the observed Barrow Deeps events are registered")
-    check(addon.BOSS_BY_ENCOUNTERID[3488] == nil and addon.BOSS_BY_ENCOUNTERID[3490] == nil,
-        "cache-only Barrow Deeps events are not registered")
     local function enter(instanceType, instanceID, difficultyID)
         state.inInstance, state.instanceType = true, instanceType
         state.instanceID, state.difficultyID = instanceID, difficultyID
         emit("PLAYER_ENTERING_WORLD")
     end
-    for _, row in ipairs(bosses) do
-        local id, name, marker = row[1], row[2], row[3]
-        local entry = addon.BOSS_BY_ENCOUNTERID[id]
-        check(entry and entry.dungeon == raid and entry.boss.name == name and contains(entry.boss.tip, marker),
-            "raid event is registered under the client name with specific counterplay: " .. id)
-        -- { instanceType, instanceID, instance difficulty, event difficulty, expected }
-        for _, fixture in ipairs({
-            { "raid", 3052, 243, 243, true },
-            { "raid", 3052, 1, 1, false },        -- another raid difficulty
-            { "raid", 3052, 244, 244, false },
-            { "raid", 3052, 243, 244, false },    -- event contradicts the instance
-            { "party", 3052, 243, 243, false },   -- not a raid instance
-            { "party", 3052, 1, 1, false },
-            { "raid", 389, 243, 243, false },     -- a dungeon map reported as a raid
-            { "party", 389, 1, 1, false },        -- another instance
-        }) do
-            KwikTipDB.showInDungeon = false
-            enter(fixture[1], fixture[2], fixture[3])
-            emit("ENCOUNTER_START", id, name, fixture[4], 10)
-            if fixture[5] then
-                check(addon.bossActive and addon.HUD:IsShown() and contains(addon._lastContent, marker),
-                    "raid event shows its tip in the raid on the observed difficulty: " .. id)
-            else
-                check(not addon.bossActive and not addon.HUD:IsShown(),
-                    "raid event stays quiet elsewhere: " .. id .. " " .. fixture[1] .. " " .. fixture[2] .. " " .. fixture[3] .. "/" .. fixture[4])
+    local raids = {
+        { instanceID = 3052, name = "The Barrow Deeps", difficulty = 243, other = 242, size = 10, preview = { 5, "Power Overwhelming" },
+          bosses = {
+            { 3491, "Chillhowl", "Furious Smash" },
+            { 3486, "Elder Tangleclaw", "Totemic Resurgence" },
+            { 3484, "Amethrax", "Crystal Breaker" },
+            { 3489, "Khalith the Dreadspinner", "Coiled Gallows" },
+            { 3483, "Well of Sorrow", "Power Overwhelming" },
+            { 3485, "Ravus and Darlissa", "Primal Attraction" },
+            { 3487, "Del'lynar Songwood", "Arcane Orb" },
+            { 3490, "Sonya Darkhallow", "Avatar of Vengeance" },
+            { 3488, "Umbrinoth", "Infernal Slash" },
+          } },
+        { instanceID = 2981, name = "Hyjal Summit", difficulty = 242, other = 243, size = 20, preview = { 13, "Assimilation" },
+          bosses = {
+            { 3337, "Bandalar, Summit Guardian", "Heaven's Wrath" },
+            { 3344, "Ancient of Decay", "Mycosis" },
+            { 3339, "Time-Lost Battalion", "Prismatic Aegis" },
+            { 3340, "Sylvestris and Stormwraith", "Charged Shot" },
+            { 3338, "Old Gloomlurker", "Mist-Forgotten Horror" },
+            { 3345, "Gharalis the Abyssal", "Reeking Miasma" },
+            { 3346, "Kathris the Haunted", "Soul Tether" },
+            { 3341, "Priestess of the Eclipse", "Anara Chillwind" },
+            { 3342, "The Restoration of Ala'ro", "Elder Minderel" },
+            { 3343, "Tracker Stillwind", "Howling Wind" },
+            { 3347, "Council of Thorns", "Tranquility" },
+            { 3348, "Nythus the Dreambound", "Crushing Brambles" },
+            { 3349, "The Wild King", "Wild Spirits" },
+          } },
+    }
+    check(addon.DUNGEON_BY_INSTANCEID[249] == nil and addon.BOSS_BY_ENCOUNTERID[1084] == nil,
+        "Onyxia's Lair stays unregistered without a sourced difficulty")
+    check(not contains(addon.BOSS_BY_ENCOUNTERID[3483].boss.tip, "minutes"),
+        "Well of Sorrow names no enrage duration after the timer was changed")
+    check(contains(addon.BOSS_BY_ENCOUNTERID[3488].boss.tip, "Provisional"), "Umbrinoth's single-source strategy is labelled provisional")
+    for _, expected in ipairs(raids) do
+        local raid = addon.DUNGEON_BY_INSTANCEID[expected.instanceID]
+        check(raid ~= nil and raid.type == "raid" and raid.name == expected.name and raid.previewNextBoss == false,
+            expected.name .. " is registered as a raid without a guessed order")
+        check(raid.difficultyIDs[1] == expected.difficulty, expected.name .. " lists its one sourced difficulty")
+        check(#raid.bosses == #expected.bosses, expected.name .. " registers exactly its sourced events")
+        for index, row in ipairs(expected.bosses) do
+            local id, name, marker = row[1], row[2], row[3]
+            local entry = addon.BOSS_BY_ENCOUNTERID[id]
+            check(raid.bosses[index].encounterID == id, "raid boss order is stable for /kwik boss numbers: " .. id)
+            check(entry and entry.dungeon == raid and entry.boss.name == name and contains(entry.boss.tip, marker),
+                "raid event is registered under the client name with specific counterplay: " .. id)
+            -- { instanceType, instanceID, instance difficulty, event difficulty, expected }
+            for _, fixture in ipairs({
+                { "raid", expected.instanceID, expected.difficulty, expected.difficulty, true },
+                { "raid", expected.instanceID, 1, 1, false },        -- another raid difficulty
+                { "raid", expected.instanceID, 244, 244, false },
+                { "raid", expected.instanceID, expected.other, expected.other, false }, -- the other raid's difficulty
+                { "raid", expected.instanceID, expected.difficulty, 244, false },       -- event contradicts the instance
+                { "party", expected.instanceID, expected.difficulty, expected.difficulty, false }, -- not a raid instance
+                { "party", expected.instanceID, 1, 1, false },
+                { "raid", 389, expected.difficulty, expected.difficulty, false },       -- a dungeon map reported as a raid
+                { "party", 389, 1, 1, false },        -- another instance
+            }) do
+                KwikTipDB.showInDungeon = false
+                enter(fixture[1], fixture[2], fixture[3])
+                emit("ENCOUNTER_START", id, name, fixture[4], expected.size)
+                if fixture[5] then
+                    check(addon.bossActive and addon.HUD:IsShown() and contains(addon._lastContent, marker),
+                        "raid event shows its tip in the raid on its listed difficulty: " .. id)
+                else
+                    check(not addon.bossActive and not addon.HUD:IsShown(),
+                        "raid event stays quiet elsewhere: " .. id .. " " .. fixture[1] .. " " .. fixture[2] .. " " .. fixture[3] .. "/" .. fixture[4])
+                end
+                emit("ENCOUNTER_END", id, name, fixture[4], expected.size, 1)
+                check(not addon.bossActive and not addon.HUD:IsShown(), "raid event end leaves no stale tip: " .. id)
             end
-            emit("ENCOUNTER_END", id, name, fixture[4], 10, 1)
-            check(not addon.bossActive and not addon.HUD:IsShown(), "raid event end leaves no stale tip: " .. id)
         end
+        -- A boss of one raid never shows inside the other.
+        local otherRaid = expected.instanceID == 3052 and raids[2] or raids[1]
+        enter("raid", otherRaid.instanceID, otherRaid.difficulty)
+        emit("ENCOUNTER_START", expected.bosses[1][1], expected.bosses[1][2], otherRaid.difficulty, otherRaid.size)
+        check(not addon.bossActive, "a raid event does not show inside another raid: " .. expected.bosses[1][1])
+        emit("ENCOUNTER_END", expected.bosses[1][1], expected.bosses[1][2], otherRaid.difficulty, otherRaid.size, 1)
+        -- Opt-in overview and the manual picker work in the raid, and only there.
+        KwikTipDB.showInDungeon = true
+        enter("raid", expected.instanceID, expected.difficulty)
+        check(contains(addon._lastContent, raid.overview), "raid overview is shown with the Persistent Tip Window on")
+        check(contains(addon._lastContent, "Raid overview") and not contains(addon._lastContent, "Dungeon overview"),
+            "the raid overview is labelled as a raid")
+        local picked, reason = addon:GetBossPreviewDungeon()
+        check(picked == raid and reason == nil, "boss preview is available in the raid")
+        check(addon:PreviewBoss(expected.preview[1]) and contains(addon._lastContent, expected.preview[2]),
+            "a raid boss can be previewed before the pull")
+        local setups = { [3485] = "charm", [3490] = "outer ring", [3343] = "trap",
+            [3347] = "Baelin", [3348] = "two ranged" }
+        for index, boss in ipairs(raid.bosses) do
+            local cue = setups[boss.encounterID]
+            if cue then
+                check(addon:PreviewBoss(index) and contains(addon._lastContent, "Before pull:")
+                    and contains(addon._lastContent, cue) and contains(addon._lastContent, boss.tip),
+                    "preview shows setup and tactics for " .. boss.name)
+                emit("ENCOUNTER_START", boss.encounterID, boss.name, expected.difficulty, expected.size)
+                check(contains(addon._lastContent, boss.tip) and not contains(addon._lastContent, "Before pull:"),
+                    "live encounter drops setup for " .. boss.name)
+                emit("ENCOUNTER_END", boss.encounterID, boss.name, expected.difficulty, expected.size, 1)
+            end
+        end
+        addon:ClearBossPreview()
+        enter("raid", expected.instanceID, 244)
+        picked, reason = addon:GetBossPreviewDungeon()
+        check(picked == nil and contains(reason, "raid size or difficulty"), "boss preview explains an unsupported raid difficulty")
+        check(not contains(addon._lastContent or "", raid.overview), "raid overview is not shown on another difficulty")
+        -- A dungeon's event is still refused inside the raid.
+        enter("raid", expected.instanceID, expected.difficulty)
+        KwikTipDB.showInDungeon = false
+        emit("ENCOUNTER_START", 2732, "Oggleflint", expected.difficulty, expected.size)
+        check(not addon.bossActive, "a dungeon event does not show inside the raid")
+        emit("ENCOUNTER_END", 2732, "Oggleflint", expected.difficulty, expected.size, 1)
     end
-    -- Opt-in overview and the manual picker work in the raid, and only there.
-    KwikTipDB.showInDungeon = true
-    enter("raid", 3052, 243)
-    check(contains(addon._lastContent, raid.overview), "raid overview is shown with the Persistent Tip Window on")
-    check(contains(addon._lastContent, "Raid overview") and not contains(addon._lastContent, "Dungeon overview"),
-        "the raid overview is labelled as a raid")
-    local picked, reason = addon:GetBossPreviewDungeon()
-    check(picked == raid and reason == nil, "boss preview is available in the raid")
-    check(addon:PreviewBoss(5) and contains(addon._lastContent, "Power Overwhelming"), "a raid boss can be previewed before the pull")
-    addon:ClearBossPreview()
-    enter("raid", 3052, 244)
-    picked, reason = addon:GetBossPreviewDungeon()
-    check(picked == nil and contains(reason, "raid size or difficulty"), "boss preview explains an unsupported raid difficulty")
-    check(not contains(addon._lastContent or "", raid.overview), "raid overview is not shown on another difficulty")
     enter("raid", 389, 1)
-    picked, reason = addon:GetBossPreviewDungeon()
+    local picked, reason = addon:GetBossPreviewDungeon()
     check(picked == nil and contains(reason, "Normal only"), "a dungeon reported as a raid instance stays unsupported")
-    -- A dungeon's event is still refused inside the raid.
-    enter("raid", 3052, 243)
-    KwikTipDB.showInDungeon = false
-    emit("ENCOUNTER_START", 2732, "Oggleflint", 243, 10)
-    check(not addon.bossActive, "a dungeon event does not show inside the raid")
-    emit("ENCOUNTER_END", 2732, "Oggleflint", 243, 10, 1)
     state.inInstance, state.instanceType, state.instanceID, state.difficultyID = false, "none", 0, 1
     emit("PLAYER_ENTERING_WORLD")
 end
@@ -1244,6 +1307,204 @@ local function captureSlash(cmd)
     return table.concat(chatLines, "\n")
 end
 
+local function saveHudNote(value)
+    local edit, save
+    for _, frame in ipairs(frames) do
+        if frame.kind == "EditBox" and frame.parent and frame.parent.parent == KwikTipNotePopup then
+            edit = frame
+        elseif frame.kind == "Button" and frame.parent == KwikTipNotePopup
+            and frame:GetText() == addon.L.BTN_NOTE_SAVE then
+            save = frame
+        end
+    end
+    check(edit ~= nil and save ~= nil, "note editor and save button exist")
+    addon.NoteBtn:GetScript("OnClick")(addon.NoteBtn)
+    edit:SetText(value)
+    save:GetScript("OnClick")(save)
+end
+
+-- Compact combat is an independent, saved Forever preference.
+do
+    check(KwikTipDB.compactCombat == false, "compact combat defaults off")
+    check(contains(captureSlash("help"), "/kwik compact"), "help documents compact combat")
+    addon:ToggleConfig()
+    local toggle = addon._bossPreviewUI.compactBtn
+    check(contains(toggle:GetText(), "Off"), "settings reflect compact default")
+    toggle:GetScript("OnClick")(toggle)
+    emit("ADDON_LOADED", ADDON_NAME)
+    check(KwikTipDB.compactCombat and contains(toggle:GetText(), "On"),
+        "compact settings click persists through saved preference initialization")
+    check(contains(captureSlash("compact invalid"), "/kwik compact") and KwikTipDB.compactCombat,
+        "invalid compact command prints usage without changing settings")
+    check(contains(captureSlash("  ComPAct   OFF "), "Off") and not KwikTipDB.compactCombat
+        and contains(toggle:GetText(), "Off"), "slash off synchronizes the open settings window")
+    captureSlash("compact on")
+    captureSlash("compact on")
+    check(KwikTipDB.compactCombat and contains(toggle:GetText(), "On"), "explicit compact on is idempotent")
+    captureSlash("compact")
+    check(not KwikTipDB.compactCombat and not addon.HUD:IsShown(), "bare compact toggles without opening the HUD")
+    addon:ToggleConfig()
+end
+
+-- A real encounter, not the combat flag alone, selects short tactics.
+do
+    local originalRole = UnitGroupRolesAssigned
+    local role = "HEALER"
+    UnitGroupRolesAssigned = function() return role end
+    local boss = addon.BOSS_BY_ENCOUNTERID[3343].boss
+    state.inInstance, state.instanceType, state.instanceID, state.difficultyID = true, "raid", 2981, 242
+    state.subzone = ""
+    KwikTipDB.showInDungeon = false
+    KwikTipDB.notes["2981"] = "PERSONAL_CUE"
+    emit("PLAYER_ENTERING_WORLD")
+    captureSlash("compact on")
+    captureSlash("boss Tracker")
+    check(contains(addon._lastContent, boss.tip) and contains(addon._lastContent, boss.setup)
+        and contains(addon._lastContent, "PERSONAL_CUE"), "compact mode keeps full preview, setup and note")
+    emit("ENCOUNTER_START", 3343, "Localized Tracker", 242, 20)
+    local function checkCue(expected, excluded)
+        local text = addon._lastContent
+        local _, copies = text:gsub("PERSONAL_CUE", "")
+        check(addon.HUD:IsShown() and contains(text, "Localized Tracker") and contains(text, "Howling Wind")
+            and not contains(text, boss.tip) and not contains(text, boss.setup) and copies == 1,
+            "compact encounter keeps localized name, shared mechanic and exactly one note: " .. role)
+        check(contains(text, expected) and not contains(text, excluded), "only assigned role cue: " .. role)
+    end
+    checkCue("Serrated Barb", "Pierce Armor")
+    emit("PLAYER_REGEN_DISABLED")
+    role = "TANK"
+    emit("PLAYER_ROLES_ASSIGNED")
+    checkCue("Pierce Armor", "Serrated Barb")
+    role = "DAMAGER"
+    emit("PLAYER_ROLES_ASSIGNED")
+    checkCue("Multi-Shot", "Pierce Armor")
+    role = "NONE"
+    emit("PLAYER_ROLES_ASSIGNED")
+    checkCue("Howling Wind", "Multi-Shot")
+    check(not contains(addon._lastContent, "Serrated Barb") and not contains(addon._lastContent, "Pierce Armor"),
+        "unassigned role gets shared guidance only")
+    captureSlash("compact off")
+    check(contains(addon._lastContent, boss.tip) and contains(addon._lastContent, "PERSONAL_CUE")
+        and not contains(addon._lastContent, boss.setup), "switching off during a fight restores full tip without setup")
+    local toggle = addon._bossPreviewUI.compactBtn
+    toggle:GetScript("OnClick")(toggle)
+    checkCue("Howling Wind", "Multi-Shot")
+    saveHudNote("UPDATED_CUE")
+    local _, count = addon._lastContent:gsub("UPDATED_CUE", "")
+    check(count == 1 and KwikTipDB.notes["2981"] == "UPDATED_CUE" and not contains(addon._lastContent, "PERSONAL_CUE")
+        and not contains(addon._lastContent, boss.tip), "editing a note refreshes the compact encounter exactly once")
+    emit("ENCOUNTER_END", 3343, "Localized Tracker", 242, 20, 0)
+    emit("PLAYER_REGEN_ENABLED")
+    check(not addon.HUD:IsShown() and not addon._manualBossPreview, "wipe clears compact encounter and preview")
+    KwikTipDB.notes["2981"] = nil
+    UnitGroupRolesAssigned = originalRole
+    captureSlash("compact off")
+end
+
+-- Rebuilding the surviving half of the pyramid pair must not restore long text.
+do
+    state.inInstance, state.instanceType, state.instanceID, state.difficultyID = true, "party", 209, 1
+    KwikTipDB.notes["209"] = "PAIR_NOTE"
+    captureSlash("compact on")
+    for _, ids in ipairs({ {598, 599}, {599, 598} }) do
+        emit("PLAYER_ENTERING_WORLD")
+        emit("PLAYER_REGEN_DISABLED")
+        emit("ENCOUNTER_START", ids[1], "Survivor", 1, 5)
+        emit("ENCOUNTER_START", ids[2], "Other", 1, 5)
+        emit("ENCOUNTER_END", ids[2], "Other", 1, 5, 1)
+        local text = addon._lastContent
+        local _, copies = text:gsub("PAIR_NOTE", "")
+        check(addon.bossActive and contains(text, "Survivor") and contains(text, "Nekrum first")
+            and contains(text, "Sezz'ziz") and contains(text, "heals") and contains(text, "fear")
+            and not contains(text, addon.BOSS_BY_ENCOUNTERID[ids[1]].boss.tip) and copies == 1,
+            "surviving event retains compact pair tactics and one note")
+        emit("ENCOUNTER_END", ids[1], "Survivor", 1, 5, 0)
+        emit("PLAYER_REGEN_ENABLED")
+        check(not addon.HUD:IsShown(), "compact pair clears on final end")
+    end
+    KwikTipDB.notes["209"] = nil
+    captureSlash("compact off")
+end
+
+-- Each raid boss has a bounded shared cue. Exercise role filtering on the
+-- packaged data rather than treating a role field as proof of HUD routing.
+do
+    local originalRole = UnitGroupRolesAssigned
+    local roles = { tank = "TANK", healer = "HEALER", dps = "DAMAGER" }
+    captureSlash("compact on")
+    for _, dungeon in ipairs(addon.DUNGEONS) do
+        local raid = dungeon.type == "raid"
+        local difficulty = dungeon.difficultyIDs[1]
+        local size = raid and (difficulty == 243 and 10 or 20) or 5
+        state.instanceType, state.instanceID, state.difficultyID = raid and "raid" or "party", dungeon.instanceID, difficulty
+        emit("PLAYER_ENTERING_WORLD")
+        local seen = {}
+        for _, boss in ipairs(dungeon.bosses) do
+            local card = boss.combat
+            if raid then check(card ~= nil, "missing raid combat card: " .. boss.name) end
+            if card then
+                check(#card.general > 0 and #card.general <= 135, "bounded shared cue: " .. boss.name)
+                if contains(boss.tip, "Provisional") then
+                    check(contains(card.general, "Provisional"), "retain provisional status: " .. boss.name)
+                end
+                emit("ENCOUNTER_START", boss.encounterID, boss.name, difficulty, size)
+                for role, assignment in pairs(roles) do
+                    UnitGroupRolesAssigned = function() return assignment end
+                    emit("PLAYER_ROLES_ASSIGNED")
+                    local text = addon._lastContent
+                    check(contains(text, card.general) and not contains(text, boss.tip), "shared combat cue: " .. boss.name)
+                    if card[role] then
+                        seen[role] = true
+                        check(contains(text, card[role]) and #card[role] > 0 and #card[role] <= 85,
+                            "bounded role cue: " .. boss.name .. " " .. role)
+                    end
+                    check(#card.general + #(card[role] or "") < #boss.tip, "combat prose is shorter: " .. boss.name)
+                    for other in pairs(roles) do
+                        if other ~= role and card[other] then
+                            check(not contains(text, card[other]), "no other role's cue: " .. boss.name .. " " .. other)
+                        end
+                    end
+                end
+                emit("ENCOUNTER_END", boss.encounterID, boss.name, difficulty, size, 1)
+            end
+        end
+        if raid or next(seen) then
+            check(seen.tank and seen.healer and seen.dps, "all roles covered: " .. dungeon.name)
+        end
+    end
+    UnitGroupRolesAssigned = originalRole
+    captureSlash("compact off")
+end
+
+-- Representative dungeon assignments use the same group roles as raids.
+do
+    local originalRole = UnitGroupRolesAssigned
+    captureSlash("compact on")
+    state.inInstance, state.instanceType, state.difficultyID = true, "party", 1
+    for _, row in ipairs({
+        {389, 2735, "HEALER", "Sinister Strike"},
+        {3065, 3496, "HEALER", "Rend"},
+        {209, 600, "DAMAGER", "behind"},
+        {229, 3063, "TANK", "dismount"},
+        {2970, 3478, "TANK", "wave"},
+        {3039, 3451, "HEALER", "weapon"},
+    }) do
+        state.instanceID = row[1]
+        UnitGroupRolesAssigned = function() return row[3] end
+        emit("PLAYER_ENTERING_WORLD")
+        emit("ENCOUNTER_START", row[2], "Dungeon encounter", 1, 5)
+        local boss = addon.BOSS_BY_ENCOUNTERID[row[2]].boss
+        check(contains(addon._lastContent, row[4]) and not contains(addon._lastContent, boss.tip),
+            "dungeon role guidance: " .. boss.name)
+        UnitGroupRolesAssigned = function() return "NONE" end
+        emit("PLAYER_ROLES_ASSIGNED")
+        check(not contains(addon._lastContent, row[4]), "dungeon assignment is role-specific: " .. boss.name)
+        emit("ENCOUNTER_END", row[2], "Dungeon encounter", 1, 5, 1)
+    end
+    UnitGroupRolesAssigned = originalRole
+    captureSlash("compact off")
+end
+
 -- 1. Unsupported instances/modes keep picker unavailable with clear message.
 check(addon.IS_FOREVER == true, "Forever runtime sets IS_FOREVER flavor flag")
 KwikTipDB.showInDungeon = false
@@ -1253,6 +1514,7 @@ emit("PLAYER_ENTERING_WORLD")
 local dUnsupported, reasonUnsupported = addon:GetBossPreviewDungeon()
 check(dUnsupported == nil and contains(reasonUnsupported, "Unavailable:"),
     "boss preview is unavailable outside an instance with clear reason")
+check(contains(captureSlash("prep"), "Unavailable:"), "prep rejects unsupported zones")
 local okOutside = addon:PreviewBoss(1)
 check(not okOutside and addon._manualBossPreview == nil and not addon.HUD:IsShown(),
     "PreviewBoss fails closed outside an instance")
@@ -1364,6 +1626,75 @@ check(contains(clearOut, "cleared") and addon._manualBossPreview == nil
 check(contains(captureSlash("help"), "/kwik boss"), "/kwik help documents /kwik boss")
 
 do
+    local help = captureSlash(" HeLP ")
+    check(contains(help, "/kwik trash [section]") and not contains(help, "/kwik trash [n]"),
+        "Forever help replaces the Retail trash usage")
+    check(contains(captureSlash("trash"), "No trash guidance"),
+        "supported dungeons without authored sections say so")
+
+    state.instanceID, state.subzone = 3065, "Durgen Dirgehammer"
+    emit("PLAYER_ENTERING_WORLD")
+    local listing = captureSlash(" TrAsH  ")
+    check(contains(listing, "The Hall of Thanes") and contains(listing, "[1] Dark Iron side")
+        and contains(listing, "[2] Before Durgen Dirgehammer") and not contains(listing, "Polymorph"),
+        "bare trash lists manual sections even in a subzone named after a boss")
+    check(not addon.HUD:IsShown() and not contains(addon._lastContent, "Polymorph"),
+        "listing leaves the quiet HUD alone")
+    local named = captureSlash("  TRASH   dArK  IRON   side  ")
+    check(contains(named, "Dark Iron Engineer") and contains(named, "Fireball")
+        and not contains(named, "Polymorph"), "named request prints only that area's tactics")
+    local numbered = captureSlash("trash 2")
+    check(contains(numbered, "Before Durgen Dirgehammer") and contains(numbered, "Polymorph")
+        and not contains(numbered, "Dark Iron Engineer"), "section number prints only that boss approach")
+    check(captureSlash("trash before Durgen Dirgehammer") == numbered, "full section label matches its number")
+    for _, arg in ipairs({"0", "99", "1.5", "1e0", "%", "unlisted room"}) do
+        local invalid = captureSlash("trash " .. arg)
+        check(contains(invalid, "Unknown trash section") and contains(invalid, "[1] Dark Iron side")
+            and not contains(invalid, "Fireball"), "invalid selector lists choices without selecting: " .. arg)
+    end
+    check(captureSlash("trash") == listing, "requests never remember a selected section")
+
+    KwikTipDB.showInDungeon = true
+    captureSlash("boss 1")
+    local noteKey = assert(addon:GetNoteKey())
+    local oldNote = KwikTipDB.notes[noteKey]
+    KwikTipDB.notes[noteKey] = "Private trash test sentinel"
+    captureSlash("boss 1")
+    local preview, content, visible = addon._manualBossPreview, addon._lastContent, addon.HUD:IsShown()
+    check(contains(content, "Private trash test sentinel"), "fixture renders the private note in the boss preview")
+    local originalSend = SendChatMessage
+    SendChatMessage = function() error("trash guidance must never send a chat message") end
+    local output = captureSlash("trash 1")
+    SendChatMessage = originalSend
+    check(contains(output, "Fireball") and not contains(output, "Private trash test sentinel"),
+        "trash prints authored tactics, not rendered HUD text or player notes")
+    check(preview and addon._manualBossPreview == preview and addon._lastContent == content
+        and addon.HUD:IsShown() == visible and KwikTipDB.showInDungeon
+        and KwikTipDB.notes[noteKey] == "Private trash test sentinel",
+        "local trash request leaves the preview, HUD, preference and note unchanged")
+    KwikTipDB.notes[noteKey] = oldNote
+    KwikTipDB.showInDungeon = false
+
+    state.instanceID = 3039
+    emit("PLAYER_ENTERING_WORLD")
+    check(contains(captureSlash("trash roads"), "Twilight Outrider")
+        and not contains(captureSlash("trash roads"), "Dark Iron Engineer"),
+        "switching instances picks only Krol'dok's manual sections")
+    state.instanceID = 209
+    emit("PLAYER_ENTERING_WORLD")
+    check(contains(captureSlash("trash pyramid"), "healer in the middle"), "Zul'Farrak has its own named area")
+    state.difficultyID = 201
+    check(contains(captureSlash("trash pyramid"), "Unavailable:"), "trash fails closed on unsupported difficulty")
+    state.instanceID, state.instanceType, state.difficultyID = 3052, "raid", 243
+    check(contains(captureSlash("trash"), "Unavailable:"), "trash rejects a supported raid")
+    state.inInstance, state.instanceType, state.instanceID, state.difficultyID = false, "none", 0, 1
+    check(contains(captureSlash("trash"), "Unavailable:"), "trash rejects the open world")
+    state.inInstance, state.instanceType, state.instanceID = true, "party", 389
+    state.instanceName, state.subzone = "Localized Ragefire Chasm", "The Burning Vaults"
+    emit("PLAYER_ENTERING_WORLD")
+end
+
+do
     local oldLog, oldFaction, oldSecret = C_QuestLog, UnitFactionGroup, issecretvalue
     local active, ready, done = { [7070] = true, [7041] = true, [7028] = true }, {}, {}
     local factionName, reads = "Alliance", 0
@@ -1426,7 +1757,8 @@ do
     check(contains(guide, "Celebras the Redeemed after the ritual") and contains(guide, "Keeper Remulos in Moonglade")
         and contains(guide, "Princess Theradras at Zaetar's Grave") and contains(guide, "Selendra"), "scepter, princess and seed lead to the correct next NPC")
     active = {}
-    check(contains(captureSlash("quests"), "No covered Maraudon quests in your log"), "a readable empty log is distinguished from unavailable data")
+    guide = captureSlash("quests")
+    check(contains(guide, "No covered") and contains(guide, "in your log"), "a readable empty log is distinguished from unavailable data")
     check(contains(captureSlash("quests nonsense"), "Usage: /kwik quests [pickup]"), "unknown quest subcommands report usage")
     C_QuestLog.IsOnQuest = function() return secret end
     check(contains(captureSlash("quests"), "Quest log unavailable"), "restricted quest reads do not claim an empty log")
@@ -1439,6 +1771,106 @@ do
     check(contains(guide, "Cavindra") and not contains(guide, "Uthel'nay") and not contains(guide, "Archmage Tervosh"), "unknown faction does not suggest opposing-faction quests")
     C_QuestLog, UnitFactionGroup, issecretvalue = oldLog, oldFaction, oldSecret
     state.inInstance, state.instanceType, state.instanceID = true, "party", 389
+    emit("PLAYER_ENTERING_WORLD")
+end
+
+do
+    local oldLog, oldFaction = C_QuestLog, UnitFactionGroup
+    local active, ready, complete = { [92753] = true, [168] = true, [155] = true, [7070] = true }, {}, {}
+    local faction = "Alliance"
+    UnitFactionGroup = function() return faction end
+    C_QuestLog = {
+        IsOnQuest = function(id) return active[id] or false end,
+        IsQuestFlaggedCompleted = function(id) return complete[id] or false end,
+        ReadyForTurnIn = function(id) return ready[id] or false end,
+        GetQuestObjectives = function(id)
+            if id == 168 then return {{ text = "Cards: 1/4", finished = false }} end
+        end,
+    }
+    state.inInstance, state.instanceType, state.instanceID = false, "none", 0
+    emit("PLAYER_ENTERING_WORLD")
+    local guide = captureSlash("quests")
+    check(contains(guide, "Destruction in Deadmines") and contains(guide, "Gilnid") and contains(guide, "Cards: 1/4")
+        and contains(guide, "before the portal") and contains(guide, "Shadowshard Fragments")
+        and not contains(guide, "The Defias Brotherhood"), "global quest routes use exact active IDs across dungeons, not a same-name prerequisite")
+    guide = captureSlash("  QuEsTs  PiCkUp  DeAdMiNeS  ")
+    check(contains(guide, "Gryan Stoutmantle") and contains(guide, "Defias Traitor escort")
+        and contains(guide, "The Unsent Letter") and not contains(guide, "Destruction in Deadmines")
+        and not contains(guide, "Cavindra"), "Deadmines pickup filter lists starters and prerequisites but excludes held and other-dungeon quests")
+    active[92753], complete[166] = false, true
+    guide = captureSlash("quests pickup deadmines")
+    check(contains(guide, "Testing the Wells") and contains(guide, "Explosive Consultation")
+        and not contains(guide, "Gryan Stoutmantle"), "pickup names the Forever-specific chain and filters completed quests")
+    faction = "Horde"
+    guide = captureSlash("quests pickup deadmines")
+    check(not contains(guide, "Alba Fairmoon") and contains(guide, "No additional covered pickups"), "Alliance-only Deadmines pickups do not leak to Horde")
+    faction = "Alliance"
+    active[92753], ready[92753] = true, true
+    guide = captureSlash("quests deadmines")
+    check(contains(guide, "Ready to turn in: Alba Fairmoon at the Deadmines exit") and not contains(guide, "Gilnid")
+        and not contains(guide, "Shadowshard Fragments"), "ready Deadmines quest skips the route and points to the exit instead of its pickup")
+    state.inInstance, state.instanceType, state.instanceID = true, "party", 36
+    KwikTipDB.showInDungeon = true
+    emit("PLAYER_ENTERING_WORLD")
+    check(addon.HUD:IsShown() and contains(addon._lastContent, "Deadmines quests: 2 in your log"), "Normal Deadmines overview counts only this dungeon's quests")
+    active[168] = false
+    emit("QUEST_LOG_UPDATE")
+    check(contains(addon._lastContent, "Deadmines quests: 1 in your log"), "Deadmines quest count refreshes on quest-log updates")
+    state.difficultyID = 2
+    emit("ZONE_CHANGED_NEW_AREA")
+    emit("QUEST_LOG_UPDATE")
+    check(not contains(addon._lastContent, "Deadmines quests"), "unsupported difficulty has no quest hint")
+    C_QuestLog, UnitFactionGroup = oldLog, oldFaction
+    KwikTipDB.showInDungeon = false
+    state.instanceID, state.difficultyID = 389, 1
+    emit("PLAYER_ENTERING_WORLD")
+end
+
+do
+    local oldLog, oldFaction = C_QuestLog, UnitFactionGroup
+    local active, ready = { [1486] = true, [959] = true, [914] = true }, {}
+    local faction = "Horde"
+    UnitFactionGroup = function() return faction end
+    C_QuestLog = {
+        IsOnQuest = function(id) return active[id] or false end,
+        IsQuestFlaggedCompleted = function() return false end,
+        ReadyForTurnIn = function(id) return ready[id] or false end,
+    }
+    state.inInstance, state.instanceType, state.instanceID = false, "none", 0
+    emit("PLAYER_ENTERING_WORLD")
+    local guide = captureSlash("quests wailing   caverns")
+    check(contains(guide, "20 Deviate Hides") and contains(guide, "Mad Magglish") and contains(guide, "before the portal")
+        and contains(guide, "Anacondra") and contains(guide, "Nara Wildmane"), "Wailing Caverns routes show verified counts, pre-portal pickups and boss loot")
+    guide = captureSlash("quests pickup wailing caverns")
+    check(contains(guide, "Smart Drinks") and contains(guide, "Raptor Horns") and contains(guide, "Mutanus")
+        and contains(guide, "Serpentbloom") and not contains(guide, "Deviate Hides"), "Wailing Caverns pickup shows prerequisite and item starter, but not held quests")
+    faction = "Alliance"
+    guide = captureSlash("quests pickup")
+    check(contains(guide, "Wailing Caverns:") and contains(guide, "Ebru") and contains(guide, "Deadmines:")
+        and contains(guide, "Maraudon:") and not contains(guide, "Serpentbloom"), "legacy pickup command includes all guides but excludes incompatible faction rows")
+    active = { [6981] = true, [1491] = true, [1487] = true }
+    guide = captureSlash("quests wailing caverns")
+    check(contains(guide, "Sputtervalve in Ratchet") and contains(guide, "Falla Sagewind") and contains(guide, "6 Wailing Essence")
+        and contains(guide, "7 each"), "active Wailing Caverns objectives distinguish the shard's intermediate and final stops")
+    state.inInstance, state.instanceType, state.instanceID = true, "party", 43
+    KwikTipDB.showInDungeon = true
+    emit("PLAYER_ENTERING_WORLD")
+    check(contains(addon._lastContent, "Wailing Caverns quests: 3 in your log\nUse /kwik quests"), "Wailing Caverns gets a compact Normal-mode quest hint")
+    ready[6981] = true
+    guide = captureSlash("quests wailing caverns")
+    check(contains(guide, "Ready to turn in: Falla Sagewind") and not contains(guide, "Sputtervalve"), "ready shard skips the intermediate step")
+    emit("ENCOUNTER_START", 585, "Lady Anacondra", 1, 5)
+    active = {}
+    emit("QUEST_LOG_UPDATE")
+    check(addon.bossActive and not contains(addon._lastContent, "Wailing Caverns quests"), "Wailing Caverns encounter keeps priority on quest refresh")
+    emit("ENCOUNTER_END", 585, "Lady Anacondra", 1, 5, 1)
+    check(contains(addon._lastContent, "Wailing Caverns quest pickups"), "Wailing Caverns overview resumes with the updated empty log")
+    C_QuestLog = nil
+    guide = captureSlash("quests pickup wailing caverns")
+    check(contains(guide, "Quest status unavailable") and contains(guide, "Nalpak"), "unreadable pickup state is advisory, not an eligibility claim")
+    C_QuestLog, UnitFactionGroup = oldLog, oldFaction
+    KwikTipDB.showInDungeon = false
+    state.instanceID = 389
     emit("PLAYER_ENTERING_WORLD")
 end
 
@@ -1499,6 +1931,84 @@ do
     state.instanceID = 229
     emit("PLAYER_ENTERING_WORLD")
     checkWing("267,268,269,270,271,272,274,273,275,3062,3063,3068,3069,3070,3761", "re-entry resets the manual filter")
+
+    local function clickWing(label)
+        local found
+        for _, button in ipairs(frames) do
+            if button.kind == "Button" and button.parent == ui.dropList
+                and button:IsShown() and button:GetText() == label then
+                found = button
+                break
+            end
+        end
+        check(found ~= nil, "Hyjal shows the " .. label .. " filter control")
+        local _, _, _, x, y = found:GetPoint()
+        local _, _, _, _, scrollY = ui.scroll:GetPoint()
+        check(x >= 0 and x + found:GetWidth() <= ui.dropList:GetWidth()
+            and y < 0 and y - found:GetHeight() >= scrollY, label .. " stays in the filter lane above boss rows")
+        check(found:IsEnabled(), label .. " is clickable when not selected")
+        click(found)
+        check(not found:IsEnabled(), label .. " shows its selected state")
+    end
+
+    -- Change directly from one grouped instance to the next, with the picker open.
+    click(ui.wingButtons.lower)
+    state.instanceID, state.instanceType, state.difficultyID = 2981, "raid", 242
+    emit("PLAYER_ENTERING_WORLD")
+    if not ui.dropList:IsShown() then click(ui.dropBtn) end
+    local allHyjal = "3337,3344,3339,3340,3338,3345,3346,3341,3342,3343,3347,3348,3349"
+    checkWing(allHyjal, "Hyjal starts with all thirteen bosses after leaving a filtered Spire")
+    check(not ui.wingButtons.lower:IsShown() and not ui.wingButtons.upper:IsShown(), "Spire filters are hidden in Hyjal")
+    ui.scroll:SetVerticalScroll(40)
+    clickWing("Verdant Labyrinth")
+    checkWing("3344,3339,3340", "Verdant Labyrinth shows its three encounters in data order")
+    check(ui.scroll:GetVerticalScroll() == 0, "changing filters resets the list's scroll position")
+    click(ui.rows[3])
+    check(addon.HUD:IsShown() and contains(addon._lastContent, "Sylvestris and Stormwraith"),
+        "clicking the third Verdant row previews its actual encounter")
+    click(ui.dropBtn)
+    clickWing("Undergrove")
+    checkWing("3338,3345,3346", "Undergrove shows its three encounters in data order")
+    check(contains(addon._lastContent, "Sylvestris and Stormwraith"), "changing Hyjal filters keeps an existing preview")
+    clickWing("Southern Peaks")
+    checkWing("3341,3342,3343", "Southern Peaks shows its three encounters under their client identities")
+    clickWing("Rootspire")
+    checkWing("3337,3347,3348,3349", "Rootspire includes the opening guardian and the three final encounters")
+    clickWing("All")
+    checkWing(allHyjal, "All restores every Hyjal row in the same order")
+    clickWing("Southern Peaks")
+
+    check(contains(captureSlash("boss 13"), "The Wild King") and contains(addon._lastContent, "Assimilation"),
+        "Hyjal slash numbering still spans all bosses under a filtered picker")
+    emit("ENCOUNTER_START", 3345, "Real Gharalis event", 242, 20)
+    check(addon.bossActive and addon._manualBossPreview == nil and contains(addon._lastContent, "Real Gharalis event")
+        and contains(addon._lastContent, "Reeking Miasma"), "a real encounter outside the selected wing takes over")
+    emit("PLAYER_REGEN_DISABLED")
+    check(not ui.dropList:IsShown(), "combat closes the Hyjal picker")
+    emit("ENCOUNTER_END", 3345, "Real Gharalis event", 242, 20, 1)
+    emit("PLAYER_REGEN_ENABLED")
+    check(not addon.HUD:IsShown() and addon._manualBossPreview == nil, "Hyjal does not advance or restore a preview after combat")
+    click(ui.dropBtn)
+    checkWing("3341,3342,3343", "combat does not change the selected list filter")
+
+    state.inInstance, state.instanceType, state.instanceID = false, "none", 0
+    emit("ZONE_CHANGED_NEW_AREA")
+    check(not ui.dropList:IsShown(), "leaving Hyjal closes the picker")
+    checkWing("", "leaving Hyjal clears playable rows")
+    state.inInstance, state.instanceType, state.instanceID = true, "raid", 2981
+    emit("PLAYER_ENTERING_WORLD")
+    click(ui.dropBtn)
+    checkWing(allHyjal, "re-entering Hyjal resets to All")
+    clickWing("Rootspire")
+    state.difficultyID = 243
+    emit("ZONE_CHANGED_NEW_AREA")
+    check(not ui.dropList:IsShown() and not ui.dropBtn:IsEnabled(), "Hyjal filters are unavailable on unsupported difficulty")
+    state.difficultyID = 242
+    emit("ZONE_CHANGED_NEW_AREA")
+    click(ui.dropBtn)
+    checkWing(allHyjal, "returning from unsupported difficulty resets to All")
+
+    state.instanceType, state.difficultyID = "party", 1
     addon:ToggleConfig()
 end
 
@@ -1515,19 +2025,13 @@ check(contains(addon._lastContent, ragefire.bosses[1].tip)
 check(contains(addon._lastContent, "RAGEFIRE_PREVIEW_NOTE"),
     "manual boss preview includes the existing personal note")
 do
-    local edit, save
-    for _, frame in ipairs(frames) do
-        if frame.kind == "EditBox" and frame.parent and frame.parent.parent == KwikTipNotePopup then
-            edit = frame
-        elseif frame.kind == "Button" and frame.parent == KwikTipNotePopup
-            and frame:GetText() == addon.L.BTN_NOTE_SAVE then
-            save = frame
-        end
-    end
-    check(edit ~= nil and save ~= nil, "note editor and save button exist")
-    addon.NoteBtn:GetScript("OnClick")(addon.NoteBtn)
-    edit:SetText("EDITED_PREVIEW_NOTE")
-    save:GetScript("OnClick")(save)
+    local before = addon._lastContent
+    local prep = captureSlash(" PREP ")
+    check(contains(prep, ragefire.overview) and not contains(prep, "RAGEFIRE_PREVIEW_NOTE")
+        and addon._lastContent == before, "local prep leaves preview and notes alone")
+end
+do
+    saveHudNote("EDITED_PREVIEW_NOTE")
     check(KwikTipDB.notes["389"] == "EDITED_PREVIEW_NOTE"
         and contains(addon._lastContent, "EDITED_PREVIEW_NOTE")
         and not contains(addon._lastContent, "RAGEFIRE_PREVIEW_NOTE"),
@@ -1559,6 +2063,7 @@ local okCombat, errCombat = addon:PreviewBoss(1)
 check(not okCombat and contains(errCombat, "combat") and addon._manualBossPreview == nil
     and not addon.HUD:IsShown(),
     "InCombatLockdown blocks PreviewBoss")
+check(contains(captureSlash("prep"), "combat"), "prep stays quiet about tactics in combat")
 check(contains(captureSlash("boss 1"), "combat") and addon._manualBossPreview == nil,
     "InCombatLockdown blocks /kwik boss pick")
 addon:ToggleConfig()
@@ -1732,8 +2237,10 @@ check(addon.bossActive and contains(addon._lastContent, "SYNTHETIC_FIRST_TIP"),
 check(contains(addon._lastContent, "Localized synthetic boss"), "boss header uses localized encounter event name")
 check(KwikTipDB.encounterLog[#KwikTipDB.encounterLog].encounterID == boss1.encounterID,
     "production encounter logger records the event")
+captureSlash("compact on")
 emit("ZONE_CHANGED")
-check(contains(addon._lastContent, "SYNTHETIC_FIRST_TIP"), "area changes do not replace an active boss tip")
+check(contains(addon._lastContent, "SYNTHETIC_FIRST_TIP"), "area changes preserve a boss tip without a compact card")
+captureSlash("compact off")
 emit("ENCOUNTER_END", boss1.encounterID, "Localized synthetic boss", 1, 5, 1)
 check(not addon.bossActive and contains(addon._lastContent, "SYNTHETIC_SECOND_TIP"),
     "successful encounter advances to the next authored boss")
