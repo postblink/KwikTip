@@ -1,5 +1,16 @@
 # KwikTip (Retail)
 
+## 3.8.0
+
+For patch 12.1.7.
+
+- Turn on compact combat tips in settings or with `/kwik compact on` for short reminders and role cues on all 28 Season 2 Mythic+ bosses. Full tips remain the default. Use `/kwik compact off` to switch back.
+- Before a pull, use `/kwik boss` to list bosses, then `/kwik boss <number or name>` to preview a full tip. Combat dismisses the preview, or use `/kwik boss clear`.
+- `/kwik prep` prints instance guidance in local chat without sharing your notes.
+- Updated six boss strategies and added 24 trash entries, including the approach to the Golden Serpent in Kings' Rest.
+
+Tested offline, not in the live client.
+
 ## 3.7.0
 
 For patch 12.1.7.
