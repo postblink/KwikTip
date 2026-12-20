@@ -11,6 +11,9 @@ GET STARTED
 
 - Type /kwik to open settings, or use the minimap button.
 - Turn on Persistent Tip Window for dungeon-wide preparation and trash advice.
+  Or use /kwik prep out of combat for a local copy without changing the HUD.
+- Selected raid previews include Before pull assignments. These disappear
+  when the encounter takes over.
 - Choose a boss in settings or type /kwik boss in a supported dungeon or raid
   to list available boss tips. Use /kwik boss <number or name> to preview one.
 - In Blackrock Spire, use All, Lower or Upper in the picker to filter the list.

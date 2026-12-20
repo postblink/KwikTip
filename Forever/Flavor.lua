@@ -558,6 +558,9 @@ function KwikTip:UpdateContent()
         if inDungeon(preview.dungeon) then
             local _, _, difficultyID = GetInstanceInfo()
             local content = self._FormatBossContent(preview.dungeon, preview.boss, difficultyID)
+            if preview.boss.setup then
+                content = content .. "\n|cffffd100Before pull:|r " .. preview.boss.setup
+            end
             self.areaActive = false
             self.dungeonActive = false
             self:SetContent(self._AppendUserNote(content))
@@ -618,6 +621,19 @@ local prevSlash = SlashCmdList["KWIKTIP"]
 SlashCmdList["KWIKTIP"] = function(msg)
     local trimmed = (msg or ""):match("^%s*(.-)%s*$")
     local lower = trimmed:lower()
+    if lower == "prep" then
+        if isInCombat(KwikTip) then
+            print("|cff00ff00KwikTip|r Preparation is unavailable during combat.")
+            return
+        end
+        local dungeon, reason = getSupportedDungeon(KwikTip)
+        if not dungeon or not dungeon.overview then
+            print("|cff00ff00KwikTip|r " .. (reason or "No preparation notes available."))
+            return
+        end
+        print("|cffffd100" .. dungeon.name .. "|r\n" .. dungeon.overview)
+        return
+    end
     if lower == "boss" or lower:match("^boss%s+") then
         local arg = trimmed:match("^[bB][oO][sS][sS]%s*(.-)%s*$") or ""
         KwikTip:HandleBossCommand(arg)
@@ -629,7 +645,8 @@ SlashCmdList["KWIKTIP"] = function(msg)
     end
     prevSlash(msg)
     if lower == "help" then
-        print("  /kwik boss      — list or preview a boss tip in the current dungeon (out of combat)")
+        print("  /kwik prep      — print preparation notes locally without changing the HUD")
+        print("  /kwik boss      — list or preview a boss tip in the current dungeon or raid (out of combat)")
         print("  /kwik quests [pickup] — Maraudon quest routes or where to pick up quests")
     end
 end

@@ -1102,6 +1102,20 @@ do
         check(picked == raid and reason == nil, "boss preview is available in the raid")
         check(addon:PreviewBoss(expected.preview[1]) and contains(addon._lastContent, expected.preview[2]),
             "a raid boss can be previewed before the pull")
+        local setups = { [3485] = "charm", [3490] = "outer ring", [3343] = "trap",
+            [3347] = "Baelin", [3348] = "two ranged" }
+        for index, boss in ipairs(raid.bosses) do
+            local cue = setups[boss.encounterID]
+            if cue then
+                check(addon:PreviewBoss(index) and contains(addon._lastContent, "Before pull:")
+                    and contains(addon._lastContent, cue) and contains(addon._lastContent, boss.tip),
+                    "preview shows setup and tactics for " .. boss.name)
+                emit("ENCOUNTER_START", boss.encounterID, boss.name, expected.difficulty, expected.size)
+                check(contains(addon._lastContent, boss.tip) and not contains(addon._lastContent, "Before pull:"),
+                    "live encounter drops setup for " .. boss.name)
+                emit("ENCOUNTER_END", boss.encounterID, boss.name, expected.difficulty, expected.size, 1)
+            end
+        end
         addon:ClearBossPreview()
         enter("raid", expected.instanceID, 244)
         picked, reason = addon:GetBossPreviewDungeon()
@@ -1301,6 +1315,7 @@ emit("PLAYER_ENTERING_WORLD")
 local dUnsupported, reasonUnsupported = addon:GetBossPreviewDungeon()
 check(dUnsupported == nil and contains(reasonUnsupported, "Unavailable:"),
     "boss preview is unavailable outside an instance with clear reason")
+check(contains(captureSlash("prep"), "Unavailable:"), "prep rejects unsupported zones")
 local okOutside = addon:PreviewBoss(1)
 check(not okOutside and addon._manualBossPreview == nil and not addon.HUD:IsShown(),
     "PreviewBoss fails closed outside an instance")
@@ -1563,6 +1578,12 @@ check(contains(addon._lastContent, ragefire.bosses[1].tip)
 check(contains(addon._lastContent, "RAGEFIRE_PREVIEW_NOTE"),
     "manual boss preview includes the existing personal note")
 do
+    local before = addon._lastContent
+    local prep = captureSlash(" PREP ")
+    check(contains(prep, ragefire.overview) and not contains(prep, "RAGEFIRE_PREVIEW_NOTE")
+        and addon._lastContent == before, "local prep leaves preview and notes alone")
+end
+do
     local edit, save
     for _, frame in ipairs(frames) do
         if frame.kind == "EditBox" and frame.parent and frame.parent.parent == KwikTipNotePopup then
@@ -1607,6 +1628,7 @@ local okCombat, errCombat = addon:PreviewBoss(1)
 check(not okCombat and contains(errCombat, "combat") and addon._manualBossPreview == nil
     and not addon.HUD:IsShown(),
     "InCombatLockdown blocks PreviewBoss")
+check(contains(captureSlash("prep"), "combat"), "prep stays quiet about tactics in combat")
 check(contains(captureSlash("boss 1"), "combat") and addon._manualBossPreview == nil,
     "InCombatLockdown blocks /kwik boss pick")
 addon:ToggleConfig()
