@@ -91,5 +91,29 @@ for _, row in ipairs({ { 2669, 3095 }, { 2670, 3095 }, { 2427, 1592 }, { 2647, 3
     ok(dungeon and dungeon.instanceID == row[2], "map " .. row[1] .. " belongs to instance " .. row[2])
 end
 
+-- Keep live Season 2 counterplay in both the fallback and the role notes
+-- shown by the HUD. See docs/RETAIL_BOSS_REFRESH.md for source dispositions.
+local function notesContain(boss, role, cue)
+    for _, note in ipairs(boss.notes or {}) do
+        if note.role == role and note.text:find(cue, 1, true) then return true end
+    end
+    return false
+end
+
+for _, row in ipairs({
+    { 3105, "general", "overlap your circles", "Lithiel groups the four Imp spawns for cleave" },
+    { 2623, "tank", "reposition Kyrakka", "Kyrakka can be repositioned when she lands in phase two" },
+    { 2127, "general", "within 6 seconds", "Avatar soak deadline matches the live hotfix" },
+    { 3200, "general", "group up for the roots", "Ikuzz's post-Stomp root grouping is visible to everyone" },
+    { 3202, "general", "aim Concentrated Lightbeam", "Ziekket's beam target clears Dormant lashers" },
+    { 3456, "tank", "Fresh Meat warning", "Rav'i's warning visual tells the tank when to move" },
+}) do
+    local boss = KwikTip.BOSS_BY_ENCOUNTERID[row[1]].boss
+    ok(boss.tip:find(row[3], 1, true) and notesContain(boss, row[2], row[3]), row[4])
+end
+local lithiel = KwikTip.BOSS_BY_ENCOUNTERID[3105].boss
+ok(lithiel.tip:find("four Wild Imps", 1, true) and notesContain(lithiel, "general", "four Wild Imps"),
+    "Lithiel warns both views about the revised Imp count")
+
 io.write(string.format("%d passed, %d failed\n", PASS, FAIL))
 os.exit(FAIL == 0 and 0 or 1)

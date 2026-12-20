@@ -470,7 +470,13 @@ function KwikTip:CreateConfigWindow()
     end)
     AddTooltip(enableDelvesCB, L.TOOLTIP_DELVES)
 
-    local chatHeader = MakeSectionHeader(L.SECTION_CHAT, tf1, enableDelvesCB, -14)
+    if self.SetCompactCombat then
+        self.compactCombatCB = MakeCheckbox("KwikTipCompactCombatCB", tf1, enableDelvesCB, L.CHECK_COMPACT)
+        self.compactCombatCB:SetScript("OnClick", function(self)
+            KwikTip:SetCompactCombat(self:GetChecked())
+        end)
+    end
+    local chatHeader = MakeSectionHeader(L.SECTION_CHAT, tf1, self.compactCombatCB or enableDelvesCB, -14)
 
     local CHAT_OPTIONS = {
         { label = L.LABEL_NONE,     value = "NONE"          },
@@ -873,6 +879,7 @@ function KwikTip:CreateConfigWindow()
         autoExpandCB:SetChecked(db.autoExpand ~= false)
         showNoteBtnCB:SetChecked(db.showNoteBtn ~= false)
         enableDelvesCB:SetChecked(db.delves == true)
+        if self.compactCombatCB then self.compactCombatCB:SetChecked(db.compactCombat == true) end
         SetChatChannel(db.printChannel or "NONE")
         opacitySlider:SetValue(math.floor(db.alpha * 100 + 0.5))
         SetFont(db.fontName or "Friz Quadrata")

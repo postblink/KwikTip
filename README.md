@@ -15,7 +15,7 @@ Inspired by QE Dungeon Tips by QEdev.
 | | Retail | WoW Forever |
 |---|---|---|
 | **Package** | `KwikTip` | `KwikTip_Forever` |
-| **Release** | v3.7.0 | 0.1.0-alpha.10 |
+| **Release** | v3.8.0 | 0.1.0-alpha.10 |
 | **Download** | [CurseForge](https://www.curseforge.com/wow/addons/kwiktip) · [Wago](https://addons.wago.io/addons/kwiktip) · [WoWInterface](https://www.wowinterface.com/downloads/info27074-KwikTip.html) | [GitHub](https://github.com/postblink/KwikTip/releases/tag/forever-v0.1.0-alpha.10) · [Wago alpha](https://addons.wago.io/addons/kwiktip/versions?stability=alpha) · [CurseForge files](https://www.curseforge.com/wow/addons/kwiktip/files) |
 | **Good to know** | Tips for selected dungeons, raids, delves and Timewalking content. | Partial Normal-mode dungeon coverage and two raids; the alpha is still being verified in game. |
 
@@ -54,7 +54,7 @@ KwikTip surfaces authored tips for supported encounters and mapped areas. Depend
 - **Raids and delves:** use encounter guidance in supported content; delve tips are opt-in.
 - **Timewalking:** every registered dungeon boss has a short tip. Most are basic reminders that have not been checked in a Timewalking run.
 
-Retail v3.7.0 targets patch 12.1.7. Content and area detection vary by instance; not every boss or trash pack has a tip. Trash tips are grouped by the boss they lead up to; the addon does not identify the pack in front of you.
+Retail v3.8.0 targets patch 12.1.7. Content and area detection vary by instance; not every boss or trash pack has a tip. Trash tips are grouped by the boss they lead up to; the addon does not identify the pack in front of you.
 
 ## WoW Forever
 
@@ -95,9 +95,11 @@ For Forever, use the packaged ZIP: the repository's `Forever/` source folder alo
 | `/kwik` or `/kwiktip` | Open settings. |
 | `/kwik move` | Show and move or resize the HUD. |
 | `/kwik preview` | Preview the role-note display. |
-| `/kwik boss` | **Forever:** list available bosses in a supported dungeon. |
-| `/kwik boss <number or name>` | **Forever:** preview a boss tip before the pull. |
-| `/kwik boss clear` | **Forever:** dismiss the manual boss preview. |
+| `/kwik boss` | List available bosses in the current supported instance. |
+| `/kwik boss <number or name>` | Preview a full tip before the pull. Combat clears the preview. |
+| `/kwik boss clear` | Dismiss the manual boss preview. |
+| `/kwik prep` | Print instance guidance in local chat outside combat. |
+| `/kwik compact on` or `/kwik compact off` | Use shorter combat tips with role cues where available. Full tips are the default. |
 | `/kwik debug` | Print the current instance detection state. |
 | `/kwik feedback` | Show the feedback link. |
 | `/kwik help` | List available commands. |

@@ -243,13 +243,56 @@ ok(has(lastPrinted(), "/kwik trash <number>"), "a non-numeric section lists the 
 SlashCmdList.KWIKTIP("TRASH 2")
 ok(addon:GetTrashSection(murderRow) == 2, "the command is case-insensitive")
 
--- A section with no entries says so.
-local kingsRest = addon.DUNGEON_BY_INSTANCEID[1762]
+-- Live Season 2 guides document a Golden Serpent approach and a separate
+-- Mchimba approach. Check the actual slash output, including manual selection.
 state.instanceID = 1762
 addon._trashProgress = nil
-if #sectionMobs(kingsRest, 1) == 0 then
-    SlashCmdList.KWIKTIP("trash")
-    ok(has(lastPrinted(), "no trash tips before " .. kingsRest.bosses[1].name), "an empty section is reported")
+addon:UpdateContent()
+ok(has(addon.captured, "Risen Hexer") and has(addon.captured, "Hex Volley"),
+    "Golden Serpent HUD prioritizes the Hex Volley interrupt")
+SlashCmdList.KWIKTIP("trash 1")
+ok(has(lastPrinted(), "Trash before The Golden Serpent") and has(lastPrinted(), "Bound by Shadow"),
+    "Golden Serpent section explains the Minion of Zul shield")
+ok(not has(lastPrinted(), "Interment Construct"), "Mchimba trash does not leak into the Golden Serpent section")
+SlashCmdList.KWIKTIP("trash 2")
+ok(has(lastPrinted(), "Trash before Mchimba the Embalmer") and has(lastPrinted(), "Entomb"),
+    "Mchimba section explains the Interment Construct rescue")
+ok(has(addon.captured, "Wretched Discharge"), "the manual Mchimba HUD includes the mummy interrupt")
+
+-- Ikuzz has no separate documented trash segment; an empty section says so.
+state.instanceID = 2859
+addon._trashProgress = nil
+SlashCmdList.KWIKTIP("trash 2")
+ok(has(lastPrinted(), "no trash tips before Ikuzz the Light Hunter"), "an empty section is reported")
+
+-- Guide-backed approach cues are shown in the right section. Exercise the
+-- capped HUD so priority guidance cannot slip into slash-only overflow.
+for _, case in ipairs({
+    { 2859, 1, "Radiant Spellsower", "Interrupt Light Bolt Volley" },
+    { 2859, 3, "Lightwarden's Blight", "on death" },
+    { 2521, 1, "Defier Draghar", "Steel Barrage" },
+    { 2825, 2, "The Winter Squall", "stops Harsh Winds" },
+    { 2813, 1, "Seductive Sayaad", "Seduction" },
+    { 2923, 3, "Devouring Brutalizer", "all three" },
+    { 1877, 4, "Eyes of Sethraliss", "Siphon Energy" },
+    { 2993, 1, "Caustic Mist Totems", "all six" },
+    { 2993, 3, "Infusion Totems", "all four" },
+}) do
+    local instanceID, section, name, cue = unpack(case)
+    state.instanceID = instanceID
+    addon._trashProgress = nil
+    SlashCmdList.KWIKTIP("trash " .. section)
+    local dungeon = addon.DUNGEON_BY_INSTANCEID[instanceID]
+    local heading = "Trash before " .. dungeon.bosses[section].name
+    local entry = name .. "|r: "
+    local function hasEntry(content)
+        local _, finish = content:find(entry, 1, true)
+        return finish and has(content:sub(finish + 1):match("[^\n]+"), cue)
+    end
+    ok(has(lastPrinted(), heading) and hasEntry(lastPrinted()),
+        dungeon.name .. " section " .. section .. " prints " .. name .. " counterplay")
+    ok(has(addon.captured, heading) and hasEntry(addon.captured),
+        dungeon.name .. " section " .. section .. " shows " .. name .. " counterplay on the HUD")
 end
 
 -- Instances without sectioned trash behave as before.

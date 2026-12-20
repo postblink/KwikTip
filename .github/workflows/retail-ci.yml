@@ -50,7 +50,9 @@ jobs:
         run: |
           lua5.1 tests/test_localization.lua
           lua5.1 tests/test_retail_data.lua
+          lua5.1 tests/test_retail_compact.lua
           lua5.1 tests/test_trash_sections.lua
+          lua5.1 tests/test_retail_preview.lua
 
       - name: Dungeon data validation
         run: /usr/bin/python3 -B tools/validate_data.py
