@@ -58,6 +58,7 @@ read_globals = {
 
     -- Role / group API
     "UnitGroupRolesAssigned",
+    "issecretvalue",
 
     -- Font objects used as SetFontObject arguments
     "GameFontNormal",

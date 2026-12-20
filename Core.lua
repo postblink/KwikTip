@@ -80,7 +80,8 @@ end
 -- Returns the player's current assigned role as a lowercase string matching the
 -- notes role keys ("tank", "healer", "dps"), or nil if unassigned/solo.
 local function GetPlayerRole()
-    local r = UnitGroupRolesAssigned("player")
+    local ok, r = pcall(UnitGroupRolesAssigned, "player")
+    if not ok or (issecretvalue and issecretvalue(r)) then return nil end
     if r == "TANK"    then return "tank"   end
     if r == "HEALER"  then return "healer" end
     if r == "DAMAGER" then return "dps"    end
@@ -249,9 +250,10 @@ end
 -- notes fill missing roles from the matching English level; base content is
 -- consulted only when the difficulty level produces no body. This preserves
 -- the legacy English difficulty override while allowing per-role translation.
-local function FormatBossContent(dungeon, boss, difficultyID)
+local function FormatBossContent(dungeon, boss, difficultyID, card)
     local override = difficultyID and boss.difficulties and boss.difficulties[difficultyID]
     local role = GetPlayerRole()
+    if card and not role then role = "none" end  -- shared cues only, even in difficulty overrides
 
     -- Check TIP_OVERRIDE_BY_ENCOUNTERID for translated content (keyed by encounterID)
     local tipOver = KwikTip.TIP_OVERRIDE_BY_ENCOUNTERID and KwikTip.TIP_OVERRIDE_BY_ENCOUNTERID[boss.encounterID]
@@ -308,8 +310,9 @@ local function FormatBossContent(dungeon, boss, difficultyID)
         return body
     end
 
-    local body = ResolveLevel(tipOverDiff, override)
-    if not body then body = ResolveLevel(tipOver, boss) end
+    -- Keep difficulty overrides and locale merging. Only the English base
+    -- changes for active, opted-in Retail fights, never for a preview.
+    local body = ResolveLevel(tipOverDiff, override) or ResolveLevel(tipOver, card or boss)
 
     -- Header: the instance name is always available localized. Blizzard only
     -- supplies the localized boss name to this addon through ENCOUNTER_START,
@@ -505,6 +508,20 @@ KwikTip._AppendUserNote = AppendUserNote
 -- Boss encounter state
 -- ============================================================
 
+-- Only the Retail TOC loads combat cards. Full previews never pass a card.
+local function CombatCard(entry)
+    return KwikTip.COMPACT_BY_ENCOUNTERID and entry.dungeon.mythicPlus
+        and KwikTipDB and KwikTipDB.compactCombat == true
+        and KwikTip.COMPACT_BY_ENCOUNTERID[entry.boss.encounterID]
+end
+
+local function RenderBoss(dungeon, boss, difficultyID, card)
+    local content = FormatBossContent(dungeon, boss, difficultyID, card)
+    local bar = dungeon.mythicPlus and FormatAffixBar()
+    if bar then content = content .. "\n" .. bar end
+    KwikTip:SetContent(AppendUserNote(AppendMPlusProgress(content)))
+end
+
 -- Called by ENCOUNTER_START. Locks the HUD to the boss tip for the fight duration.
 -- Always logs the encounterID to encounterLog (not gated on debugLog) so legacy
 -- dungeon encounter IDs can be collected without enabling full debug mode.
@@ -541,13 +558,11 @@ function KwikTip:OnEncounterStart(encounterID, encounterName, difficultyID, grou
     if not entry then return end
 
     self._activeBossEntry = entry
+    if self.COMPACT_BY_ENCOUNTERID and entry.dungeon.mythicPlus then self.previewActive = false end
     self.bossActive = true
     local bossIndex = BossIndex(entry.dungeon, entry.boss)
     if bossIndex then self:SetTrashSection(entry.dungeon, bossIndex) end
-    local content = FormatBossContent(entry.dungeon, entry.boss, difficultyID)
-    local bar = entry.dungeon.mythicPlus and FormatAffixBar()
-    local cStart = bar and (content .. "\n" .. bar) or content
-    self:SetContent(AppendUserNote(AppendMPlusProgress(cStart)))
+    RenderBoss(entry.dungeon, entry.boss, difficultyID, CombatCard(entry))
     self:UpdateVisibility()
 end
 
@@ -573,10 +588,10 @@ function KwikTip:OnEncounterEnd(success)
                     self:SetTrashSection(dungeon, i + 1)
                     local nextBoss = dungeon.bosses[i + 1]
                     if nextBoss then
-                        local bar     = dungeon.mythicPlus and FormatAffixBar()
-                        local content = FormatBossContent(dungeon, nextBoss, lastDifficultyID)
-                        local cNext   = bar and (content .. "\n" .. bar) or content
-                        self:SetContent(AppendUserNote(AppendMPlusProgress(cNext)))
+                        RenderBoss(dungeon, nextBoss, lastDifficultyID)
+                    elseif CombatCard(lastEntry) then
+                        -- Keep the final tip up, but not its combat-only shorthand.
+                        RenderBoss(dungeon, boss, lastDifficultyID)
                     end
                     break
                 end
@@ -679,7 +694,14 @@ end
 -- ZONE_CHANGED fires on sub-zone transitions so no polling ticker is needed
 -- for area updates — events drive UpdateContent directly.
 function KwikTip:UpdateContent()
-    if self.bossActive or self.previewActive then return end
+    if self.previewActive then return end
+    if self.bossActive then
+        local entry = self._activeBossEntry
+        if self.COMPACT_BY_ENCOUNTERID and entry and entry.dungeon.mythicPlus then
+            RenderBoss(entry.dungeon, entry.boss, self._activeDifficultyID, CombatCard(entry))
+        end
+        return
+    end
 
     local inInstance, instanceType = IsInInstance()
     if not IsSupportedInstance(inInstance, instanceType) then
@@ -901,6 +923,8 @@ SlashCmdList["KWIKTIP"] = function(msg)
     local cmd = (msg or ""):lower():match("^%s*(.-)%s*$")
     if cmd == "move" then
         KwikTip:ToggleMoveMode()
+    elseif KwikTip.CompactCommand and (cmd == "compact" or cmd:match("^compact%s")) then
+        KwikTip:CompactCommand(cmd:match("^compact%s+(.+)$"))
     elseif cmd == "trash" or cmd:match("^trash%s") then
         KwikTip:PrintTrash(cmd:match("^trash%s+(.-)$"))
     elseif cmd == "debug" then
@@ -1012,6 +1036,7 @@ SlashCmdList["KWIKTIP"] = function(msg)
         print(L.CMD_MOVE)
         print(L.CMD_PREVIEW)
         print(L.CMD_TRASH)
+        if KwikTip.CompactCommand then print(L.CMD_COMPACT) end
         print(L.CMD_DEBUG)
         print(L.CMD_DEBUGLOG)
         print(L.CMD_CLEARLOG)

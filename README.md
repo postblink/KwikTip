@@ -95,9 +95,11 @@ For Forever, use the packaged ZIP: the repository's `Forever/` source folder alo
 | `/kwik` or `/kwiktip` | Open settings. |
 | `/kwik move` | Show and move or resize the HUD. |
 | `/kwik preview` | Preview the role-note display. |
-| `/kwik boss` | **Forever:** list available bosses in a supported dungeon. |
-| `/kwik boss <number or name>` | **Forever:** preview a boss tip before the pull. |
-| `/kwik boss clear` | **Forever:** dismiss the manual boss preview. |
+| `/kwik boss` | List available bosses in the current supported instance. |
+| `/kwik boss <number or name>` | Preview a full tip before the pull. Combat clears the preview. |
+| `/kwik boss clear` | Dismiss the manual boss preview. |
+| `/kwik prep` | Print instance guidance in local chat outside combat. |
+| `/kwik compact on` or `/kwik compact off` | Use shorter combat tips with role cues where available. Full tips are the default. |
 | `/kwik debug` | Print the current instance detection state. |
 | `/kwik feedback` | Show the feedback link. |
 | `/kwik help` | List available commands. |

@@ -216,12 +216,13 @@ addon:ToggleConfig()
 printed = {}
 SlashCmdList.KWIKTIP("boss")
 local bossOut = table.concat(printed, "\n")
-assert(bossOut:find(addon.L.CMD_UNKNOWN, 1, true), "Retail /kwik boss must fall through to CMD_UNKNOWN")
+assert(bossOut:find(addon.L.RETAIL_PREVIEW_UNAVAILABLE, 1, true), "Retail /kwik boss rejects outdoor use")
 
 printed = {}
 SlashCmdList.KWIKTIP("help")
 local helpOut = table.concat(printed, "\n")
-assert(not helpOut:find("/kwik boss", 1, true), "Retail /kwik help must not advertise /kwik boss")
+assert(helpOut:find(addon.L.RETAIL_CMD_BOSS, 1, true), "Retail help advertises its own /kwik boss command")
+assert(helpOut:find(addon.L.RETAIL_CMD_PREP, 1, true), "Retail help advertises its own /kwik prep command")
 """
         result = subprocess.run(
             [interpreter, "-e", script],
