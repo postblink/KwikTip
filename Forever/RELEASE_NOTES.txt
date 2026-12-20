@@ -1,5 +1,12 @@
 KwikTip Forever @VERSION@ — dungeon and raid alpha
 
+- Use /kwik compact on for shorter combat tips on 54 encounters, including
+  role advice on 46. Full tips remain the default and previews stay detailed.
+- Use /kwik prep for instance advice. Selected raid previews add assignments
+  before the pull. The Hyjal Summit boss picker now filters by wing.
+- /kwik quests now covers Deadmines and Wailing Caverns alongside Maraudon.
+- /kwik trash lists manual sections in The Hall of Thanes, Krol'dok Stronghold
+  and Zul'Farrak. It does not detect packs.
 - New: boss tips for all thirteen Hyjal Summit bosses (20 players), from
   Bandalar to The Wild King.
 - New: the last four Barrow Deeps bosses (Ravus and Darlissa, Del'lynar
