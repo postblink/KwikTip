@@ -15,11 +15,21 @@ Inspired by QE Dungeon Tips by QEdev.
 | | Retail | WoW Forever |
 |---|---|---|
 | **Package** | `KwikTip` | `KwikTip_Forever` |
-| **Release** | v3.8.0 | 0.1.0-alpha.10 |
-| **Download** | [CurseForge](https://www.curseforge.com/wow/addons/kwiktip) · [Wago](https://addons.wago.io/addons/kwiktip) · [WoWInterface](https://www.wowinterface.com/downloads/info27074-KwikTip.html) | [GitHub](https://github.com/postblink/KwikTip/releases/tag/forever-v0.1.0-alpha.10) · [Wago alpha](https://addons.wago.io/addons/kwiktip/versions?stability=alpha) · [CurseForge files](https://www.curseforge.com/wow/addons/kwiktip/files) |
-| **Good to know** | Tips for selected dungeons, raids, delves and Timewalking content. | Partial Normal-mode dungeon coverage and two raids; the alpha is still being verified in game. |
+| **Release** | [v3.8.0](https://github.com/postblink/KwikTip/releases/tag/v3.8.0) | [0.1.0-alpha.10](https://github.com/postblink/KwikTip/releases/tag/forever-v0.1.0-alpha.10) |
+| **Download** | [Retail ZIP](https://github.com/postblink/KwikTip/releases/download/v3.8.0/KwikTip-v3.8.0.zip) · [CurseForge](https://www.curseforge.com/wow/addons/kwiktip) · [Wago](https://addons.wago.io/addons/kwiktip) · [WoWInterface](https://www.wowinterface.com/downloads/info27074-KwikTip.html) | [Forever ZIP](https://github.com/postblink/KwikTip/releases/download/forever-v0.1.0-alpha.10/KwikTip_Forever-0.1.0-alpha.10.zip) · [Wago alpha](https://addons.wago.io/addons/kwiktip/versions?stability=alpha) · [CurseForge alpha](https://www.curseforge.com/wow/addons/kwiktip/files/10466410) |
+| **Good to know** | Tips for selected dungeons, raids, delves and Timewalking content. | Partial Normal-mode dungeon coverage and two raids; not yet verified in game. |
 
 CurseForge and Wago list the editions on the same project page. For Forever, select a file marked **Forever** and **Alpha**; CurseForge may require **Show alpha files**. WoWInterface distributes the Retail edition.
+
+## Try it on your next pull
+
+In either edition, enter a supported instance and try these commands:
+
+1. Type `/kwik prep` for a quick briefing in your own chat window.
+2. Type `/kwik boss` to list bosses, then `/kwik boss 2` to preview the second entry. The numbers are for selection, not a recommended pull order.
+3. Prefer less text during fights? Type `/kwik compact on`. You still get the full preview before the pull. When combat starts, the preview clears and supported encounters show shorter reminders with role cues where available.
+
+Full tips are the default. Switch back with `/kwik compact off`.
 
 ## See it in action
 
@@ -46,7 +56,7 @@ CurseForge and Wago list the editions on the same project page. For Forever, sel
 
 ## Retail
 
-KwikTip surfaces authored tips for supported encounters and mapped areas. Depending on the content, you may see boss mechanics, trash priorities, and notes for tanks, healers or damage dealers.
+**New in v3.8.0:** Compact tips cover all 28 bosses in the eight Midnight Season 2 Mythic+ dungeons. This release also updates [six boss strategies](docs/RETAIL_BOSS_REFRESH.md) and adds [24 trash entries](docs/RETAIL_TRASH_REFRESH.md), including the packs before the Golden Serpent in Kings’ Rest.
 
 - **Mapped areas:** the HUD can change as you move through supported subzones, including some boss rooms before the pull.
 - **Trash between bosses:** enable **Persistent Tip Window** to see trash tips for the packs leading up to the next boss. `/kwik trash` prints the full list, and `/kwik trash 2` switches to the second boss's section.
@@ -54,19 +64,26 @@ KwikTip surfaces authored tips for supported encounters and mapped areas. Depend
 - **Raids and delves:** use encounter guidance in supported content; delve tips are opt-in.
 - **Timewalking:** every registered dungeon boss has a short tip. Most are basic reminders that have not been checked in a Timewalking run.
 
-Retail v3.8.0 targets patch 12.1.7. Content and area detection vary by instance; not every boss or trash pack has a tip. Trash tips are grouped by the boss they lead up to; the addon does not identify the pack in front of you.
+Retail v3.8.0 targets patch 12.1.7 and was tested offline, not in the live client. Content and area detection vary by instance; not every boss or trash pack has a tip. Trash tips are grouped by the boss they lead up to; the addon does not identify the pack in front of you.
 
 ## WoW Forever
 
-The Forever alpha brings the same compact HUD to Normal-mode dungeons and to The Barrow Deeps and Hyjal Summit raids, with its own encounter data. It is a separate package, not the Retail addon renamed.
+**New in alpha.10:** All 13 Hyjal Summit bosses and all nine Barrow Deeps bosses now have [raid tips](docs/FOREVER_RAIDS_20261219.md). Compact mode covers 54 encounters across both raids and six dungeons, with role cues for 46. Selected raid previews include assignments that disappear when the fight starts.
 
-- **Prepare between fights:** enable **Persistent Tip Window** to see dungeon-wide preparation and trash advice.
-- **Preview before the pull:** choose a boss in settings or use `/kwik boss` in a supported dungeon or raid.
-- **During the fight:** a matching encounter event takes over the HUD. A manual preview clears when combat starts.
+- **Choose a wing:** Filter the boss picker in Blackrock Spire or Hyjal Summit. Filters change the list, not boss numbers or encounter triggers.
+- **Plan a quest run:** `/kwik quests` shows routes and turn-ins for covered quests in your log. Try `/kwik quests pickup deadmines` before leaving town. [Quest guides](docs/FOREVER_DUNGEON_QUESTS.md) also cover Wailing Caverns and Maraudon.
+- **Check the next packs:** `/kwik trash` lists [sections](docs/FOREVER_TRASH_SOURCES.md) in The Hall of Thanes, Krol'dok Stronghold and Zul'Farrak. Use `/kwik trash 1` to print the first section locally. Enable **Persistent Tip Window** for the instance overview between fights.
 
-**Alpha limits:** coverage is partial and some optional encounters are not mapped. The addon does not automatically identify your wing, room or current trash pack, and it does not support alternate difficulty modes. Dungeon IDs were checked against readable data from build 1.60.1.71427, without a hotfix cache from that build. In play on earlier builds the addon received the encounter event for 177 of its 242 registered dungeon tips, which does not show how the HUD displayed them. Raid encounter IDs cannot be read from client data: five Barrow Deeps events come from the same saved record, and the other 17 raid events come from IDs published by boss-mod and collection addons, which KwikTip has not yet seen in play. Raid tips appear only in that raid at that size. In-game display, persistence and encounter behavior have not yet been fully verified for this alpha.
+**Alpha limits:** Dungeon coverage is partial and Normal only. KwikTip does not detect your wing, room or current pack. Raid tips require the matching raid and size. Alpha.10 was tested offline, not in the live client.
 
-Alpha.10 adds [tips for every Hyjal Summit boss and the last four Barrow Deeps bosses](docs/FOREVER_RAIDS_20261219.md), plus four optional dungeon bosses. Alpha.9 added [Barrow Deeps raid tips](docs/FOREVER_BARROW_DEEPS_20261214.md) for Chillhowl, Elder Tangleclaw, Amethrax, Khalith the Dreadspinner and Well of Sorrow. Alpha.8 added nine dungeon boss tips, including the four Dungeon Set 2 summons, a manual Blackrock Spire wing filter, and [Maraudon quest guidance](docs/FOREVER_MARAUDON_QUESTS.md) via `/kwik quests` and `/kwik quests pickup`. See [what changed in alpha.8](docs/FOREVER_ALPHA8_20261214.md), the [coverage ledger](Forever/Coverage.json), and the [ID evidence](docs/FOREVER_CURRENT_IDS_71427.json) for readable rows on build 1.60.1.71427.
+<details>
+<summary>How Forever encounter IDs were checked</summary>
+
+Dungeon IDs were checked against readable data from build 1.60.1.71427, without a hotfix cache from that build. In play on earlier builds the addon received the encounter event for 177 of its 242 registered dungeon tips, which does not show how the HUD displayed them. Raid encounter IDs cannot be read from client data: five Barrow Deeps events come from the same saved record, and the other 17 raid events come from IDs published by boss-mod and collection addons, which KwikTip has not yet seen in play.
+
+See the [coverage ledger](Forever/Coverage.json) and [ID evidence](docs/FOREVER_CURRENT_IDS_71427.json).
+
+</details>
 
 ## Make it yours
 
@@ -100,6 +117,8 @@ For Forever, use the packaged ZIP: the repository's `Forever/` source folder alo
 | `/kwik boss clear` | Dismiss the manual boss preview. |
 | `/kwik prep` | Print instance guidance in local chat outside combat. |
 | `/kwik compact on` or `/kwik compact off` | Use shorter combat tips with role cues where available. Full tips are the default. |
+| `/kwik trash` or `/kwik trash 2` | **Retail:** print the current section or switch to the second boss’s section. **Forever:** list sections or print the second one without changing the HUD. |
+| `/kwik quests` or `/kwik quests pickup` | **Forever:** show active quest routes or potential pickups. Append a dungeon name to narrow the list. |
 | `/kwik debug` | Print the current instance detection state. |
 | `/kwik feedback` | Show the feedback link. |
 | `/kwik help` | List available commands. |
