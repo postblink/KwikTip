@@ -207,4 +207,43 @@ KwikTipDB.showInDungeon = false
 C_ChallengeMode = nil
 enter(0, "none", "Eversong Woods", 2395)
 
+-- Banked Enemy Forces: C_ScenarioInfo returns tables. The scenario type is
+-- GetScenarioInfo().type and the criteria count GetScenarioStepInfo().numCriteria.
+LE_SCENARIO_TYPE_CHALLENGE_MODE = 1
+local scenario = { type = 1, criteria = {
+    { isWeightedProgress = false, quantityString = "0/1", quantity = 0, totalQuantity = 1 },
+    { isWeightedProgress = true, quantityString = "63%", quantity = 63, totalQuantity = 100 },
+} }
+C_ScenarioInfo = {
+    GetScenarioInfo = function() return { name = "Key", currentStage = 1, numStages = 1, type = scenario.type } end,
+    GetScenarioStepInfo = function() return { title = "Step", numCriteria = #scenario.criteria } end,
+    GetCriteriaInfo = function(index) return scenario.criteria[index] end,
+}
+C_ChallengeMode = {
+    GetActiveKeystoneInfo = function() return 11, { 9 }, true end,
+    GetAffixInfo = function() return "Tyrannical", "Bosses are stronger.", 236401 end,
+}
+enter(murderRow.instanceID, "party", "Murder Row")
+start(murderRow.bosses[1])
+check(contains(addon._lastContent, addon.L.MPLUS_PROGRESS) and contains(addon._lastContent, "63%"),
+    "a key shows the banked Enemy Forces footer")
+scenario.criteria[2].quantityString = "71%"
+event("SCENARIO_CRITERIA_UPDATE", 1)
+check(contains(addon._lastContent, "71%") and not contains(addon._lastContent, "63%"), "the footer follows criteria updates")
+local debugOut = slash("debug")
+check(contains(debugOut, "weighted=true") and contains(debugOut, "71%"), "/kwik debug reports the weighted criterion")
+check(contains(debugOut, "mapIDLog="), "/kwik debug runs to its counts line")
+check(KwikTipDB.debugSnapshots[#KwikTipDB.debugSnapshots].instanceID == murderRow.instanceID, "/kwik debug saves its snapshot")
+scenario.type = 2
+event("SCENARIO_CRITERIA_UPDATE", 1)
+check(not contains(addon._lastContent, addon.L.MPLUS_PROGRESS), "no footer outside a challenge-mode scenario")
+scenario.type = 1
+C_ScenarioInfo.GetScenarioStepInfo = function() error("scenario step unavailable") end
+event("SCENARIO_CRITERIA_UPDATE", 1)
+check(addon.bossActive and not contains(addon._lastContent, addon.L.MPLUS_PROGRESS), "a failing scenario query drops the footer without an error")
+check(contains(slash("debug"), "scenario query failed"), "/kwik debug reports a failing scenario query")
+finish(murderRow.bosses[1], false)
+C_ScenarioInfo, C_ChallengeMode = nil, nil
+enter(0, "none", "Eversong Woods", 2395)
+
 report(string.format("Retail engine: %d checks passed", checks))

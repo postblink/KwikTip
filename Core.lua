@@ -206,20 +206,35 @@ end
 -- No cached state, no polling. Returns Blizzard's own localized
 -- quantityString (e.g. "63.4%") or nil when not in a Mythic+ run or
 -- no weighted criterion is present.
-local function GetMPlusProgressString()
-    if not C_ScenarioInfo then return nil end
-    local ok, info = pcall(C_ScenarioInfo.GetScenarioInfo)
-    if not ok or not info then return nil end
-    if info.scenarioType ~= LE_SCENARIO_TYPE_CHALLENGE_MODE then return nil end
-    local _, _, _, numCriteria = C_ScenarioInfo.GetStepInfo()
-    if not numCriteria or numCriteria <= 0 then return nil end
-    for i = 1, numCriteria do
+--
+-- C_ScenarioInfo returns tables: GetScenarioInfo().type is the scenario type
+-- and GetScenarioStepInfo().numCriteria the criteria count for the step.
+
+-- Returns the scenario type, the step's criteria count and its first weighted
+-- criterion (nil when there is none). Call through pcall.
+local function ReadScenarioProgress()
+    local info = C_ScenarioInfo.GetScenarioInfo()
+    local step = C_ScenarioInfo.GetScenarioStepInfo()
+    local scenarioType = info and info.type
+    local numCriteria  = step and step.numCriteria
+    for i = 1, numCriteria or 0 do
         local c = C_ScenarioInfo.GetCriteriaInfo(i)
-        if c and c.isWeightedProgress and c.quantityString and c.quantityString ~= "" then
-            return c.quantityString
-        end
+        if c and c.isWeightedProgress then return scenarioType, numCriteria, c end
     end
-    return nil
+    return scenarioType, numCriteria, nil
+end
+
+local function ReadMPlusProgress()
+    local scenarioType, _, c = ReadScenarioProgress()
+    if scenarioType ~= LE_SCENARIO_TYPE_CHALLENGE_MODE then return nil end
+    return c and Prose(c.quantityString)
+end
+
+-- A failed or unreadable query means no footer, never an error on a refresh.
+local function GetMPlusProgressString()
+    if not C_ScenarioInfo or LE_SCENARIO_TYPE_CHALLENGE_MODE == nil then return nil end
+    local ok, pct = pcall(ReadMPlusProgress)
+    return ok and pct or nil
 end
 
 -- Footer line for the HUD: "M+ Progress  63.4%".
@@ -983,29 +998,15 @@ SlashCmdList["KWIKTIP"] = function(msg)
         -- Enemy Forces diagnostic — chat only, no new saved var.
         local efDetail = "n/a (not in M+)"
         if C_ScenarioInfo then
-            local ok, info = pcall(C_ScenarioInfo.GetScenarioInfo)
-            if ok and info then
-                local st = info.scenarioType
-                local _, _, _, nc = C_ScenarioInfo.GetStepInfo()
-                local weighted, qStr, numF, numR
-                if nc and nc > 0 then
-                    for i = 1, nc do
-                        local c = C_ScenarioInfo.GetCriteriaInfo(i)
-                        if c and c.isWeightedProgress then
-                            weighted, qStr, numF, numR = c.isWeightedProgress, c.quantityString, c.numFulfilled, c.numRequired
-                            break
-                        end
-                    end
-                end
-                if weighted then
-                    efDetail = string.format("type=%s crit=%s weighted=%s q=%q numF=%s numR=%s",
-                        SafeStr(st), SafeStr(nc), SafeStr(weighted),
-                        SafeStr(qStr), SafeStr(numF), SafeStr(numR))
-                else
-                    efDetail = string.format("type=%s crit=%s weighted=none", SafeStr(st), SafeStr(nc))
-                end
+            local ok, st, nc, c = pcall(ReadScenarioProgress)
+            if not ok then
+                efDetail = "scenario query failed"
+            elseif c then
+                efDetail = string.format("type=%s crit=%s weighted=%s q=%q quantity=%s total=%s",
+                    SafeStr(st), SafeStr(nc), SafeStr(c.isWeightedProgress),
+                    SafeStr(c.quantityString), SafeStr(c.quantity), SafeStr(c.totalQuantity))
             else
-                efDetail = "GetScenarioInfo failed"
+                efDetail = string.format("type=%s crit=%s weighted=none", SafeStr(st), SafeStr(nc))
             end
         end
         print("|cff00ff00KwikTip|r " .. string.format(L.DEBUG_EF, efDetail))
