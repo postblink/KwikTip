@@ -284,7 +284,7 @@ deAddon.DUNGEON_BY_INSTANCEID[2813] = {
 }
 C_ChallengeMode = {
     GetActiveKeystoneInfo = function() return 12, { 9 } end,
-    GetAffixInfo = function() return { name = "Tyrannisch", description = "Bosse sind stärker." } end,
+    GetAffixInfo = function() return "Tyrannisch", "Bosse sind stärker.", 236401 end,
 }
 resetBossState(deAddon)
 deAddon:UpdateContent()

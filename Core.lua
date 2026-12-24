@@ -147,6 +147,13 @@ local function FormatHeader(dungeonName, entityName)
     return GOLD .. dungeonName .. RESET .. "\n" .. WHITE .. entityName .. RESET
 end
 
+-- C_ChallengeMode.GetAffixInfo returns name, description and icon as separate
+-- values, not a table. Returns the localized name and description, or nil.
+local function AffixInfo(id)
+    local name, description = C_ChallengeMode.GetAffixInfo(id)
+    return Prose(name), Prose(description)
+end
+
 -- Build a compact single-line affix bar for appending to boss/area tips.
 -- Returns nil when not in an active M+ run.
 -- Format: "+7  Tyrannical  ·  Bolstering"
@@ -157,8 +164,7 @@ local function FormatAffixBar()
     local names = {}
     for _, id in ipairs(affixes) do
         local data = KwikTip.AFFIXES and KwikTip.AFFIXES[id]
-        local info = C_ChallengeMode.GetAffixInfo(id)
-        local name = (data and data.name) or (info and info.name) or ("Affix#"..id)
+        local name = (data and data.name) or AffixInfo(id) or ("Affix#"..id)
         table.insert(names, name)
     end
     return GRAY .. "+" .. level .. "  " .. GOLD .. table.concat(names, "  ·  ") .. RESET
@@ -173,14 +179,13 @@ local function FormatAffixDetails()
     local lines = { GOLD .. string.format(L.AFFIX_HEADING, level) .. RESET }
     for _, id in ipairs(affixes) do
         local data = KwikTip.AFFIXES and KwikTip.AFFIXES[id]
-        local info = C_ChallengeMode.GetAffixInfo(id)
-        local name = (data and data.name) or (info and info.name) or ("Affix#"..id)
+        local apiName, desc = AffixInfo(id)
+        local name = (data and data.name) or apiName or ("Affix#"..id)
         local tip  = data and data.tip
         if tip then
             table.insert(lines, GOLD .. name .. RESET .. ": " .. GRAY .. tip .. RESET)
         else
             -- Fall back to in-game description; truncate if long
-            local desc = info and info.description
             if desc and #desc > 80 then desc = desc:sub(1, 77) .. "..." end
             table.insert(lines, GOLD .. name .. RESET .. (desc and (": " .. GRAY .. desc .. RESET) or ""))
         end
@@ -620,8 +625,7 @@ function KwikTip:OnChallengeModeStart()
             local affixData = {}
             if affixes then
                 for _, id in ipairs(affixes) do
-                    local info = C_ChallengeMode.GetAffixInfo(id)
-                    table.insert(affixData, { id = id, name = info and info.name or "unknown" })
+                    table.insert(affixData, { id = id, name = AffixInfo(id) or "unknown" })
                 end
             end
             table.insert(KwikTipDB.keystoneLog, {

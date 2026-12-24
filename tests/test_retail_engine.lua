@@ -171,4 +171,40 @@ KwikTipDB.notes[addon:GetNoteKey()] = nil
 finish(raidBoss, false)
 check(not addon.bossActive, "wipe releases the raid boss tip")
 
+-- Affix names and descriptions come from C_ChallengeMode.GetAffixInfo, which
+-- returns name, description, fileDataID. 148 has no authored entry in AFFIXES.
+local affixCalls = {}
+C_ChallengeMode = {
+    GetActiveKeystoneInfo = function() return 11, { 9, 148 }, true end,
+    GetAffixInfo = function(id)
+        affixCalls[#affixCalls + 1] = id
+        if id == 9 then return "Tyrannical", "Bosses are stronger.", 236401 end
+        return "Client Affix Name", "Client affix description text.", 4352494
+    end,
+}
+enter(murderRow.instanceID, "party", "Murder Row")
+event("CHALLENGE_MODE_START")
+local logged = KwikTipDB.keystoneLog[#KwikTipDB.keystoneLog]
+check(logged.level == 11 and logged.affixes[2].id == 148 and logged.affixes[2].name == "Client Affix Name",
+    "the keystone log records the client's affix name")
+start(murderRow.bosses[1])
+check(contains(addon._lastContent, "+11") and contains(addon._lastContent, "Client Affix Name"),
+    "the affix bar names an affix that has no authored entry")
+check(not contains(addon._lastContent, "Affix#"), "no placeholder name when the client supplies one")
+finish(murderRow.bosses[1], false)
+KwikTipDB.showInDungeon = true
+addon:SetTrashSection(murderRow, #murderRow.bosses + 1)
+addon:UpdateContent()
+check(contains(addon._lastContent, string.format(addon.L.AFFIX_HEADING, 11)), "between fights the key shows its affix details")
+check(contains(addon._lastContent, addon.AFFIXES[9].tip), "an authored affix keeps its authored tip")
+check(contains(addon._lastContent, "Client Affix Name") and contains(addon._lastContent, "Client affix description text."),
+    "an affix with no authored tip falls back to the client's name and description")
+C_ChallengeMode.GetAffixInfo = function() return nil end
+addon._lastContent = nil
+addon:UpdateContent()
+check(contains(addon._lastContent, "Affix#148"), "the placeholder remains for an affix the client cannot name")
+KwikTipDB.showInDungeon = false
+C_ChallengeMode = nil
+enter(0, "none", "Eversong Woods", 2395)
+
 report(string.format("Retail engine: %d checks passed", checks))

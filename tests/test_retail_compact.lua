@@ -59,7 +59,7 @@ local function checkNote()
 end
 C_ChallengeMode = {
     GetActiveKeystoneInfo = function() return 7, { 99999 } end,
-    GetAffixInfo = function() return { name = "Local affix" } end,
+    GetAffixInfo = function() return "Local affix", "Local description", 236401 end,
 }
 LE_SCENARIO_TYPE_CHALLENGE_MODE = 1
 C_ScenarioInfo = {
