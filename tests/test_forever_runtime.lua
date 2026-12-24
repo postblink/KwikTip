@@ -446,6 +446,11 @@ for _, shippedDungeon in ipairs(addon.DUNGEONS) do
         check(addon._lastContent == "" and not addon.HUD:IsShown(),
             "unknown or zero difficulty cannot activate shipped dungeon content")
         emit("ENCOUNTER_START", ownBoss.encounterID, "Unknown-difficulty boss", state.difficultyID, 5)
+        -- The log is capped, so identify the entry rather than count entries.
+        local unlisted = KwikTipDB.encounterLog[#KwikTipDB.encounterLog]
+        check(unlisted.encounterName == "Unknown-difficulty boss" and unlisted.encounterID == ownBoss.encounterID
+            and unlisted.difficultyID == state.difficultyID,
+            "an encounter start on an unlisted difficulty is still recorded with that difficulty")
         check(not addon.bossActive and addon._activeBossEntry == nil
             and addon._lastContent == "" and not addon.HUD:IsShown(),
             "known encounter with unknown or zero difficulty fails closed")
@@ -2225,6 +2230,10 @@ check(addon._lastContent == "" and not addon.HUD:IsShown(),
 emit("ENCOUNTER_START", boss1.encounterID, "Wrong-instance synthetic boss", 1, 5)
 check(not addon.bossActive and not addon.HUD:IsShown(),
     "known encounter from another instance does not activate HUD")
+local rejected = KwikTipDB.encounterLog[#KwikTipDB.encounterLog]
+check(rejected.encounterName == "Wrong-instance synthetic boss" and rejected.encounterID == boss1.encounterID
+    and rejected.instanceID == state.instanceID and rejected.difficultyID == 1,
+    "a known encounter that shows no tip is still recorded in the encounter log")
 emit("ENCOUNTER_END", boss1.encounterID, "Wrong-instance synthetic boss", 1, 5, 0)
 state.instanceID, state.mapID = dungeon.instanceID, dungeon.uiMapID
 state.subzone = "Synthetic boss room"

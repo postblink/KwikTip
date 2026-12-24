@@ -545,8 +545,10 @@ end
 -- Called by ENCOUNTER_START. Locks the HUD to the boss tip for the fight duration.
 -- Always logs the encounterID to encounterLog (not gated on debugLog) so legacy
 -- dungeon encounter IDs can be collected without enabling full debug mode.
-function KwikTip:OnEncounterStart(encounterID, encounterName, difficultyID, groupSize)
-    -- Always-on encounter logging — used to resolve encounterID = 0 stubs in DungeonData.
+-- Always-on encounter logging — used to resolve encounterID = 0 stubs in DungeonData.
+-- Records every ENCOUNTER_START seen, including ones no tip is shown for.
+-- Returns the instanceID the encounter started in.
+function KwikTip:LogEncounterStart(encounterID, encounterName, difficultyID, groupSize)
     local instanceName, _, _, _, _, _, _, instanceID = GetInstanceInfo()
     if KwikTipDB then
         table.insert(KwikTipDB.encounterLog, {
@@ -563,6 +565,11 @@ function KwikTip:OnEncounterStart(encounterID, encounterName, difficultyID, grou
             KwikTipDB.encounterLog = self:PruneArray(KwikTipDB.encounterLog, 500)
         end
     end
+    return instanceID
+end
+
+function KwikTip:OnEncounterStart(encounterID, encounterName, difficultyID, groupSize)
+    local instanceID = self:LogEncounterStart(encounterID, encounterName, difficultyID, groupSize)
 
     self._activeEncounterID  = encounterID
     self._activeEncounterName = encounterName
