@@ -65,6 +65,19 @@ local function UpdateScrollBar()
         thumbRange > 0 and -(scrollOffset / maxScroll) * thumbRange or 0)
 end
 
+-- Scroll offset of the HUD text, for a flavor that re-renders the tip already
+-- on screen. The setter clamps to the range of the content now displayed.
+function KwikTip:GetContentScroll()
+    return scrollFrame and scrollFrame:GetVerticalScroll() or 0
+end
+
+function KwikTip:SetContentScroll(offset)
+    if not scrollFrame then return end
+    local maxScroll = math.max(0, scrollChild:GetHeight() - scrollFrame:GetHeight())
+    scrollFrame:SetVerticalScroll(math.max(0, math.min(maxScroll, offset)))
+    UpdateScrollBar()
+end
+
 function KwikTip:InitHUD()
     if self.HUD then return end
 

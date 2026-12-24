@@ -650,6 +650,25 @@ function KwikTip:UpdateContent()
     self:UpdateVisibility()
 end
 
+-- SetContent scrolls to the top on every change, and a refresh changes the
+-- text twice even when the tip is the same: the shared engine has no content
+-- for these dungeons and clears the HUD before the overview or preview above
+-- is rendered again. Keep the reader's place while the same tip stays up. The
+-- header lines (instance, then boss, area or overview title) identify a tip.
+local function tipHeader(content)
+    return content and content ~= "" and content:match("^[^\n]*\n?[^\n]*") or nil
+end
+for _, name in ipairs({ "UpdateContent", "OnEncounterStart", "OnEncounterEnd" }) do
+    local refresh = KwikTip[name]
+    KwikTip[name] = function(self, ...)
+        local header, offset = tipHeader(self._lastContent), self:GetContentScroll()
+        refresh(self, ...)
+        if header and offset > 0 and tipHeader(self._lastContent) == header then
+            self:SetContentScroll(offset)
+        end
+    end
+end
+
 local UpdateVisibility = KwikTip.UpdateVisibility
 function KwikTip:UpdateVisibility()
     if KwikTipDB and KwikTipDB.persistentHide and not self.moveMode then
