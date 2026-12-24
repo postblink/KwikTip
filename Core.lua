@@ -716,8 +716,11 @@ function KwikTip:UpdateContent()
     end
     if self.previewActive then return end
     if self.bossActive then
+        -- Repaint the locked tip: a role change, a note edit or closing the
+        -- settings demo all refresh mid-fight, in raids and Timewalking as
+        -- well as keys. Forever repaints its own encounters in Flavor.lua.
         local entry = self._activeBossEntry
-        if self.COMPACT_BY_ENCOUNTERID and entry and entry.dungeon.mythicPlus then
+        if self.COMPACT_BY_ENCOUNTERID and entry then
             RenderBoss(entry.dungeon, entry.boss, self._activeDifficultyID, CombatCard(entry))
         end
         return

@@ -149,4 +149,26 @@ check(not contains(slash("boss 1"), addon.L.RETAIL_PREVIEW_COMBAT) and contains(
     "a fight left behind does not block later previews")
 slash("boss clear")
 
+-- A refresh during a fight outside Mythic+ must repaint the boss tip, not blank it.
+local raid
+for _, candidate in ipairs(addon.DUNGEONS) do
+    if candidate.type == "raid" and not candidate.mythicPlus then raid = candidate break end
+end
+assert(raid, "raid fixture")
+local raidBoss = raid.bosses[1]
+enter(raid.instanceID, "raid", raid.name)
+start(raidBoss)
+check(contains(addon._lastContent, raidBoss.tip) or contains(addon._lastContent, raidBoss.notes[1].text), "raid pull shows the boss tip")
+local locked = addon._lastContent
+slash("preview")
+check(contains(addon._lastContent, addon.L.DEMO_BOSS), "the settings demo can be opened mid-fight")
+slash("preview")
+check(addon._lastContent == locked and addon.HUD:IsShown(), "closing the settings demo restores the raid boss tip")
+KwikTipDB.notes[addon:GetNoteKey()] = "Raid marker"
+addon:UpdateContent()
+check(count(addon._lastContent, "Raid marker") == 1, "a note saved mid-fight appears on the raid boss tip")
+KwikTipDB.notes[addon:GetNoteKey()] = nil
+finish(raidBoss, false)
+check(not addon.bossActive, "wipe releases the raid boss tip")
+
 report(string.format("Retail engine: %d checks passed", checks))
