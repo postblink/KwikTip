@@ -1874,6 +1874,76 @@ do
     emit("PLAYER_ENTERING_WORLD")
 end
 
+-- The HUD keeps the reader's scroll offset while the same tip stays up.
+do
+    local scroll
+    for _, object in ipairs(frames) do
+        if object.kind == "ScrollFrame" and object.scrollChild == addon.HUDText:GetParent() then scroll = object end
+    end
+    check(scroll ~= nil, "HUD text sits in a scroll frame")
+    local oldAuto, noteKey = KwikTipDB.autoExpand, addon:GetNoteKey()
+    local longNote = "SCROLL_NOTE" .. ("\nline"):rep(30)
+    KwikTipDB.autoExpand, KwikTipDB.showInDungeon = false, true
+    KwikTipDB.notes[noteKey] = longNote
+    emit("PLAYER_ENTERING_WORLD")
+    local overview = addon._lastContent
+    check(contains(overview, "Dungeon overview") and contains(overview, "SCROLL_NOTE")
+        and scroll:GetVerticalScrollRange() > 120, "long overview scrolls inside a fixed-height HUD")
+    check(scroll:GetVerticalScroll() == 0, "a new tip starts at the top")
+
+    scroll:SetVerticalScroll(120)
+    emit("ZONE_CHANGED")
+    check(addon._lastContent == overview and scroll:GetVerticalScroll() == 120,
+        "zone refresh of the same overview keeps the scroll offset")
+    addon:UpdateContent()
+    emit("PLAYER_ROLES_ASSIGNED")
+    check(addon._lastContent == overview and scroll:GetVerticalScroll() == 120,
+        "repeated refreshes of the same overview keep the scroll offset")
+
+    KwikTipDB.notes[noteKey] = "SCROLL_NOTE" .. ("\nline"):rep(6)
+    addon:UpdateContent()
+    local shorter = scroll:GetVerticalScrollRange()
+    check(shorter > 0 and shorter < 120 and scroll:GetVerticalScroll() == shorter,
+        "kept scroll offset is clamped when the same tip gets shorter")
+    KwikTipDB.notes[noteKey] = nil
+    addon:UpdateContent()
+    check(scroll:GetVerticalScrollRange() == 0 and scroll:GetVerticalScroll() == 0,
+        "scroll offset returns to the top when the tip no longer overflows")
+
+    KwikTipDB.notes[noteKey] = longNote
+    addon:UpdateContent()
+    scroll:SetVerticalScroll(120)
+    captureSlash("boss 1")
+    check(contains(addon._lastContent, "Oggleflint") and scroll:GetVerticalScrollRange() > 60
+        and scroll:GetVerticalScroll() == 0, "switching from the overview to a boss preview starts at the top")
+    scroll:SetVerticalScroll(60)
+    local preview = addon._lastContent
+    emit("ZONE_CHANGED")
+    check(addon._lastContent == preview and scroll:GetVerticalScroll() == 60,
+        "refresh of the same boss preview keeps the scroll offset")
+    captureSlash("boss 2")
+    check(addon._lastContent ~= preview and scroll:GetVerticalScroll() == 0,
+        "previewing a different boss starts at the top")
+    scroll:SetVerticalScroll(60)
+    captureSlash("boss clear")
+    check(addon._lastContent == overview and scroll:GetVerticalScroll() == 0,
+        "returning from a boss preview to the overview starts at the top")
+
+    scroll:SetVerticalScroll(120)
+    emit("ENCOUNTER_START", 2732, "Oggleflint", 1, 5)
+    check(addon.bossActive and scroll:GetVerticalScroll() == 0, "an encounter tip replacing the overview starts at the top")
+    scroll:SetVerticalScroll(60)
+    emit("PLAYER_ROLES_ASSIGNED")
+    check(addon.bossActive and scroll:GetVerticalScroll() == 60, "refresh during an encounter keeps the scroll offset")
+    emit("ENCOUNTER_END", 2732, "Oggleflint", 1, 5, 0)
+    check(addon._lastContent == overview and scroll:GetVerticalScroll() == 0,
+        "the overview returning after a wipe starts at the top")
+
+    KwikTipDB.notes[noteKey] = nil
+    KwikTipDB.autoExpand, KwikTipDB.showInDungeon = oldAuto, false
+    emit("PLAYER_ENTERING_WORLD")
+end
+
 -- Ambiguous match in Lower Blackrock Spire ("lord" matches Highlord Wyrmthalak and Overlord Wyrmthalak).
 state.instanceID = 229
 emit("PLAYER_ENTERING_WORLD")
