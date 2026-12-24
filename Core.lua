@@ -527,8 +527,8 @@ end
 -- dungeon encounter IDs can be collected without enabling full debug mode.
 function KwikTip:OnEncounterStart(encounterID, encounterName, difficultyID, groupSize)
     -- Always-on encounter logging — used to resolve encounterID = 0 stubs in DungeonData.
+    local instanceName, _, _, _, _, _, _, instanceID = GetInstanceInfo()
     if KwikTipDB then
-        local instanceName, _, _, _, _, _, _, instanceID = GetInstanceInfo()
         table.insert(KwikTipDB.encounterLog, {
             encounterID   = encounterID,
             encounterName = encounterName,
@@ -548,6 +548,7 @@ function KwikTip:OnEncounterStart(encounterID, encounterName, difficultyID, grou
     self._activeEncounterName = encounterName
     self._activeBossEntry    = nil
     self._activeDifficultyID = difficultyID
+    self._activeInstanceID   = instanceID  -- see EncounterIsStale
 
     -- Guard HUD update against disabled instance types (raids off, delves off, etc.).
     -- encounterLog above is intentionally unconditional — always-on for debug purposes.
@@ -689,11 +690,30 @@ end
 -- Detection
 -- ============================================================
 
+-- ENCOUNTER_END is not guaranteed: it does not reach a player who has left
+-- the instance (released to an outside graveyard, teleported or hearthed out).
+-- An encounter that started in a different instance, or with the player now
+-- outside any instance, is over for this player.
+local function EncounterIsStale(self)
+    if self._activeEncounterID == nil and not self.bossActive then return false end
+    if not IsInInstance() then return true end
+    local _, _, _, _, _, _, _, instanceID = GetInstanceInfo()
+    return self._activeInstanceID ~= nil and instanceID ~= self._activeInstanceID
+end
+
 -- Identify the current dungeon and update HUD content.
 -- Area detection uses GetSubZoneText() matched against dungeon.areas[].subzone.
 -- ZONE_CHANGED fires on sub-zone transitions so no polling ticker is needed
 -- for area updates — events drive UpdateContent directly.
 function KwikTip:UpdateContent()
+    if EncounterIsStale(self) then
+        self._activeBossEntry     = nil
+        self._activeEncounterID   = nil
+        self._activeEncounterName = nil
+        self._activeDifficultyID  = nil
+        self._activeInstanceID    = nil
+        self.bossActive = false
+    end
     if self.previewActive then return end
     if self.bossActive then
         local entry = self._activeBossEntry
