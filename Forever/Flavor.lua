@@ -512,6 +512,9 @@ function KwikTip:OnEncounterStart(encounterID, encounterName, difficultyID, grou
     local entry = self.BOSS_BY_ENCOUNTERID[encounterID]
     local _, _, instanceDifficulty = GetInstanceInfo()
     if entry and (not inDungeon(entry.dungeon) or difficultyID ~= instanceDifficulty) then
+        -- No tip is shown, but the start is still evidence: the saved log is
+        -- how a new difficulty or instance for a known encounter is observed.
+        self:LogEncounterStart(encounterID, encounterName, difficultyID, groupSize)
         -- A contradictory mode on this dungeon's event invalidates the old
         -- fight lock too. A foreign dungeon's ordinary event does not replace
         -- a valid fight in the current instance.

@@ -59,12 +59,12 @@ local function checkNote()
 end
 C_ChallengeMode = {
     GetActiveKeystoneInfo = function() return 7, { 99999 } end,
-    GetAffixInfo = function() return { name = "Local affix" } end,
+    GetAffixInfo = function() return "Local affix", "Local description", 236401 end,
 }
 LE_SCENARIO_TYPE_CHALLENGE_MODE = 1
 C_ScenarioInfo = {
-    GetScenarioInfo = function() return { scenarioType = 1 } end,
-    GetStepInfo = function() return nil, nil, nil, 1 end,
+    GetScenarioInfo = function() return { type = 1 } end,
+    GetScenarioStepInfo = function() return { numCriteria = 1 } end,
     GetCriteriaInfo = function() return { isWeightedProgress = true, quantityString = "64%" } end,
 }
 event("ENCOUNTER_START", 3101, "Lokaler Boss", 8, 5)

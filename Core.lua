@@ -147,6 +147,13 @@ local function FormatHeader(dungeonName, entityName)
     return GOLD .. dungeonName .. RESET .. "\n" .. WHITE .. entityName .. RESET
 end
 
+-- C_ChallengeMode.GetAffixInfo returns name, description and icon as separate
+-- values, not a table. Returns the localized name and description, or nil.
+local function AffixInfo(id)
+    local name, description = C_ChallengeMode.GetAffixInfo(id)
+    return Prose(name), Prose(description)
+end
+
 -- Build a compact single-line affix bar for appending to boss/area tips.
 -- Returns nil when not in an active M+ run.
 -- Format: "+7  Tyrannical  ·  Bolstering"
@@ -157,8 +164,7 @@ local function FormatAffixBar()
     local names = {}
     for _, id in ipairs(affixes) do
         local data = KwikTip.AFFIXES and KwikTip.AFFIXES[id]
-        local info = C_ChallengeMode.GetAffixInfo(id)
-        local name = (data and data.name) or (info and info.name) or ("Affix#"..id)
+        local name = (data and data.name) or AffixInfo(id) or ("Affix#"..id)
         table.insert(names, name)
     end
     return GRAY .. "+" .. level .. "  " .. GOLD .. table.concat(names, "  ·  ") .. RESET
@@ -173,14 +179,13 @@ local function FormatAffixDetails()
     local lines = { GOLD .. string.format(L.AFFIX_HEADING, level) .. RESET }
     for _, id in ipairs(affixes) do
         local data = KwikTip.AFFIXES and KwikTip.AFFIXES[id]
-        local info = C_ChallengeMode.GetAffixInfo(id)
-        local name = (data and data.name) or (info and info.name) or ("Affix#"..id)
+        local apiName, desc = AffixInfo(id)
+        local name = (data and data.name) or apiName or ("Affix#"..id)
         local tip  = data and data.tip
         if tip then
             table.insert(lines, GOLD .. name .. RESET .. ": " .. GRAY .. tip .. RESET)
         else
             -- Fall back to in-game description; truncate if long
-            local desc = info and info.description
             if desc and #desc > 80 then desc = desc:sub(1, 77) .. "..." end
             table.insert(lines, GOLD .. name .. RESET .. (desc and (": " .. GRAY .. desc .. RESET) or ""))
         end
@@ -201,20 +206,35 @@ end
 -- No cached state, no polling. Returns Blizzard's own localized
 -- quantityString (e.g. "63.4%") or nil when not in a Mythic+ run or
 -- no weighted criterion is present.
-local function GetMPlusProgressString()
-    if not C_ScenarioInfo then return nil end
-    local ok, info = pcall(C_ScenarioInfo.GetScenarioInfo)
-    if not ok or not info then return nil end
-    if info.scenarioType ~= LE_SCENARIO_TYPE_CHALLENGE_MODE then return nil end
-    local _, _, _, numCriteria = C_ScenarioInfo.GetStepInfo()
-    if not numCriteria or numCriteria <= 0 then return nil end
-    for i = 1, numCriteria do
+--
+-- C_ScenarioInfo returns tables: GetScenarioInfo().type is the scenario type
+-- and GetScenarioStepInfo().numCriteria the criteria count for the step.
+
+-- Returns the scenario type, the step's criteria count and its first weighted
+-- criterion (nil when there is none). Call through pcall.
+local function ReadScenarioProgress()
+    local info = C_ScenarioInfo.GetScenarioInfo()
+    local step = C_ScenarioInfo.GetScenarioStepInfo()
+    local scenarioType = info and info.type
+    local numCriteria  = step and step.numCriteria
+    for i = 1, numCriteria or 0 do
         local c = C_ScenarioInfo.GetCriteriaInfo(i)
-        if c and c.isWeightedProgress and c.quantityString and c.quantityString ~= "" then
-            return c.quantityString
-        end
+        if c and c.isWeightedProgress then return scenarioType, numCriteria, c end
     end
-    return nil
+    return scenarioType, numCriteria, nil
+end
+
+local function ReadMPlusProgress()
+    local scenarioType, _, c = ReadScenarioProgress()
+    if scenarioType ~= LE_SCENARIO_TYPE_CHALLENGE_MODE then return nil end
+    return c and Prose(c.quantityString)
+end
+
+-- A failed or unreadable query means no footer, never an error on a refresh.
+local function GetMPlusProgressString()
+    if not C_ScenarioInfo or LE_SCENARIO_TYPE_CHALLENGE_MODE == nil then return nil end
+    local ok, pct = pcall(ReadMPlusProgress)
+    return ok and pct or nil
 end
 
 -- Footer line for the HUD: "M+ Progress  63.4%".
@@ -525,10 +545,12 @@ end
 -- Called by ENCOUNTER_START. Locks the HUD to the boss tip for the fight duration.
 -- Always logs the encounterID to encounterLog (not gated on debugLog) so legacy
 -- dungeon encounter IDs can be collected without enabling full debug mode.
-function KwikTip:OnEncounterStart(encounterID, encounterName, difficultyID, groupSize)
-    -- Always-on encounter logging — used to resolve encounterID = 0 stubs in DungeonData.
+-- Always-on encounter logging — used to resolve encounterID = 0 stubs in DungeonData.
+-- Records every ENCOUNTER_START seen, including ones no tip is shown for.
+-- Returns the instanceID the encounter started in.
+function KwikTip:LogEncounterStart(encounterID, encounterName, difficultyID, groupSize)
+    local instanceName, _, _, _, _, _, _, instanceID = GetInstanceInfo()
     if KwikTipDB then
-        local instanceName, _, _, _, _, _, _, instanceID = GetInstanceInfo()
         table.insert(KwikTipDB.encounterLog, {
             encounterID   = encounterID,
             encounterName = encounterName,
@@ -543,11 +565,17 @@ function KwikTip:OnEncounterStart(encounterID, encounterName, difficultyID, grou
             KwikTipDB.encounterLog = self:PruneArray(KwikTipDB.encounterLog, 500)
         end
     end
+    return instanceID
+end
+
+function KwikTip:OnEncounterStart(encounterID, encounterName, difficultyID, groupSize)
+    local instanceID = self:LogEncounterStart(encounterID, encounterName, difficultyID, groupSize)
 
     self._activeEncounterID  = encounterID
     self._activeEncounterName = encounterName
     self._activeBossEntry    = nil
     self._activeDifficultyID = difficultyID
+    self._activeInstanceID   = instanceID  -- see EncounterIsStale
 
     -- Guard HUD update against disabled instance types (raids off, delves off, etc.).
     -- encounterLog above is intentionally unconditional — always-on for debug purposes.
@@ -619,8 +647,7 @@ function KwikTip:OnChallengeModeStart()
             local affixData = {}
             if affixes then
                 for _, id in ipairs(affixes) do
-                    local info = C_ChallengeMode.GetAffixInfo(id)
-                    table.insert(affixData, { id = id, name = info and info.name or "unknown" })
+                    table.insert(affixData, { id = id, name = AffixInfo(id) or "unknown" })
                 end
             end
             table.insert(KwikTipDB.keystoneLog, {
@@ -689,15 +716,37 @@ end
 -- Detection
 -- ============================================================
 
+-- ENCOUNTER_END is not guaranteed: it does not reach a player who has left
+-- the instance (released to an outside graveyard, teleported or hearthed out).
+-- An encounter that started in a different instance, or with the player now
+-- outside any instance, is over for this player.
+local function EncounterIsStale(self)
+    if self._activeEncounterID == nil and not self.bossActive then return false end
+    if not IsInInstance() then return true end
+    local _, _, _, _, _, _, _, instanceID = GetInstanceInfo()
+    return self._activeInstanceID ~= nil and instanceID ~= self._activeInstanceID
+end
+
 -- Identify the current dungeon and update HUD content.
 -- Area detection uses GetSubZoneText() matched against dungeon.areas[].subzone.
 -- ZONE_CHANGED fires on sub-zone transitions so no polling ticker is needed
 -- for area updates — events drive UpdateContent directly.
 function KwikTip:UpdateContent()
+    if EncounterIsStale(self) then
+        self._activeBossEntry     = nil
+        self._activeEncounterID   = nil
+        self._activeEncounterName = nil
+        self._activeDifficultyID  = nil
+        self._activeInstanceID    = nil
+        self.bossActive = false
+    end
     if self.previewActive then return end
     if self.bossActive then
+        -- Repaint the locked tip: a role change, a note edit or closing the
+        -- settings demo all refresh mid-fight, in raids and Timewalking as
+        -- well as keys. Forever repaints its own encounters in Flavor.lua.
         local entry = self._activeBossEntry
-        if self.COMPACT_BY_ENCOUNTERID and entry and entry.dungeon.mythicPlus then
+        if self.COMPACT_BY_ENCOUNTERID and entry then
             RenderBoss(entry.dungeon, entry.boss, self._activeDifficultyID, CombatCard(entry))
         end
         return
@@ -956,29 +1005,15 @@ SlashCmdList["KWIKTIP"] = function(msg)
         -- Enemy Forces diagnostic — chat only, no new saved var.
         local efDetail = "n/a (not in M+)"
         if C_ScenarioInfo then
-            local ok, info = pcall(C_ScenarioInfo.GetScenarioInfo)
-            if ok and info then
-                local st = info.scenarioType
-                local _, _, _, nc = C_ScenarioInfo.GetStepInfo()
-                local weighted, qStr, numF, numR
-                if nc and nc > 0 then
-                    for i = 1, nc do
-                        local c = C_ScenarioInfo.GetCriteriaInfo(i)
-                        if c and c.isWeightedProgress then
-                            weighted, qStr, numF, numR = c.isWeightedProgress, c.quantityString, c.numFulfilled, c.numRequired
-                            break
-                        end
-                    end
-                end
-                if weighted then
-                    efDetail = string.format("type=%s crit=%s weighted=%s q=%q numF=%s numR=%s",
-                        SafeStr(st), SafeStr(nc), SafeStr(weighted),
-                        SafeStr(qStr), SafeStr(numF), SafeStr(numR))
-                else
-                    efDetail = string.format("type=%s crit=%s weighted=none", SafeStr(st), SafeStr(nc))
-                end
+            local ok, st, nc, c = pcall(ReadScenarioProgress)
+            if not ok then
+                efDetail = "scenario query failed"
+            elseif c then
+                efDetail = string.format("type=%s crit=%s weighted=%s q=%q quantity=%s total=%s",
+                    SafeStr(st), SafeStr(nc), SafeStr(c.isWeightedProgress),
+                    SafeStr(c.quantityString), SafeStr(c.quantity), SafeStr(c.totalQuantity))
             else
-                efDetail = "GetScenarioInfo failed"
+                efDetail = string.format("type=%s crit=%s weighted=none", SafeStr(st), SafeStr(nc))
             end
         end
         print("|cff00ff00KwikTip|r " .. string.format(L.DEBUG_EF, efDetail))

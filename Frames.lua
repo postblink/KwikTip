@@ -30,9 +30,19 @@ local _pendingSendChannel
 -- Drag and resize support
 -- ============================================================
 
+-- Height SetContent last gave the HUD to fit a tip taller than the saved
+-- height, or nil while the HUD is at the saved height.
+local _autoHeight
+
 local function SaveHUDLayout()
     KwikTipDB.width  = math.floor(hud:GetWidth()  + 0.5)
-    KwikTipDB.height = math.floor(hud:GetHeight() + 0.5)
+    -- Auto-expansion is transient. Moving or locking the HUD while a long tip
+    -- is showing must not turn that tip's height into the saved height; only
+    -- a resize, which changes the height away from it, is the player's choice.
+    local height = hud:GetHeight()
+    if not (_autoHeight and math.abs(height - _autoHeight) < 0.5) then
+        KwikTipDB.height = math.floor(height + 0.5)
+    end
     KwikTipDB.x      = math.floor(hud:GetLeft()   + hud:GetWidth()  / 2 - UIParent:GetWidth()  / 2 + 0.5)
     KwikTipDB.y      = math.floor(hud:GetBottom()  + hud:GetHeight() / 2 - UIParent:GetHeight() / 2 + 0.5)
 end
@@ -590,9 +600,11 @@ function KwikTip:SetContent(str)
     if KwikTipDB.autoExpand ~= false then
         -- Expand HUD to fit content; shrink back to savedH when content is short.
         hud:SetHeight(math.max(savedH, textH))
+        _autoHeight = textH > savedH and textH or nil
     else
         -- Fixed height: content scrolls within the saved viewport.
         hud:SetHeight(savedH)
+        _autoHeight = nil
     end
 
     -- Reset scroll to top when content changes (new area/boss).
