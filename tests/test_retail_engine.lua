@@ -246,4 +246,36 @@ finish(murderRow.bosses[1], false)
 C_ScenarioInfo, C_ChallengeMode = nil, nil
 enter(0, "none", "Eversong Woods", 2395)
 
+-- Moving or locking the HUD while a tall tip is showing keeps the saved height.
+local textHeight = 188
+methods.GetStringHeight = function() return textHeight end
+methods.GetLeft = function() return 300 end
+methods.GetBottom = function() return 200 end
+enter(murderRow.instanceID, "party", "Murder Row")
+check(KwikTipDB.height == 80 and KwikTipDB.autoExpand ~= false, "default saved height and auto-expand")
+slash("boss 1")
+check(addon.HUD:GetHeight() == 200, "a tall tip expands the HUD past the saved height")
+slash("move")
+check(addon.moveMode, "move mode on")
+addon.HUD.scripts.OnMouseUp(addon.HUD)
+check(KwikTipDB.height == 80, "dragging the expanded HUD keeps the saved height")
+slash("move")
+check(not addon.moveMode and KwikTipDB.height == 80, "locking the expanded HUD keeps the saved height")
+slash("move")
+addon.HUD:SetHeight(140)
+addon.HUD.scripts.OnMouseUp(addon.HUD)
+check(KwikTipDB.height == 140, "a resize while expanded is saved")
+slash("move")
+slash("boss clear")
+textHeight = 24
+slash("boss 2")
+check(addon.HUD:GetHeight() == 140, "a short tip returns to the saved height")
+slash("move")
+addon.HUD:SetHeight(90)
+slash("move")
+check(KwikTipDB.height == 90, "a resize at the saved height is saved on lock")
+slash("boss clear")
+KwikTipDB.height = 80
+enter(0, "none", "Eversong Woods", 2395)
+
 report(string.format("Retail engine: %d checks passed", checks))
